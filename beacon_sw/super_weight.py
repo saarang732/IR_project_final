@@ -166,7 +166,10 @@ class SuperWeightDetector:
             score = in_ratio * out_ratio
 
             mod = data["module"]
-            w_val = float(mod.weight[row, col].item())
+            if getattr(mod.weight, "is_meta", False):
+                w_val = 0.0
+            else:
+                w_val = float(mod.weight[row, col].item())
 
             candidates.append({
                 "layer": data["layer_idx"],
@@ -233,8 +236,9 @@ def zero_out_super_weights(model: nn.Module, coordinates: List[Dict[str, Any]]) 
 
         if target_mod is not None:
             key = f"{mod_name}[{row},{col}]"
-            saved_weights[key] = float(target_mod.weight.data[row, col].item())
-            target_mod.weight.data[row, col] = 0.0
+            if not getattr(target_mod.weight, "is_meta", False):
+                saved_weights[key] = float(target_mod.weight.data[row, col].item())
+                target_mod.weight.data[row, col] = 0.0
 
     return saved_weights
 
