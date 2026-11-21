@@ -75,8 +75,9 @@ class SuperWeightBlockwiseQuantizer:
         if self.cfg.outlier_clip == "percentile":
             q_hi = self.cfg.clip_threshold / 100.0
             q_lo = 1.0 - q_hi
-            lo = torch.quantile(valid_vals.float(), q_lo).item()
-            hi = torch.quantile(valid_vals.float(), q_hi).item()
+            vals_for_q = valid_vals.cpu() if valid_vals.is_cuda else valid_vals
+            lo = float(torch.quantile(vals_for_q.float(), q_lo).item())
+            hi = float(torch.quantile(vals_for_q.float(), q_hi).item())
         elif self.cfg.outlier_clip == "zscore":
             mean = valid_vals.mean().item()
             std = valid_vals.std().item() + 1e-8

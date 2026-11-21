@@ -441,12 +441,14 @@ def run_gpu_eval(args):
         if tokenizer.pad_token_id is None:
             tokenizer.pad_token_id = tokenizer.eos_token_id
 
-        # Use device_map="auto" when on CUDA to offload any layers exceeding VRAM smoothly to CPU RAM
+        # Use device_map="auto" and cap GPU 0 at 12GiB so 2.5GiB remains free for KV cache and inference
         device_map = "auto" if args.device == "cuda" else args.device
+        max_mem = {0: "12GiB", "cpu": "24GiB"} if args.device == "cuda" and torch.cuda.is_available() else None
         model = AutoModelForCausalLM.from_pretrained(
             repo_id,
             torch_dtype=torch.float16,
             device_map=device_map,
+            max_memory=max_mem,
             low_cpu_mem_usage=True
         )
 
@@ -519,14 +521,16 @@ def run_gpu_eval(args):
                 b = assigned.get((l_idx, ptype), 4)
 
                 with torch.no_grad():
+                    w_cpu = module.weight.data.cpu()
                     w_q = quantizer.quantize_and_dequantize(
-                        module.weight.data,
+                        w_cpu,
                         bits=b,
                         layer_idx=l_idx,
                         module_name=ptype,
                         super_weights=sw_coords
                     )
                     module.weight.data.copy_(w_q.to(module.weight.device))
+                    del w_cpu, w_q
 
         # Initialize real evaluator
         evaluator = RealTaskEvaluator(model, tokenizer, device=args.device)
