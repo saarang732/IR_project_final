@@ -53,7 +53,13 @@ class RealTaskEvaluator:
     def __init__(self, model: nn.Module, tokenizer: Any, device: str = "cuda"):
         self.model = model
         self.tokenizer = tokenizer
-        self.device = device
+        if hasattr(model, "device"):
+            self.device = model.device
+        else:
+            try:
+                self.device = next(model.parameters()).device
+            except Exception:
+                self.device = device
 
     @torch.no_grad()
     def evaluate_gsm8k(self, n_samples: int = 100) -> Dict[str, float]:
@@ -425,15 +431,23 @@ def run_gpu_eval(args):
         print(f"Loading Model: {model_key} ({repo_id})")
         print(f"==========================================")
 
+        import gc
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
         from transformers import AutoModelForCausalLM, AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(repo_id)
         if tokenizer.pad_token_id is None:
             tokenizer.pad_token_id = tokenizer.eos_token_id
 
+        # Use device_map="auto" when on CUDA to offload any layers exceeding VRAM smoothly to CPU RAM
+        device_map = "auto" if args.device == "cuda" else args.device
         model = AutoModelForCausalLM.from_pretrained(
             repo_id,
             torch_dtype=torch.float16,
-            device_map=args.device
+            device_map=device_map,
+            low_cpu_mem_usage=True
         )
 
         # Detect or load super weights
@@ -512,7 +526,7 @@ def run_gpu_eval(args):
                         module_name=ptype,
                         super_weights=sw_coords
                     )
-                    module.weight.data.copy_(w_q)
+                    module.weight.data.copy_(w_q.to(module.weight.device))
 
         # Initialize real evaluator
         evaluator = RealTaskEvaluator(model, tokenizer, device=args.device)
@@ -537,6 +551,14 @@ def run_gpu_eval(args):
                 effective_bpw=storage["effective_avg_bits_per_weight"],
                 bit_summary=bit_summary
             )
+
+        # Clean up memory before proceeding to next model
+        del model
+        del tokenizer
+        del evaluator
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
 
 def main():

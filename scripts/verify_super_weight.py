@@ -69,17 +69,25 @@ def run_synthetic_verification():
 def run_model_verification(model_name: str, device: str = "cuda"):
     print(f"=== Verifying Super Weight for {model_name} on {device} ===")
     from transformers import AutoModelForCausalLM, AutoTokenizer
+    import gc
+
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     print(f"Loading tokenizer & model {model_name}...")
     tokenizer = AutoTokenizer.from_pretrained(model_name)
+    device_map = "auto" if device == "cuda" else device
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         torch_dtype=torch.float16,
-        device_map=device
+        device_map=device_map,
+        low_cpu_mem_usage=True
     )
 
+    dev = next(model.parameters()).device if hasattr(model, "parameters") else device
     prompt = "The key insight behind transformer architectures is"
-    inputs = tokenizer(prompt, return_tensors="pt").to(device)
+    inputs = tokenizer(prompt, return_tensors="pt").to(dev)
 
     print("Running single-forward-pass Super Weight detection...")
     detector = SuperWeightDetector(model)
@@ -112,6 +120,14 @@ def run_model_verification(model_name: str, device: str = "cuda"):
     # Restore
     restore_super_weights(model, saved)
     print("Restored super weight to original FP16 value.")
+
+    # Free memory immediately to avoid OOM in subsequent cells/steps
+    del model
+    del tokenizer
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    print("Cleaned up model and VRAM cache.\n")
 
 
 def main():
