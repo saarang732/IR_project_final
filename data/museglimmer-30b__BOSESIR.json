@@ -1,0 +1,149 @@
+{
+  "model_key": "museglimmer-30b",
+  "repo_id": "meta-models/Muse-Glimmer-30B",
+  "condition": "BOSESIR",
+  "timestamp": 1789164272.412443,
+  "bosesir": {
+    "sst2": {
+      "task_metrics": {
+        "sst2_acc": 93.75
+      },
+      "weights_gb": 29.599550144,
+      "weights_fp16_equivalent_gb": 59.553253728,
+      "compression": {
+        "actual_stored_weights_gb": 29.599550144,
+        "fp16_equivalent_weights_gb": 59.553253728,
+        "compression_ratio_vs_fp16_equivalent": 0.4970265819427974,
+        "space_saved_pct_vs_fp16_equivalent": 50.29734180572025,
+        "effective_avg_bits_per_weight": 7.952425311084759
+      },
+      "bit_assignment_summary": {
+        "n_core_16bit_layers": 5,
+        "n_thermal_layers": 47,
+        "n_pruned_0bit_layers": 0,
+        "mean_thermal_bits": 5.3600782778864975,
+        "min_thermal_bits": 3,
+        "max_thermal_bits": 8,
+        "mu": -0.7023598378334442,
+        "N_F": 255.5,
+        "T_B": 1.0,
+        "energy_ablation": "full"
+      },
+      "calib_n_samples": 64
+    },
+    "squad_v2": {
+      "task_metrics": {
+        "squad_em": 49.6,
+        "squad_f1": 52.27762741040304
+      },
+      "weights_gb": 29.435218624,
+      "weights_fp16_equivalent_gb": 59.553253728,
+      "compression": {
+        "actual_stored_weights_gb": 29.435218624,
+        "fp16_equivalent_weights_gb": 59.553253728,
+        "compression_ratio_vs_fp16_equivalent": 0.49426717738111625,
+        "space_saved_pct_vs_fp16_equivalent": 50.57328226188837,
+        "effective_avg_bits_per_weight": 7.90827483809786
+      },
+      "bit_assignment_summary": {
+        "n_core_16bit_layers": 5,
+        "n_thermal_layers": 47,
+        "n_pruned_0bit_layers": 0,
+        "mean_thermal_bits": 5.346379647749511,
+        "min_thermal_bits": 3,
+        "max_thermal_bits": 8,
+        "mu": -0.5448657170290148,
+        "N_F": 255.5,
+        "T_B": 1.0,
+        "energy_ablation": "full"
+      },
+      "calib_n_samples": 64
+    },
+    "gsm8k": {
+      "task_metrics": {
+        "gsm8k_strict_acc": 90.75
+      },
+      "weights_gb": 29.62746848,
+      "weights_fp16_equivalent_gb": 59.553253728,
+      "compression": {
+        "actual_stored_weights_gb": 29.62746848,
+        "fp16_equivalent_weights_gb": 59.553253728,
+        "compression_ratio_vs_fp16_equivalent": 0.49749537809166133,
+        "space_saved_pct_vs_fp16_equivalent": 50.250462190833865,
+        "effective_avg_bits_per_weight": 7.959926049466581
+      },
+      "bit_assignment_summary": {
+        "n_core_16bit_layers": 5,
+        "n_thermal_layers": 47,
+        "n_pruned_0bit_layers": 0,
+        "mean_thermal_bits": 5.424657534246576,
+        "min_thermal_bits": 3,
+        "max_thermal_bits": 8,
+        "mu": -0.5211689066987489,
+        "N_F": 255.5,
+        "T_B": 1.0,
+        "energy_ablation": "full"
+      },
+      "calib_n_samples": 64
+    },
+    "summarization": {
+      "task_metrics": {
+        "rouge1": 24.424746438671143,
+        "rouge2": 8.988251366298414,
+        "rougeL": 17.72031180515953
+      },
+      "weights_gb": 29.677177536,
+      "weights_fp16_equivalent_gb": 59.553253728,
+      "compression": {
+        "actual_stored_weights_gb": 29.677177536,
+        "fp16_equivalent_weights_gb": 59.553253728,
+        "compression_ratio_vs_fp16_equivalent": 0.49833007733793655,
+        "space_saved_pct_vs_fp16_equivalent": 50.16699226620634,
+        "effective_avg_bits_per_weight": 7.973281237406985
+      },
+      "bit_assignment_summary": {
+        "n_core_16bit_layers": 5,
+        "n_thermal_layers": 47,
+        "n_pruned_0bit_layers": 0,
+        "mean_thermal_bits": 5.409001956947162,
+        "min_thermal_bits": 3,
+        "max_thermal_bits": 8,
+        "mu": -0.29547353562524503,
+        "N_F": 255.5,
+        "T_B": 1.0,
+        "energy_ablation": "full"
+      },
+      "calib_n_samples": 64
+    },
+    "icd10": {
+      "task_metrics": {
+        "icd10_micro_f1": 2.7594728171334437,
+        "icd10_macro_f1": 2.658527060193306,
+        "icd10_top3_acc": 13.4
+      },
+      "weights_gb": 29.898296,
+      "weights_fp16_equivalent_gb": 59.553253728,
+      "compression": {
+        "actual_stored_weights_gb": 29.898296,
+        "fp16_equivalent_weights_gb": 59.553253728,
+        "compression_ratio_vs_fp16_equivalent": 0.502043030873774,
+        "space_saved_pct_vs_fp16_equivalent": 49.7956969126226,
+        "effective_avg_bits_per_weight": 8.032688493980384
+      },
+      "bit_assignment_summary": {
+        "n_core_16bit_layers": 5,
+        "n_thermal_layers": 47,
+        "n_pruned_0bit_layers": 0,
+        "mean_thermal_bits": 5.454011741682975,
+        "min_thermal_bits": 3,
+        "max_thermal_bits": 8,
+        "mu": -0.4687706178021884,
+        "N_F": 255.5,
+        "T_B": 1.0,
+        "energy_ablation": "full"
+      },
+      "calib_n_samples": 64
+    }
+  },
+  "tasks": {}
+}

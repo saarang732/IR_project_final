@@ -1,0 +1,1786 @@
+{
+  "model_key": "qwen-2.5-7b",
+  "condition": "M2",
+  "projection_coverage": {
+    "model_key": "qwen-2.5-7b",
+    "total_linear_modules": 197,
+    "matched_linear_modules": 196,
+    "matched_fraction": 0.9949238578680203,
+    "matched_projection_types": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "n_matched_types": 7
+  },
+  "per_projection_storage": [
+    {
+      "bits": 4,
+      "layer_idx": 0,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 0,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 0,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 0,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 0,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 0,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 0,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 1,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 1,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 1,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 1,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 1,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 1,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 1,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 2,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 2,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 2,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 2,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 2,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 2,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 2,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 3,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 3,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 3,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 3,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 3,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 3,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 3,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 4,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 4,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 4,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 4,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 4,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 4,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 4,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 5,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 5,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 5,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 5,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 5,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 5,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 5,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 6,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 6,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 6,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 6,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 6,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 6,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 6,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 7,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 7,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 7,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 7,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 7,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 7,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 7,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 8,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 8,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 8,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 8,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 8,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 8,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 8,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 9,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 9,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 9,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 9,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 9,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 9,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 9,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 10,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 10,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 10,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 10,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 10,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 10,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 10,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 11,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 11,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 11,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 11,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 11,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 11,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 11,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 12,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 12,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 12,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 12,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 12,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 12,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 12,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 13,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 13,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 13,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 13,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 13,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 13,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 13,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 14,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 14,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 14,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 14,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 14,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 14,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 14,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 15,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 15,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 15,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 15,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 15,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 15,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 15,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 16,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 16,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 16,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 16,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 16,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 16,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 16,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 17,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 17,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 17,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 17,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 17,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 17,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 17,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 18,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 18,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 18,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 18,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 18,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 18,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 18,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 19,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 19,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 19,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 19,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 19,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 19,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 19,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 20,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 20,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 20,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 20,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 20,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 20,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 20,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 21,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 21,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 21,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 21,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 21,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 21,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 21,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 22,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 22,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 22,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 22,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 22,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 22,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 22,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 23,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 23,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 23,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 23,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 23,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 23,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 23,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 24,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 24,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 24,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 24,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 24,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 24,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 24,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 25,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 25,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 25,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 25,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 25,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 25,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 25,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 26,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 26,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 26,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 26,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 26,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 26,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 26,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 27,
+      "proj_type": "down_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 27,
+      "proj_type": "gate_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 27,
+      "proj_type": "k_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    },
+    {
+      "bits": 4,
+      "layer_idx": 27,
+      "proj_type": "o_proj",
+      "stored_bytes": 7225344,
+      "dense_fp16_equivalent_bytes": 25690112,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 27,
+      "proj_type": "q_proj",
+      "stored_bytes": 7232512,
+      "dense_fp16_equivalent_bytes": 25697280,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 12845056
+    },
+    {
+      "bits": 4,
+      "layer_idx": 27,
+      "proj_type": "up_proj",
+      "stored_bytes": 38191104,
+      "dense_fp16_equivalent_bytes": 135790592,
+      "compression_ratio_vs_fp16": 0.28125,
+      "numel": 67895296
+    },
+    {
+      "bits": 4,
+      "layer_idx": 27,
+      "proj_type": "v_proj",
+      "stored_bytes": 1033216,
+      "dense_fp16_equivalent_bytes": 3671040,
+      "compression_ratio_vs_fp16": 0.2814504881450488,
+      "numel": 1835008
+    }
+  ]
+}

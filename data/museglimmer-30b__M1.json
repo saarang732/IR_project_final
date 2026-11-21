@@ -1,0 +1,78 @@
+{
+  "model_key": "museglimmer-30b",
+  "repo_id": "meta-models/Muse-Glimmer-30B",
+  "condition": "M1",
+  "timestamp": 1789089505.5012472,
+  "weights_gb": 35.63048416,
+  "weights_fp16_equivalent_gb": 59.553253728,
+  "compression": {
+    "actual_stored_weights_gb": 35.63048416,
+    "fp16_equivalent_weights_gb": 59.553253728,
+    "compression_ratio_vs_fp16_equivalent": 0.5982961791262752,
+    "space_saved_pct_vs_fp16_equivalent": 40.17038208737248,
+    "effective_avg_bits_per_weight": 9.572738866020403,
+    "compression_ratio_vs_measured_m0": 0.5982961755899402,
+    "space_saved_pct_vs_measured_m0": 40.170382441005984
+  },
+  "kv_cache_gb_ctx2048": 0.088604672,
+  "kv_cache_gb_ctx8192": 0.354418688,
+  "kv_cache_gb_ctx32768": 1.417674752,
+  "latency": {
+    "1": {
+      "ttft_ms": 21209.335327148438,
+      "itl_ms": 63.8633342016311,
+      "decode_tok_per_sec": 15.906983695302744,
+      "prefill_tok_per_sec": 48.28062662997536
+    },
+    "8": {
+      "ttft_ms": 3744.7757720947266,
+      "itl_ms": 69.7656207614475,
+      "decode_tok_per_sec": 116.48981315271408,
+      "prefill_tok_per_sec": 2187.5809123326003
+    },
+    "16": {
+      "ttft_ms": 7419.497013092041,
+      "itl_ms": 71.80120074559771,
+      "decode_tok_per_sec": 226.3746021679842,
+      "prefill_tok_per_sec": 2208.2359452520413
+    }
+  },
+  "throughput": {
+    "decode_tok_per_sec_by_bs": {
+      "1": 15.906983695302744,
+      "8": 116.48981315271408,
+      "16": 226.3746021679842
+    },
+    "best_throughput_tok_per_sec": 226.3746021679842,
+    "best_throughput_batch_size": 16,
+    "throughput_scaling_efficiency_pct": 88.94466044921496
+  },
+  "energy_total_j": 425.6497382087707,
+  "energy_per_tok_j": 13.301554319024085,
+  "carbon_g_measured_window": 0.08394758725784089,
+  "carbon_per_1k_requests_g": 83.9475872578409,
+  "peak_vram_gb": 93.748073984,
+  "current_vram_gb_after_load": 86.03669504,
+  "tasks": {
+    "sst2": {
+      "sst2_acc": 94.0
+    },
+    "squad_v2": {
+      "squad_em": 31.2,
+      "squad_f1": 37.98611251212189
+    },
+    "gsm8k": {
+      "gsm8k_strict_acc": 94.75
+    },
+    "summarization": {
+      "rouge1": 24.820565120768894,
+      "rouge2": 9.092532584293073,
+      "rougeL": 17.957872115090094
+    },
+    "icd10": {
+      "icd10_micro_f1": 7.088781830695115,
+      "icd10_macro_f1": 9.790314427257108,
+      "icd10_top3_acc": 41.2
+    }
+  }
+}

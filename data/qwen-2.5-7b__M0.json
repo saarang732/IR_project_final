@@ -1,0 +1,39 @@
+{
+  "model_key": "qwen-2.5-7b",
+  "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+  "condition": "M0",
+  "timestamp": 1791455598.080385,
+  "weights_gb": 15.231233536,
+  "weights_fp16_equivalent_gb": 15.23123328,
+  "compression": {
+    "actual_stored_weights_gb": 15.231233536,
+    "fp16_equivalent_weights_gb": 15.23123328,
+    "compression_ratio_vs_fp16_equivalent": 1.0000000168075687,
+    "space_saved_pct_vs_fp16_equivalent": -1.6807568670174078e-06,
+    "effective_avg_bits_per_weight": 16.0000002689211
+  },
+  "peak_vram_gb": 15.231234048,
+  "current_vram_gb_after_load": 15.231234048,
+  "tasks": {
+    "sst2": {
+      "sst2_acc": 93.0
+    },
+    "squad_v2": {
+      "squad_em": 28.6,
+      "squad_f1": 36.69981383654005
+    },
+    "gsm8k": {
+      "gsm8k_strict_acc": 84.75
+    },
+    "summarization": {
+      "rouge1": 25.619997290604402,
+      "rouge2": 8.60796092335297,
+      "rougeL": 17.58652868460461
+    },
+    "icd10_synthetic_probe": {
+      "icd10_synthetic_probe_micro_f1": 0.24562480810561862,
+      "icd10_synthetic_probe_macro_f1": 0.2956802956802957,
+      "icd10_synthetic_probe_top3_acc": 1.6
+    }
+  }
+}

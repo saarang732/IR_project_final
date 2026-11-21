@@ -1,0 +1,76 @@
+{
+  "model_key": "llama-3.1-8b",
+  "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "condition": "M0",
+  "timestamp": 1788918694.9061592,
+  "weights_gb": 16.060523008,
+  "weights_fp16_equivalent_gb": 16.060522752,
+  "compression": {
+    "actual_stored_weights_gb": 16.060523008,
+    "fp16_equivalent_weights_gb": 16.060522752,
+    "compression_ratio_vs_fp16_equivalent": 1.0000000159397053,
+    "space_saved_pct_vs_fp16_equivalent": -1.5939705333423149e-06,
+    "effective_avg_bits_per_weight": 16.000000255035285
+  },
+  "kv_cache_gb_ctx2048": 0.033554432,
+  "kv_cache_gb_ctx8192": 0.134217728,
+  "kv_cache_gb_ctx32768": 0.536870912,
+  "latency": {
+    "1": {
+      "ttft_ms": 1133.7566375732422,
+      "itl_ms": 61.61375651283869,
+      "decode_tok_per_sec": 16.487763015412547,
+      "prefill_tok_per_sec": 903.1920661490709
+    },
+    "8": {
+      "ttft_ms": 1125.0054836273193,
+      "itl_ms": 62.06925710042318,
+      "decode_tok_per_sec": 130.93412917501664,
+      "prefill_tok_per_sec": 7281.742284123625
+    },
+    "16": {
+      "ttft_ms": 2211.414098739624,
+      "itl_ms": 65.29066297743056,
+      "decode_tok_per_sec": 248.94782060318283,
+      "prefill_tok_per_sec": 7408.8340168121
+    }
+  },
+  "throughput": {
+    "decode_tok_per_sec_by_bs": {
+      "1": 16.487763015412547,
+      "8": 130.93412917501664,
+      "16": 248.94782060318283
+    },
+    "best_throughput_tok_per_sec": 248.94782060318283,
+    "best_throughput_batch_size": 16,
+    "throughput_scaling_efficiency_pct": 94.36840384686724
+  },
+  "energy_total_j": 257.3319992131114,
+  "energy_per_tok_j": 8.04162497540973,
+  "carbon_g_measured_window": 0.050751588733696965,
+  "carbon_per_1k_requests_g": 50.75158873369696,
+  "peak_vram_gb": 22.578603008,
+  "current_vram_gb_after_load": 16.094077952,
+  "tasks": {
+    "sst2": {
+      "sst2_acc": 94.375
+    },
+    "squad_v2": {
+      "squad_em": 4.8,
+      "squad_f1": 12.827454738601455
+    },
+    "gsm8k": {
+      "gsm8k_strict_acc": 79.0
+    },
+    "summarization": {
+      "rouge1": 25.221118477331967,
+      "rouge2": 9.247903995844624,
+      "rougeL": 17.737882638250802
+    },
+    "icd10": {
+      "icd10_micro_f1": 2.1206581352833638,
+      "icd10_macro_f1": 1.8652599937370364,
+      "icd10_top3_acc": 11.6
+    }
+  }
+}

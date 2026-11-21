@@ -1,0 +1,112 @@
+"""Unit tests for Phase 3: Quantizer, Packer, and Storage Accounting."""
+
+import pytest
+import torch
+import torch.nn as nn
+from beacon_sw.packer import (
+    QuantizationConfig,
+    SuperWeightBlockwiseQuantizer,
+    SparseSuperWeightDict,
+    audit_packed_storage,
+    compute_layer_buffer_bytes,
+)
+
+
+def test_sparse_dict_exact_restoration():
+    s_dict = SparseSuperWeightDict()
+    s_dict.add(layer_idx=1, module_name="down_proj", row=10, col=25, value=123.456)
+    assert s_dict.get(1, "down_proj", 10, 25) == pytest.approx(123.456, rel=1e-5)
+    assert s_dict.byte_size() == 8
+
+    tensor = torch.zeros((32, 64))
+    s_dict.restore_to_tensor(1, "down_proj", tensor)
+    assert tensor[10, 25].item() == pytest.approx(123.456, rel=1e-5)
+    assert tensor.sum().item() == pytest.approx(123.456, rel=1e-5)
+
+
+def test_quantizer_super_weight_preservation_and_clipping():
+    torch.manual_seed(42)
+    # Weight matrix: 64 x 128
+    W = torch.randn(64, 128) * 0.1
+    # Introduce an extreme super weight
+    sw_row, sw_col = 5, 20
+    sw_val = 88.88
+    W[sw_row, sw_col] = sw_val
+
+    # Non-super-weight outlier
+    outlier_row, outlier_col = 15, 30
+    W[outlier_row, outlier_col] = 12.0
+
+    # 1. Quantize WITH super-weight preservation & percentile clipping
+    cfg = QuantizationConfig(
+        block_size=128,
+        meta_dtype="fp16",
+        preserve_super_weights=True,
+        outlier_clip="percentile",
+        clip_threshold=99.9
+    )
+    quantizer = SuperWeightBlockwiseQuantizer(cfg)
+    sw_list = [{"layer": 0, "module": "down_proj", "row": sw_row, "col": sw_col}]
+
+    w_dequant = quantizer.quantize_and_dequantize(
+        W, bits=4, layer_idx=0, module_name="down_proj", super_weights=sw_list
+    )
+
+    # Super weight MUST be restored to exact value
+    assert w_dequant[sw_row, sw_col].item() == pytest.approx(sw_val, rel=1e-5)
+
+    # Normal weights should have low quantization error
+    normal_mask = torch.ones_like(W, dtype=torch.bool)
+    normal_mask[sw_row, sw_col] = False
+    normal_mask[outlier_row, outlier_col] = False
+    normal_rmse = torch.sqrt(((w_dequant[normal_mask] - W[normal_mask])**2).mean()).item()
+    assert normal_rmse < 0.05, f"Normal weights distorted: RMSE {normal_rmse}"
+
+
+def test_block_sizes_and_meta_dtype():
+    numel = 67895296
+    bits = 4
+
+    # Block 128, FP32 meta (original BEACON: 8 bytes per 128 weights = 0.5 b/w)
+    bytes_128_fp32 = compute_layer_buffer_bytes(numel, bits, block_size=128, meta_dtype="fp32")
+    # Block 512, FP16 meta (BEACON-SW: 4 bytes per 512 weights = 0.0625 b/w)
+    bytes_512_fp16 = compute_layer_buffer_bytes(numel, bits, block_size=512, meta_dtype="fp16")
+
+    # Ratio of metadata reduction
+    meta_128_fp32 = ((numel + 127) // 128) * 8
+    meta_512_fp16 = ((numel + 511) // 512) * 4
+    reduction = (meta_128_fp32 - meta_512_fp16) / meta_128_fp32
+    assert reduction == pytest.approx(0.875, rel=1e-3), f"Expected 87.5% metadata reduction, got {reduction}"
+    assert bytes_512_fp16 < bytes_128_fp32
+
+
+def test_exact_baseline_storage_reproduction():
+    import json
+    # Verify that audit_packed_storage matches original BEACON exactly on logged allocations
+    with open("data/qwen-2.5-7b__BOSESIR__audit.json") as f:
+        qwen_bose_audit = json.load(f)
+    with open("data/qwen-2.5-7b__BOSESIR.json") as f:
+        qwen_bose = json.load(f)
+
+    # Extract assigned bits for SST-2
+    sst2_layers = qwen_bose_audit["bosesir"]["sst2"]["per_layer"]
+    assigned_bits = {}
+    for l in sst2_layers:
+        l_idx = l["layer_idx"]
+        for p_name, b in l["assigned_bits_per_proj"].items():
+            ptype = p_name.split(".")[-1]
+            assigned_bits[(l_idx, ptype)] = b
+
+    # Audit with original BEACON settings: block 128, fp32 meta, 2 core layers
+    audit = audit_packed_storage(
+        model_key="qwen-2.5-7b",
+        assigned_bits=assigned_bits,
+        block_size=128,
+        meta_dtype="fp32",
+        protected_core_layers=2,
+        preserved_super_weights_count=0
+    )
+
+    logged_gb = qwen_bose["bosesir"]["sst2"]["weights_gb"]
+    assert audit["total_packed_gb"] == pytest.approx(logged_gb, abs=1e-9)
+    assert audit["total_packed_bytes"] == int(round(logged_gb * 1e9))

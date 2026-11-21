@@ -1,0 +1,134 @@
+[
+  {
+    "row_id": 1,
+    "name": "Original BEACON",
+    "description": "p=2, c=7, 16-bit core (ceil(0.1*L)), block-128, FP32 metadata",
+    "config": {
+      "p_floor": 2,
+      "c_ceiling": 7,
+      "rho": 0.5,
+      "protected_core_layers": 2,
+      "preserve_super_weights": false,
+      "outlier_clip": null,
+      "block_size": 128,
+      "meta_dtype": "fp32"
+    },
+    "storage": {
+      "weight_payload_bytes": 3503489024,
+      "metadata_bytes": 378699776,
+      "core_fp16_bytes": 932184064,
+      "super_weight_dict_bytes": 0,
+      "bias_bytes": 258048,
+      "embeddings_and_norms_bytes": 2180398592,
+      "total_packed_bytes": 6995029504,
+      "total_packed_gb": 6.995029504,
+      "effective_avg_bits_per_weight": 7.348214311826486
+    }
+  },
+  {
+    "row_id": 2,
+    "name": "Dissolve Core w/o SW",
+    "description": "Protected core dissolved (0), without SW preservation (expected collapse)",
+    "config": {
+      "p_floor": 2,
+      "c_ceiling": 7,
+      "rho": 0.5,
+      "protected_core_layers": 0,
+      "preserve_super_weights": false,
+      "outlier_clip": null,
+      "block_size": 128,
+      "meta_dtype": "fp32"
+    },
+    "storage": {
+      "weight_payload_bytes": 3740205056,
+      "metadata_bytes": 407830528,
+      "core_fp16_bytes": 0,
+      "super_weight_dict_bytes": 0,
+      "bias_bytes": 258048,
+      "embeddings_and_norms_bytes": 2180398592,
+      "total_packed_bytes": 6328692224,
+      "total_packed_gb": 6.328692224,
+      "effective_avg_bits_per_weight": 6.648233113091068
+    }
+  },
+  {
+    "row_id": 3,
+    "name": "Row 2 + SW Preservation",
+    "description": "Protected core dissolved (0), sparse FP16 Super Weight preservation active",
+    "config": {
+      "p_floor": 2,
+      "c_ceiling": 7,
+      "rho": 0.5,
+      "protected_core_layers": 0,
+      "preserve_super_weights": true,
+      "outlier_clip": null,
+      "block_size": 128,
+      "meta_dtype": "fp32"
+    },
+    "storage": {
+      "weight_payload_bytes": 3740205056,
+      "metadata_bytes": 407830528,
+      "core_fp16_bytes": 0,
+      "super_weight_dict_bytes": 16,
+      "bias_bytes": 258048,
+      "embeddings_and_norms_bytes": 2180398592,
+      "total_packed_bytes": 6328692240,
+      "total_packed_gb": 6.32869224,
+      "effective_avg_bits_per_weight": 6.648233129898922
+    }
+  },
+  {
+    "row_id": 4,
+    "name": "Row 3 + Clip + Block-512/FP16",
+    "description": "SW preservation + percentile outlier clip + Block-512 + FP16 metadata",
+    "config": {
+      "p_floor": 2,
+      "c_ceiling": 7,
+      "rho": 0.5,
+      "protected_core_layers": 0,
+      "preserve_super_weights": true,
+      "outlier_clip": "percentile",
+      "clip_threshold": 99.95,
+      "block_size": 512,
+      "meta_dtype": "fp16"
+    },
+    "storage": {
+      "weight_payload_bytes": 3740205056,
+      "metadata_bytes": 50978816,
+      "core_fp16_bytes": 0,
+      "super_weight_dict_bytes": 16,
+      "bias_bytes": 258048,
+      "embeddings_and_norms_bytes": 2180398592,
+      "total_packed_bytes": 5971840528,
+      "total_packed_gb": 5.971840528,
+      "effective_avg_bits_per_weight": 6.273363680696641
+    }
+  },
+  {
+    "row_id": 5,
+    "name": "Final BEACON-SW",
+    "description": "Row 4 + Floor p=3 (4-bit MLP floor), Ceiling c=5 (6-bit cap)",
+    "config": {
+      "p_floor": 3,
+      "c_ceiling": 5,
+      "rho": 0.45,
+      "protected_core_layers": 0,
+      "preserve_super_weights": true,
+      "outlier_clip": "percentile",
+      "clip_threshold": 99.95,
+      "block_size": 512,
+      "meta_dtype": "fp16"
+    },
+    "storage": {
+      "weight_payload_bytes": 3262644224,
+      "metadata_bytes": 50978816,
+      "core_fp16_bytes": 0,
+      "super_weight_dict_bytes": 16,
+      "bias_bytes": 258048,
+      "embeddings_and_norms_bytes": 2180398592,
+      "total_packed_bytes": 5494279696,
+      "total_packed_gb": 5.494279696,
+      "effective_avg_bits_per_weight": 5.771690408487643
+    }
+  }
+]

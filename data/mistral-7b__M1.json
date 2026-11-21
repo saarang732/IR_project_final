@@ -1,0 +1,41 @@
+{
+  "model_key": "mistral-7b",
+  "repo_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "condition": "M1",
+  "timestamp": 1791478429.1754012,
+  "weights_gb": 7.952933376,
+  "weights_fp16_equivalent_gb": 14.49604736,
+  "compression": {
+    "actual_stored_weights_gb": 7.952933376,
+    "fp16_equivalent_weights_gb": 14.49604736,
+    "compression_ratio_vs_fp16_equivalent": 0.5486277175076779,
+    "space_saved_pct_vs_fp16_equivalent": 45.13722824923221,
+    "effective_avg_bits_per_weight": 8.778043480122847,
+    "compression_ratio_vs_measured_m0": 0.54862770781892,
+    "space_saved_pct_vs_measured_m0": 45.137229218108
+  },
+  "peak_vram_gb": 15.057036288,
+  "current_vram_gb_after_load": 8.021091328,
+  "tasks": {
+    "sst2": {
+      "sst2_acc": 94.875
+    },
+    "squad_v2": {
+      "squad_em": 21.6,
+      "squad_f1": 30.037499498399203
+    },
+    "gsm8k": {
+      "gsm8k_strict_acc": 45.75
+    },
+    "summarization": {
+      "rouge1": 30.70517824966728,
+      "rouge2": 11.41338040318704,
+      "rougeL": 21.373418528733414
+    },
+    "icd10_synthetic_probe": {
+      "icd10_synthetic_probe_micro_f1": 0.9023354564755839,
+      "icd10_synthetic_probe_macro_f1": 0.24002797872144607,
+      "icd10_synthetic_probe_top3_acc": 3.4
+    }
+  }
+}

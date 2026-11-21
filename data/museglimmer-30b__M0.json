@@ -1,0 +1,76 @@
+{
+  "model_key": "museglimmer-30b",
+  "repo_id": "meta-models/Muse-Glimmer-30B",
+  "condition": "M0",
+  "timestamp": 1789079177.1035886,
+  "weights_gb": 59.55325408,
+  "weights_fp16_equivalent_gb": 59.553253728,
+  "compression": {
+    "actual_stored_weights_gb": 59.55325408,
+    "fp16_equivalent_weights_gb": 59.553253728,
+    "compression_ratio_vs_fp16_equivalent": 1.0000000059106762,
+    "space_saved_pct_vs_fp16_equivalent": -5.91067617072838e-07,
+    "effective_avg_bits_per_weight": 16.00000009457082
+  },
+  "kv_cache_gb_ctx2048": 0.088604672,
+  "kv_cache_gb_ctx8192": 0.354418688,
+  "kv_cache_gb_ctx32768": 1.417674752,
+  "latency": {
+    "1": {
+      "ttft_ms": 1670.257806777954,
+      "itl_ms": 136.24573510790628,
+      "decode_tok_per_sec": 7.456182133469697,
+      "prefill_tok_per_sec": 613.0790084288657
+    },
+    "8": {
+      "ttft_ms": 3710.3397846221924,
+      "itl_ms": 133.8815764775352,
+      "decode_tok_per_sec": 60.702781822619215,
+      "prefill_tok_per_sec": 2207.8840417668525
+    },
+    "16": {
+      "ttft_ms": 7310.012102127075,
+      "itl_ms": 145.96571997990685,
+      "decode_tok_per_sec": 111.35469517230294,
+      "prefill_tok_per_sec": 2241.3095588764572
+    }
+  },
+  "throughput": {
+    "decode_tok_per_sec_by_bs": {
+      "1": 7.456182133469697,
+      "8": 60.702781822619215,
+      "16": 111.35469517230294
+    },
+    "best_throughput_tok_per_sec": 111.35469517230294,
+    "best_throughput_batch_size": 16,
+    "throughput_scaling_efficiency_pct": 93.34091259691758
+  },
+  "energy_total_j": 649.8367235822318,
+  "energy_per_tok_j": 20.307397611944744,
+  "carbon_g_measured_window": 0.1281622427064957,
+  "carbon_per_1k_requests_g": 128.1622427064957,
+  "peak_vram_gb": 67.39038976,
+  "current_vram_gb_after_load": 59.679010816,
+  "tasks": {
+    "sst2": {
+      "sst2_acc": 94.125
+    },
+    "squad_v2": {
+      "squad_em": 30.0,
+      "squad_f1": 36.766695644589
+    },
+    "gsm8k": {
+      "gsm8k_strict_acc": 95.0
+    },
+    "summarization": {
+      "rouge1": 24.75580190825265,
+      "rouge2": 8.965298476514869,
+      "rougeL": 17.997984105156707
+    },
+    "icd10": {
+      "icd10_micro_f1": 7.078729281767955,
+      "icd10_macro_f1": 9.455143660839875,
+      "icd10_top3_acc": 41.0
+    }
+  }
+}

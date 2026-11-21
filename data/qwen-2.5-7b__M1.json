@@ -1,0 +1,41 @@
+{
+  "model_key": "qwen-2.5-7b",
+  "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+  "condition": "M1",
+  "timestamp": 1791458468.4567163,
+  "weights_gb": 9.113775616,
+  "weights_fp16_equivalent_gb": 15.23123328,
+  "compression": {
+    "actual_stored_weights_gb": 9.113775616,
+    "fp16_equivalent_weights_gb": 15.23123328,
+    "compression_ratio_vs_fp16_equivalent": 0.5983609763214132,
+    "space_saved_pct_vs_fp16_equivalent": 40.16390236785868,
+    "effective_avg_bits_per_weight": 9.57377562114261,
+    "compression_ratio_vs_measured_m0": 0.5983609662644201,
+    "space_saved_pct_vs_measured_m0": 40.163903373557986
+  },
+  "peak_vram_gb": 15.853613056,
+  "current_vram_gb_after_load": 9.148379136,
+  "tasks": {
+    "sst2": {
+      "sst2_acc": 93.125
+    },
+    "squad_v2": {
+      "squad_em": 30.2,
+      "squad_f1": 38.272792806636154
+    },
+    "gsm8k": {
+      "gsm8k_strict_acc": 86.5
+    },
+    "summarization": {
+      "rouge1": 25.620035138216156,
+      "rouge2": 8.577666002405842,
+      "rougeL": 17.522073513237885
+    },
+    "icd10_synthetic_probe": {
+      "icd10_synthetic_probe_micro_f1": 0.2738059020383328,
+      "icd10_synthetic_probe_macro_f1": 0.3848797250859106,
+      "icd10_synthetic_probe_top3_acc": 1.8
+    }
+  }
+}
