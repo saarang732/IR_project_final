@@ -28,6 +28,7 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+repo.zip
 
 # Testing & quality assurance
 .pytest_cache/
