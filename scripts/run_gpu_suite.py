@@ -521,6 +521,8 @@ def run_gpu_eval(args):
                 b = assigned.get((l_idx, ptype), 4)
 
                 with torch.no_grad():
+                    if getattr(module.weight, "is_meta", False):
+                        continue
                     w_cpu = module.weight.data.cpu()
                     w_q = quantizer.quantize_and_dequantize(
                         w_cpu,

@@ -45,14 +45,13 @@ def plot_pareto_frontier():
 
     for ax, m in zip(axes, models_to_plot):
         for cond in ["M0", "M1", "M2", "M3", "BEACON", "BEACON_SW"]:
-            # Check if condition exists for this model
-            v = TAB[m].get((cond, "gsm8k"))
-            if v is None or np.isnan(v[0]):
+            # Check if any task metrics exist for this model/condition
+            vals = [ret(m, cond, t) for t in TASKS4 if (cond, t) in TAB[m] and not np.isnan(ret(m, cond, t))]
+            if not vals:
                 continue
 
             x = storage_pct(m, cond)
-            vals = [ret(m, cond, t) for t in TASKS4]
-            y = np.mean(vals)
+            y = float(np.mean(vals))
             y_err_min = min(vals)
             y_err_max = max(vals)
 
