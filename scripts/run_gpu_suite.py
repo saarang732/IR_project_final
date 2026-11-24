@@ -71,7 +71,10 @@ class RealTaskEvaluator:
             return {"gsm8k_strict_acc": float("nan")}
 
         print(f"Loading GSM8K test split (evaluating {n_samples} samples)...")
-        ds = load_dataset("gsm8k", "main", split="test")
+        try:
+            ds = load_dataset("openai/gsm8k", "main", split="test")
+        except Exception:
+            ds = load_dataset("gsm8k", "main", split="test")
         if n_samples > 0:
             ds = ds.select(range(min(n_samples, len(ds))))
 
@@ -122,7 +125,10 @@ class RealTaskEvaluator:
             return {"sst2_acc": float("nan")}
 
         print(f"Loading SST-2 validation split (evaluating {n_samples} samples)...")
-        ds = load_dataset("glue", "sst2", split="validation")
+        try:
+            ds = load_dataset("nyu-mll/glue", "sst2", split="validation")
+        except Exception:
+            ds = load_dataset("glue", "sst2", split="validation")
         if n_samples > 0:
             ds = ds.select(range(min(n_samples, len(ds))))
 
@@ -160,7 +166,10 @@ class RealTaskEvaluator:
         except ImportError:
             return {"squad_f1": float("nan"), "squad_em": float("nan")}
 
-        ds = load_dataset("squad_v2", split="validation")
+        try:
+            ds = load_dataset("rajpurkar/squad_v2", split="validation")
+        except Exception:
+            ds = load_dataset("squad_v2", split="validation")
         if n_samples > 0:
             ds = ds.select(range(min(n_samples, len(ds))))
 
@@ -208,7 +217,10 @@ class RealTaskEvaluator:
         except ImportError:
             return {"rougeL": float("nan")}
 
-        ds = load_dataset("cnn_dailymail", "3.0.0", split="test")
+        try:
+            ds = load_dataset("abisee/cnn_dailymail", "3.0.0", split="test")
+        except Exception:
+            ds = load_dataset("cnn_dailymail", "3.0.0", split="test")
         if n_samples > 0:
             ds = ds.select(range(min(n_samples, len(ds))))
 
