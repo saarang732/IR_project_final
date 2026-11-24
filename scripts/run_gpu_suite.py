@@ -81,7 +81,7 @@ class RealTaskEvaluator:
         correct = 0
         total = 0
 
-        for item in ds:
+        for idx, item in enumerate(ds):
             q = item["question"]
             gold_answer_str = item["answer"]
             # Extract ground truth after '####'
@@ -95,7 +95,7 @@ class RealTaskEvaluator:
 
             outputs = self.model.generate(
                 **inputs,
-                max_new_tokens=128,
+                max_new_tokens=64,
                 do_sample=False,
                 pad_token_id=self.tokenizer.eos_token_id
             )
@@ -112,6 +112,7 @@ class RealTaskEvaluator:
             if pred == gold:
                 correct += 1
             total += 1
+            print(f"  [GSM8K {total}/{len(ds)}] Pred: {pred} | Gold: {gold} | Acc: {100.0 * correct / total:.1f}%", flush=True)
 
         acc = (100.0 * correct / total) if total > 0 else 0.0
         return {"gsm8k_strict_acc": acc}
@@ -154,6 +155,8 @@ class RealTaskEvaluator:
             if gold_str in pred_text:
                 correct += 1
             total += 1
+            if total % 10 == 0 or total == len(ds):
+                print(f"  [SST-2 {total}/{len(ds)}] Current Acc: {100.0 * correct / total:.1f}%", flush=True)
 
         acc = (100.0 * correct / total) if total > 0 else 0.0
         return {"sst2_acc": acc}
@@ -453,14 +456,12 @@ def run_gpu_eval(args):
         if tokenizer.pad_token_id is None:
             tokenizer.pad_token_id = tokenizer.eos_token_id
 
-        # Use device_map="auto" and cap GPU 0 at 12GiB so 2.5GiB remains free for KV cache and inference
+        # Use device_map="auto" without artificial memory capping so model stays 100% on GPU
         device_map = "auto" if args.device == "cuda" else args.device
-        max_mem = {0: "12GiB", "cpu": "24GiB"} if args.device == "cuda" and torch.cuda.is_available() else None
         model = AutoModelForCausalLM.from_pretrained(
             repo_id,
             torch_dtype=torch.float16,
             device_map=device_map,
-            max_memory=max_mem,
             low_cpu_mem_usage=True
         )
 
