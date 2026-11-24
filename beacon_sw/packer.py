@@ -76,8 +76,12 @@ class SuperWeightBlockwiseQuantizer:
             q_hi = self.cfg.clip_threshold / 100.0
             q_lo = 1.0 - q_hi
             vals_for_q = valid_vals.cpu() if valid_vals.is_cuda else valid_vals
-            lo = float(torch.quantile(vals_for_q.float(), q_lo).item())
-            hi = float(torch.quantile(vals_for_q.float(), q_hi).item())
+            vals_flat = vals_for_q.flatten()
+            if vals_flat.numel() > 1_000_000:
+                stride = vals_flat.numel() // 1_000_000
+                vals_flat = vals_flat[::stride]
+            lo = float(torch.quantile(vals_flat.float(), q_lo).item())
+            hi = float(torch.quantile(vals_flat.float(), q_hi).item())
         elif self.cfg.outlier_clip == "zscore":
             mean = valid_vals.mean().item()
             std = valid_vals.std().item() + 1e-8
