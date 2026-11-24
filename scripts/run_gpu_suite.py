@@ -465,8 +465,12 @@ def run_gpu_eval(args):
             low_cpu_mem_usage=True
         )
 
-        # Detect or load super weights
-        sw_coords = get_super_weights_for_model(model_key, model=model, top_k=2)
+        # Detect real super weights via single forward pass on calibration prompt
+        calib_dev = next(model.parameters()).device
+        calib_inputs = tokenizer("The key insight behind transformer architectures is", return_tensors="pt").to(calib_dev)
+        sw_coords = get_super_weights_for_model(
+            model_key, model=model, input_ids=calib_inputs["input_ids"], top_k=2
+        )
         print(f"Super Weights for {model_key}: {sw_coords}")
 
         existing_ckpt = ckpt_mgr.load_checkpoint(model_key) if args.resume else None
@@ -554,7 +558,7 @@ def run_gpu_eval(args):
         for t in args.tasks:
             if existing_ckpt and t in existing_ckpt.get("beacon_sw", {}):
                 prev_metric = existing_ckpt["beacon_sw"][t].get("task_metrics", {})
-                if any(np.isfinite(list(prev_metric.values()))):
+                if any(np.isfinite(v) and v > 0.0 for v in prev_metric.values()):
                     print(f"Skipping {model_key} -> {t} (already completed: {prev_metric})")
                     continue
 

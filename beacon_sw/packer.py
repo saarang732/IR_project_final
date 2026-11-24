@@ -108,9 +108,10 @@ class SuperWeightBlockwiseQuantizer:
         if bits == 16:
             return weight.clone()
 
+        orig_dtype = weight.dtype
         orig_shape = weight.shape
-        w_flat = weight.clone().flatten()
-        total_numel = w_flat.numel()
+        w_float = weight.float()
+        total_numel = w_float.numel()
 
         # Build mask for super weights in this module
         sw_mask = torch.zeros(orig_shape, dtype=torch.bool, device=weight.device)
@@ -127,7 +128,7 @@ class SuperWeightBlockwiseQuantizer:
                     has_sw = True
 
         # Outlier clipping
-        w_work = weight.clone()
+        w_work = w_float.clone()
         if self.cfg.outlier_clip:
             w_work = self.clip_outliers(w_work, mask=sw_mask if has_sw else None)
 
@@ -135,7 +136,7 @@ class SuperWeightBlockwiseQuantizer:
         block_size = self.cfg.block_size
         pad_len = (block_size - (total_numel % block_size)) % block_size
         if pad_len > 0:
-            w_work_flat = torch.cat([w_work.flatten(), torch.zeros(pad_len, device=weight.device)])
+            w_work_flat = torch.cat([w_work.flatten(), torch.zeros(pad_len, dtype=torch.float32, device=weight.device)])
             sw_mask_flat = torch.cat([sw_mask.flatten(), torch.zeros(pad_len, dtype=torch.bool, device=weight.device)])
         else:
             w_work_flat = w_work.flatten()
@@ -156,17 +157,19 @@ class SuperWeightBlockwiseQuantizer:
         else:
             clean_blocks = blocks
 
-        # Min-max affine quantization
+        # Min-max affine quantization (in float32)
         b_min = clean_blocks.amin(dim=-1, keepdim=True)
         b_max = clean_blocks.amax(dim=-1, keepdim=True)
 
         qmax = 2**bits - 1
         scales = (b_max - b_min) / float(qmax)
-        scales = torch.clamp(scales, min=1e-8)
 
         if self.cfg.meta_dtype == "fp16":
             scales = scales.half().float()
             b_min = b_min.half().float()
+
+        # Clamp AFTER half() conversion so scales never underflows to 0.0
+        scales = torch.clamp(scales, min=1e-5)
 
         # Quantize
         q = torch.clamp(torch.round((clean_blocks - b_min) / scales), 0, qmax)
@@ -174,7 +177,7 @@ class SuperWeightBlockwiseQuantizer:
         # Dequantize
         w_hat_blocks = q * scales + b_min
         w_hat_flat = w_hat_blocks.flatten()[:total_numel]
-        w_hat = w_hat_flat.view(orig_shape)
+        w_hat = w_hat_flat.view(orig_shape).to(orig_dtype)
 
         # Restore exact super weights
         if has_sw:

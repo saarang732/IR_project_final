@@ -110,3 +110,20 @@ def test_exact_baseline_storage_reproduction():
     logged_gb = qwen_bose["bosesir"]["sst2"]["weights_gb"]
     assert audit["total_packed_gb"] == pytest.approx(logged_gb, abs=1e-9)
     assert audit["total_packed_bytes"] == int(round(logged_gb * 1e9))
+
+
+def test_fp16_zero_block_no_nan():
+    """Verify FP16 constant/zero blocks with FP16 metadata never underflow to NaN."""
+    q = SuperWeightBlockwiseQuantizer(QuantizationConfig(
+        block_size=512,
+        meta_dtype="fp16",
+        preserve_super_weights=True,
+        outlier_clip="percentile",
+        clip_threshold=99.95,
+    ))
+    w = torch.randn(1024, 1024, dtype=torch.float16) * 0.01
+    w[0, :512] = 0.0  # Constant block where b_max == b_min
+    out = q.quantize_and_dequantize(w, bits=4, layer_idx=0, module_name="q_proj")
+    assert out.dtype == torch.float16
+    assert not torch.isnan(out).any()
+    assert not torch.isinf(out).any()
