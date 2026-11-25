@@ -459,15 +459,22 @@ class SequentialGPTQQuantizer:
                     def _fn(m, args, _out):
                         x = args[0].detach().reshape(-1, args[0].shape[-1])
                         in_f = x.shape[-1]
-                        # Check if GPU has safe room for float32 H + Hinv; else accumulate on CPU
-                        target_dev = x.device
-                        if target_dev.type == "cuda":
-                            free_b = torch.cuda.mem_get_info(target_dev)[0]
-                            needed_b = (in_f * in_f * 4) * 2.5
-                            if free_b < needed_b + 250_000_000:
-                                target_dev = torch.device("cpu")
-                        xf = x.to(target_dev, dtype=torch.float32)
+                        if gk in hessians:
+                            # Always accumulate onto the already-chosen Hessian device
+                            target_dev = hessians[gk].device
+                        else:
+                            # Decide once on batch 0 whether CUDA has safe room for H + Cholesky factor
+                            target_dev = x.device
+                            if target_dev.type == "cuda":
+                                free_b = torch.cuda.mem_get_info(target_dev)[0]
+                                needed_b = (in_f * in_f * 4) * 2.2
+                                if free_b < needed_b + 250_000_000:
+                                    target_dev = torch.device("cpu")
+                        # Compute fast fp32 outer-product on x's current device, then move only if needed
+                        xf = x.float()
                         h_chunk = (xf.t() @ xf) * scale_factor
+                        if h_chunk.device != target_dev:
+                            h_chunk = h_chunk.to(target_dev)
                         if gk in hessians:
                             hessians[gk].add_(h_chunk)
                         else:

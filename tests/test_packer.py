@@ -158,3 +158,21 @@ def test_sequential_gptq_beats_rtn_and_preserves_super_weight():
     err_rtn = (y_ref - X.float() @ w_rtn.float().t()).pow(2).mean().item()
     err_gptq = (y_ref - X.float() @ w_gptq.float().t()).pow(2).mean().item()
     assert err_gptq < err_rtn, f"Expected GPTQ MSE ({err_gptq:.4f}) < RTN MSE ({err_rtn:.4f})"
+
+
+def test_sequential_gptq_multi_batch_tiny_transformer():
+    """Verify multi-batch GPTQ quantize_model accumulates cleanly and preserves SW."""
+    from tests.test_super_weight import TinyTransformer
+
+    torch.manual_seed(11)
+    model = TinyTransformer(num_layers=2, hidden_dim=128, intermediate_dim=256)
+    with torch.no_grad():
+        model.layers[1].mlp.down_proj.weight[10, 20] = 95.0
+    sw = [{"layer": 1, "module": "down_proj", "row": 10, "col": 20}]
+    batches = [torch.randint(0, 1000, (1, 16)) for _ in range(4)]
+
+    gptq = SequentialGPTQQuantizer(QuantizationConfig(block_size=128, meta_dtype="fp16", outlier_clip=None))
+    gptq.quantize_model(model, batches, {}, super_weights=sw)
+    assert model.layers[1].mlp.down_proj.weight[10, 20].item() == pytest.approx(95.0, rel=1e-4)
+    for p in model.parameters():
+        assert not torch.isnan(p).any()
