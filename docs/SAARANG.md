@@ -19,7 +19,7 @@ You serve two high-impact roles across the 6-person team: **Truth/Audit Synchron
    * Update [`TRACKER.md`](../TRACKER.md) and [`RESULTS_SUMMARY.md`](../RESULTS_SUMMARY.md), which still contain outdated intermediate numbers (`5.90 GB`, `block_size=512`, `rho=0.50`, simulated placeholder notes).
    * Bring both files cleanly up to date with:
      * Frozen PTQ config (`configs/beacon_sw/final.json`): `p_floor=3, c_ceiling=7, rho=0.45, block_size=128, meta_dtype="fp16", protected_core_layers=0, preserve_super_weights=true, outlier_clip=null`, quantizer `SequentialGPTQQuantizer`.
-     * Exact verified packed storage: Qwen **`5.764 GB`** (`-17.42%`), Mistral **`4.375 GB`** (`-25.84%`), Llama **`5.946 GB`** (`-20.58%`).
+     * Check the [project storage table](PROJECT_CONTEXT.md#verified-packed-storage) and the [verified Mistral byte audit](rishabh/evidence/summary.json).
      * Live GPU benchmark + ablation metrics as teammates commit their JSONs.
 2. **Pre-Print Numerical Audit & Matched-FP16 Verification:**
    * Audit every number plotted in `figures/fig_pareto_sw.pdf`, `figures/fig_storage_breakdown.pdf`, `tables/tab_main.tex`, `tables/tab_ablation.tex`, and the poster draft against the actual JSON checkpoints in `results/beacon_sw/` and `data/`.
@@ -67,7 +67,7 @@ python scripts/run_gpu_suite.py --device cuda --models <model_key> --tasks squad
 
 ## 4. Work Checklist
 
-- [ ] **Step 1 (Baseline Sync — Day 1):** Pull `main`, inspect [`TRACKER.md`](../TRACKER.md) and [`RESULTS_SUMMARY.md`](../RESULTS_SUMMARY.md), replace stale `block_size=512 / 5.90 GB / clip` numbers with `configs/beacon_sw/final.json` (`128 / fp16 / core=0 / SW6 / noClip`) and exact verified storage (`5.764 / 4.375 / 5.946 GB`). Mark unrun Mistral/Llama/Ablation metrics strictly as `Pending GPU` until committed.
+- [ ] **Step 1 (Baseline Sync — Day 1):** Pull `main`, inspect [`TRACKER.md`](../TRACKER.md) and [`RESULTS_SUMMARY.md`](../RESULTS_SUMMARY.md), and check figures against the frozen configuration and verified result JSONs. Keep unmeasured tasks marked `Pending GPU`. [Verified Mistral results](rishabh/EXPERIMENT.md)
 - [ ] **Step 2 (Poster Content — Day 1–2):** Draft the **Conclusions / Limitations / Adaptive Weight Decay Future Work** box (`docs/POSTER_PLAN.md` Section 3) + refine the **6-person relay script & Judge Q&A card**.
 - [ ] **Step 3 (GPU Support — Day 2):** Coordinate with **Hitansh**, **Rishabh**, **Swaraj**, and **Rohan**; run backup `--fp16-only` or remaining tasks on Kaggle `T4 x2` if anyone hits GPU limits.
 - [ ] **Step 4 (Final Numerical Audit — Day 3):** After all JSONs land on `main`, audit every number in `TRACKER.md`, `RESULTS_SUMMARY.md`, `tables/tab_main.tex`, `tables/tab_ablation.tex`, and the poster PDF against raw JSONs (`results/beacon_sw/*.json`). Confirm `"fp16_matched"` is present on all 3 models. Save sign-off summary in `results/beacon_sw/preprint_audit.md`.

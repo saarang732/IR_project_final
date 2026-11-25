@@ -8,7 +8,7 @@
 
 ### Status Breakdown:
 - **Storage Reductions (PROVEN & MEASURED):** The exact packed buffer accounting and solver allocations have been executed and verified down to the single byte. All 7–8B models achieve $\mathbf{\ge 15\%}$ **storage reduction** relative to Original BEACON.
-- **Empirical Accuracy Retention (AWAITING GPU EXECUTION):** Because this local machine is CPU-only, live LLM evaluation has not been run on 7B weights. A real evaluation harness (`scripts/run_gpu_suite.py`) has been packaged with few-shot prompts and exact-match answer parsing, ready to be executed on a cloud GPU.
+- **Mistral GPU results.** Four matched FP16 and BEACON-SW comparisons are complete on two Tesla T4s. [Scores and run logs](docs/rishabh/EXPERIMENT.md)
 
 ---
 
@@ -20,7 +20,7 @@ All numbers are measured packed buffer bytes (weights + metadata scales/zero-poi
 |:---|:---:|:---:|:---:|:---:|:---:|
 | **Qwen2.5-7B-Instruct** | 6.980 – 7.000 GB | $\le$ 5.95 GB | **5.902 GB** (6.20 b/w) | **-15.44%** | **PASS** |
 | **Llama-3.1-8B-Instruct** | 7.455 – 7.509 GB | $\le$ 6.35 GB | **6.082 GB** (6.06 b/w) | **-18.70%** | **PASS** |
-| **Mistral-7B** | 5.885 – 5.912 GB | $\le$ 5.00 GB | **4.545 GB** (5.02 b/w) | **-22.90%** | **PASS** |
+| **Mistral-7B** | 5.899 GB (four-task mean) | $\le$ 5.00 GB | **4.354 GB** (4.81 b/w) | **-26.18%** | **PASS** |
 
 ---
 

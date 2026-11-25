@@ -74,7 +74,7 @@ python scripts/verify_super_weight.py --model meta-llama/Meta-Llama-3.1-8B-Instr
 
 ## 4. Byte-Level Accounting Cheat Sheet (For Your Poster Section)
 
-Why BEACON-SW saves **17.4%–25.8%** storage in `beacon_sw/packer.py`:
+The packed storage calculation accounts for the following savings. [Packer code](../beacon_sw/packer.py) · [Verified model-level storage](PROJECT_CONTEXT.md#verified-packed-storage)
 1. **Dissolving 16-bit Protected Core (`--protected-core-layers 0`):**
    * Original BEACON kept the first $\lceil 0.1 L \rceil$ layers in uncompressed FP16 (costing **`0.932 GB` on Qwen, `1.309 GB` on Mistral, `1.309 GB` on Llama** on the `gsm8k` allocation).
    * Isolating 6 super-weight scalars lets us quantize those early layers cleanly down to 4 bits.
