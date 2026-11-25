@@ -2,221 +2,218 @@
   "model_key": "mistral-7b",
   "repo_id": "mistralai/Mistral-7B-Instruct-v0.1",
   "condition": "BEACON_SW",
-  "timestamp": 1795285672.3221076,
-  "weights_gb": 4.545061392,
+  "timestamp": 1795641941.4567482,
+  "weights_gb": 4.354220592,
   "weights_fp16_equivalent_gb": 14.49604736,
   "beacon_sw": {
     "sst2": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
+      "task_metrics": {
+        "sst2_acc": 88.0
+      },
+      "weights_gb": 4.354220592,
       "weights_fp16_equivalent_gb": 14.49604736,
       "compression": {
-        "actual_stored_weights_gb": 4.545061392,
+        "actual_stored_weights_gb": 4.354220592,
         "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
+        "compression_ratio_vs_fp16_equivalent": 0.30037295573515566,
+        "space_saved_pct_vs_fp16_equivalent": 69.96270442648444,
+        "effective_avg_bits_per_weight": 4.805967206889175
       },
       "bit_assignment_summary": {
         "n_core_16bit_layers": 0,
         "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
+        "mean_thermal_bits": 4.125,
         "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
-      }
-    },
-    "squad_v2": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
-      "weights_fp16_equivalent_gb": 14.49604736,
-      "compression": {
-        "actual_stored_weights_gb": 4.545061392,
-        "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
-      },
-      "bit_assignment_summary": {
-        "n_core_16bit_layers": 0,
-        "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
-        "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
       }
     },
     "gsm8k": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
+      "task_metrics": {
+        "gsm8k_strict_acc": 30.0
+      },
+      "weights_gb": 4.354220592,
       "weights_fp16_equivalent_gb": 14.49604736,
       "compression": {
-        "actual_stored_weights_gb": 4.545061392,
+        "actual_stored_weights_gb": 4.354220592,
         "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
+        "compression_ratio_vs_fp16_equivalent": 0.30037295573515566,
+        "space_saved_pct_vs_fp16_equivalent": 69.96270442648444,
+        "effective_avg_bits_per_weight": 4.805967206889175
       },
       "bit_assignment_summary": {
         "n_core_16bit_layers": 0,
         "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
+        "mean_thermal_bits": 4.125,
         "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
+      }
+    },
+    "squad_v2": {
+      "task_metrics": {
+        "squad_f1": 73.34455667789001,
+        "squad_em": 55.55555555555556
+      },
+      "weights_gb": 4.354220592,
+      "weights_fp16_equivalent_gb": 14.49604736,
+      "compression": {
+        "actual_stored_weights_gb": 4.354220592,
+        "fp16_equivalent_weights_gb": 14.49604736,
+        "compression_ratio_vs_fp16_equivalent": 0.30037295573515566,
+        "space_saved_pct_vs_fp16_equivalent": 69.96270442648444,
+        "effective_avg_bits_per_weight": 4.805967206889175
+      },
+      "bit_assignment_summary": {
+        "n_core_16bit_layers": 0,
+        "n_thermal_layers": 32,
+        "mean_thermal_bits": 4.125,
+        "min_thermal_bits": 4,
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
       }
     },
     "summarization": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
+      "task_metrics": {
+        "rougeL": 25.728390464458293
+      },
+      "weights_gb": 4.354220592,
       "weights_fp16_equivalent_gb": 14.49604736,
       "compression": {
-        "actual_stored_weights_gb": 4.545061392,
+        "actual_stored_weights_gb": 4.354220592,
         "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
+        "compression_ratio_vs_fp16_equivalent": 0.30037295573515566,
+        "space_saved_pct_vs_fp16_equivalent": 69.96270442648444,
+        "effective_avg_bits_per_weight": 4.805967206889175
       },
       "bit_assignment_summary": {
         "n_core_16bit_layers": 0,
         "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
+        "mean_thermal_bits": 4.125,
         "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
-      }
-    },
-    "icd10": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
-      "weights_fp16_equivalent_gb": 14.49604736,
-      "compression": {
-        "actual_stored_weights_gb": 4.545061392,
-        "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
-      },
-      "bit_assignment_summary": {
-        "n_core_16bit_layers": 0,
-        "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
-        "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
       }
     }
   },
   "bosesir": {
     "sst2": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
+      "task_metrics": {
+        "sst2_acc": 88.0
+      },
+      "weights_gb": 4.354220592,
       "weights_fp16_equivalent_gb": 14.49604736,
       "compression": {
-        "actual_stored_weights_gb": 4.545061392,
+        "actual_stored_weights_gb": 4.354220592,
         "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
+        "compression_ratio_vs_fp16_equivalent": 0.30037295573515566,
+        "space_saved_pct_vs_fp16_equivalent": 69.96270442648444,
+        "effective_avg_bits_per_weight": 4.805967206889175
       },
       "bit_assignment_summary": {
         "n_core_16bit_layers": 0,
         "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
+        "mean_thermal_bits": 4.125,
         "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
-      }
-    },
-    "squad_v2": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
-      "weights_fp16_equivalent_gb": 14.49604736,
-      "compression": {
-        "actual_stored_weights_gb": 4.545061392,
-        "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
-      },
-      "bit_assignment_summary": {
-        "n_core_16bit_layers": 0,
-        "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
-        "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
       }
     },
     "gsm8k": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
+      "task_metrics": {
+        "gsm8k_strict_acc": 30.0
+      },
+      "weights_gb": 4.354220592,
       "weights_fp16_equivalent_gb": 14.49604736,
       "compression": {
-        "actual_stored_weights_gb": 4.545061392,
+        "actual_stored_weights_gb": 4.354220592,
         "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
+        "compression_ratio_vs_fp16_equivalent": 0.30037295573515566,
+        "space_saved_pct_vs_fp16_equivalent": 69.96270442648444,
+        "effective_avg_bits_per_weight": 4.805967206889175
       },
       "bit_assignment_summary": {
         "n_core_16bit_layers": 0,
         "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
+        "mean_thermal_bits": 4.125,
         "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
+      }
+    },
+    "squad_v2": {
+      "task_metrics": {
+        "squad_f1": 73.34455667789001,
+        "squad_em": 55.55555555555556
+      },
+      "weights_gb": 4.354220592,
+      "weights_fp16_equivalent_gb": 14.49604736,
+      "compression": {
+        "actual_stored_weights_gb": 4.354220592,
+        "fp16_equivalent_weights_gb": 14.49604736,
+        "compression_ratio_vs_fp16_equivalent": 0.30037295573515566,
+        "space_saved_pct_vs_fp16_equivalent": 69.96270442648444,
+        "effective_avg_bits_per_weight": 4.805967206889175
+      },
+      "bit_assignment_summary": {
+        "n_core_16bit_layers": 0,
+        "n_thermal_layers": 32,
+        "mean_thermal_bits": 4.125,
+        "min_thermal_bits": 4,
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
       }
     },
     "summarization": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
+      "task_metrics": {
+        "rougeL": 25.728390464458293
+      },
+      "weights_gb": 4.354220592,
       "weights_fp16_equivalent_gb": 14.49604736,
       "compression": {
-        "actual_stored_weights_gb": 4.545061392,
+        "actual_stored_weights_gb": 4.354220592,
         "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
+        "compression_ratio_vs_fp16_equivalent": 0.30037295573515566,
+        "space_saved_pct_vs_fp16_equivalent": 69.96270442648444,
+        "effective_avg_bits_per_weight": 4.805967206889175
       },
       "bit_assignment_summary": {
         "n_core_16bit_layers": 0,
         "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
+        "mean_thermal_bits": 4.125,
         "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
       }
+    }
+  },
+  "fp16_matched": {
+    "sst2": 96.0,
+    "gsm8k": 30.0,
+    "squad_v2": 76.45061728395062,
+    "summarization": 24.90723694555787
+  },
+  "fp16_matched_details": {
+    "sst2": {
+      "sst2_acc": 96.0
     },
-    "icd10": {
-      "task_metrics": {},
-      "weights_gb": 4.545061392,
-      "weights_fp16_equivalent_gb": 14.49604736,
-      "compression": {
-        "actual_stored_weights_gb": 4.545061392,
-        "fp16_equivalent_weights_gb": 14.49604736,
-        "compression_ratio_vs_fp16_equivalent": 0.31353797894876634,
-        "space_saved_pct_vs_fp16_equivalent": 68.64620210512336,
-        "effective_avg_bits_per_weight": 5.01660757458704
-      },
-      "bit_assignment_summary": {
-        "n_core_16bit_layers": 0,
-        "n_thermal_layers": 32,
-        "mean_thermal_bits": 4.53125,
-        "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.99216020989875,
-        "N_F": 112.0
-      }
+    "gsm8k": {
+      "gsm8k_strict_acc": 30.0
+    },
+    "squad_v2": {
+      "squad_f1": 76.45061728395062,
+      "squad_em": 60.0
+    },
+    "summarization": {
+      "rougeL": 24.90723694555787
     }
   }
 }
