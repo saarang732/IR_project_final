@@ -86,16 +86,16 @@ ABLATION_DEFINITIONS = [
     {
         "row_id": 5,
         "name": "Final BEACON-SW",
-        "description": "Row 4 + Floor p=3 (4-bit MLP floor), Ceiling c=5 (6-bit cap)",
+        "description": "Row 3 + Floor p=3 (4-bit MLP floor), FP16 meta, rho=0.45 (No clipping)",
         "config": {
             "p_floor": 3,
-            "c_ceiling": 5,
+            "c_ceiling": 7,
             "rho": 0.45,
             "protected_core_layers": 0,
             "preserve_super_weights": True,
-            "outlier_clip": "percentile",
+            "outlier_clip": None,
             "clip_threshold": 99.95,
-            "block_size": 512,
+            "block_size": 128,
             "meta_dtype": "fp16"
         }
     }

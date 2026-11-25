@@ -104,7 +104,7 @@ def run_counterfactual_sweep(
                                 "meta_dtype": m_dtype,
                                 "protected_core_layers": 0,
                                 "preserve_super_weights": True,
-                                "outlier_clip": "percentile",
+                                "outlier_clip": None,
                                 "clip_threshold": 99.95
                             },
                             "all_hit_15": all_hit_15,
@@ -125,8 +125,17 @@ def select_top_candidates(records: List[Dict[str, Any]], top_n: int = 3) -> List
         r["avg_pct_saved"] = float(np.mean([m["pct_saved"] for m in r["models"].values()]))
         r["qwen_saved"] = r["models"]["qwen-2.5-7b"]["pct_saved"]
 
-    # We want configs that hit >= 15% on Qwen specifically while keeping the highest capacity
-    valid.sort(key=lambda x: (x["qwen_saved"] >= 15.0, x["config"]["c_ceiling"], x["config"]["rho"]), reverse=True)
+    # Prefer configs hitting >= 15% on Qwen while keeping block_size=128 (proven zero-degradation RTN fidelity)
+    valid.sort(
+        key=lambda x: (
+            x["qwen_saved"] >= 15.0,
+            x["config"]["block_size"] == 128,
+            x["config"]["meta_dtype"] == "fp16",
+            x["config"]["c_ceiling"],
+            x["config"]["rho"],
+        ),
+        reverse=True,
+    )
     return valid[:top_n]
 
 

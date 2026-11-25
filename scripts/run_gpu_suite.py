@@ -90,19 +90,23 @@ class RealTaskEvaluator:
                 continue
             gold = gold_match.group(1).replace(",", "").strip()
 
-            prompt = f"Question: {q}\nAnswer with the final number after '####'.\nAnswer: "
+            if hasattr(self.tokenizer, "chat_template") and self.tokenizer.chat_template:
+                msgs = [{"role": "user", "content": f"Solve this math problem step by step and put your final numeric answer after ####.\n\n{q}"}]
+                prompt = self.tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            else:
+                prompt = f"Question: {q}\nAnswer with the final number after '####'.\nAnswer: "
             inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
 
             outputs = self.model.generate(
                 **inputs,
-                max_new_tokens=64,
+                max_new_tokens=256,
                 do_sample=False,
                 pad_token_id=self.tokenizer.eos_token_id
             )
             pred_text = self.tokenizer.decode(outputs[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True)
 
             # Extract predicted number
-            pred_match = re.search(r"####\s*(-?[\d,]+)", pred_text)
+            pred_match = re.search(r"####\s*(-?[\d,]+(?:\.\d+)?)", pred_text)
             if not pred_match:
                 pred_nums = re.findall(r"-?[\d,]+(?:\.\d+)?", pred_text)
                 pred = pred_nums[-1].replace(",", "").strip() if pred_nums else None
@@ -112,7 +116,9 @@ class RealTaskEvaluator:
             if pred == gold:
                 correct += 1
             total += 1
-            print(f"  [GSM8K {total}/{len(ds)}] Pred: {pred} | Gold: {gold} | Acc: {100.0 * correct / total:.1f}%", flush=True)
+            sample_preview = pred_text.replace("\n", " ")[:60] if total <= 2 else ""
+            extra = f" | Sample: {sample_preview!r}" if sample_preview else ""
+            print(f"  [GSM8K {total}/{len(ds)}] Pred: {pred} | Gold: {gold} | Acc: {100.0 * correct / total:.1f}%{extra}", flush=True)
 
         acc = (100.0 * correct / total) if total > 0 else 0.0
         return {"gsm8k_strict_acc": acc}
@@ -469,7 +475,7 @@ def run_gpu_eval(args):
         calib_dev = next(model.parameters()).device
         calib_inputs = tokenizer("The key insight behind transformer architectures is", return_tensors="pt").to(calib_dev)
         sw_coords = get_super_weights_for_model(
-            model_key, model=model, input_ids=calib_inputs["input_ids"], top_k=2
+            model_key, model=model, input_ids=calib_inputs["input_ids"], top_k=6
         )
         print(f"Super Weights for {model_key}: {sw_coords}")
 

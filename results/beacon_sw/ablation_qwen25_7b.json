@@ -107,28 +107,28 @@
   {
     "row_id": 5,
     "name": "Final BEACON-SW",
-    "description": "Row 4 + Floor p=3 (4-bit MLP floor), Ceiling c=5 (6-bit cap)",
+    "description": "Row 3 + Floor p=3 (4-bit MLP floor), FP16 meta, rho=0.45 (No clipping)",
     "config": {
       "p_floor": 3,
-      "c_ceiling": 5,
+      "c_ceiling": 7,
       "rho": 0.45,
       "protected_core_layers": 0,
       "preserve_super_weights": true,
-      "outlier_clip": "percentile",
+      "outlier_clip": null,
       "clip_threshold": 99.95,
-      "block_size": 512,
+      "block_size": 128,
       "meta_dtype": "fp16"
     },
     "storage": {
-      "weight_payload_bytes": 3262644224,
-      "metadata_bytes": 50978816,
+      "weight_payload_bytes": 3379167232,
+      "metadata_bytes": 203915264,
       "core_fp16_bytes": 0,
       "super_weight_dict_bytes": 16,
       "bias_bytes": 258048,
       "embeddings_and_norms_bytes": 2180398592,
-      "total_packed_bytes": 5494279696,
-      "total_packed_gb": 5.494279696,
-      "effective_avg_bits_per_weight": 5.771690408487643
+      "total_packed_bytes": 5763739152,
+      "total_packed_gb": 5.763739152,
+      "effective_avg_bits_per_weight": 6.054755094619978
     }
   }
 ]

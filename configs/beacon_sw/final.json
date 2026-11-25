@@ -1,11 +1,11 @@
 {
   "p_floor": 3,
   "c_ceiling": 7,
-  "rho": 0.5,
-  "block_size": 512,
+  "rho": 0.45,
+  "block_size": 128,
   "meta_dtype": "fp16",
   "protected_core_layers": 0,
   "preserve_super_weights": true,
-  "outlier_clip": "percentile",
+  "outlier_clip": null,
   "clip_threshold": 99.95
 }

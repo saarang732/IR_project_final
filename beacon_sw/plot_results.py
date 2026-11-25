@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 from common import (
     TAB, MODELS, NICE_MODEL, SHORT_MODEL, TASKS, TASKS4, CONDS,
-    COND_LABEL_MPL, storage_pct, ret, ret_mean, gb_mean, C, savefig
+    COND_LABEL_MPL, storage_pct, ret, ret_mean, gb_mean, C, savefig,
+    bose_solve, QUANTA_TO_BITS
 )
 from beacon_sw.packer import audit_packed_storage
 
@@ -129,16 +130,25 @@ def plot_storage_breakdown():
             protected_core_layers=n_core, preserved_super_weights_count=0
         )
 
-        # 2. BEACON-SW breakdown
+        # 2. BEACON-SW breakdown (solve exact allocation from final_cfg)
+        L_layers = len(pl)
+        E_all = np.array([r["energy_E_l"] for r in pl], float)
+        c_vec = np.full(L_layers, final_cfg["c_ceiling"], float)
+        p_vec = np.full(L_layers, final_cfg["p_floor"], float)
+        NF = final_cfg["rho"] * c_vec.sum()
+        n_sol, _ = bose_solve(E_all, c_vec, p_vec, NF, TB=1.0)
+        q_sol = np.clip(np.round(n_sol), final_cfg["p_floor"], final_cfg["c_ceiling"]).astype(int)
         sw_assigned = {}
-        for l in pl:
-            l_idx = l["layer_idx"]
-            for p_name, b in l["assigned_bits_per_proj"].items():
-                ptype = p_name.split(".")[-1]
-                sw_assigned[(l_idx, ptype)] = 4 if l["is_core_layer"] else b
+        for l_idx, qi in enumerate(q_sol):
+            mlp_b = QUANTA_TO_BITS[int(qi)]
+            attn_b = max(4, mlp_b)
+            for pr in ["q_proj", "k_proj", "v_proj", "o_proj"]:
+                sw_assigned[(l_idx, pr)] = attn_b
+            for pr in ["gate_proj", "up_proj", "down_proj"]:
+                sw_assigned[(l_idx, pr)] = mlp_b
         sw_st = audit_packed_storage(
             m, sw_assigned, block_size=final_cfg["block_size"], meta_dtype=final_cfg["meta_dtype"],
-            protected_core_layers=0, preserved_super_weights_count=2
+            protected_core_layers=final_cfg.get("protected_core_layers", 0), preserved_super_weights_count=6
         )
 
         # Plot Original Bar
