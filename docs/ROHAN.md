@@ -1,15 +1,20 @@
 # Track 1: Rohan — Lead Integration & `Qwen2.5-7B-Instruct` Benchmark
 
 **First:** Read [`docs/PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md) and [`docs/POSTER_PLAN.md`](./POSTER_PLAN.md).
+**Your Dedicated Notebook:** [`notebooks/rohan_qwen_2_5_7b.ipynb`](../notebooks/rohan_qwen_2_5_7b.ipynb) (works on Kaggle `T4 x2` & Google Colab).
+
+## Prompt to Copy-Paste Into Your AI Agent
+> *"Read `docs/PROJECT_CONTEXT.md`, `docs/POSTER_PLAN.md`, and `docs/ROHAN.md`. Help me run `--fp16-only` calibration without overwriting my quantized `qwen-2.5-7b` checkpoint, merge all teammate JSONs, regenerate `fig_pareto_sw.pdf`/`fig_storage_breakdown.pdf`/`tab_main.tex`, and verify `pytest tests/` passes."*
 
 ---
 
 ## 1. Your Scope & Ownership
 
-1. **GPU Benchmarking:** Run the full BEACON-SW evaluation suite on **`Qwen2.5-7B-Instruct`** (`qwen-2.5-7b`) across all 4 tasks (`sst2`, `gsm8k`, `squad_v2`, `summarization`).
-2. **Super-Weight Spike Capture:** Run `scripts/verify_super_weight.py` on Qwen2.5-7B to log live detected super-weight spike scores & collapse behavior.
-3. **Final Repo Integration & Plot Generation:** Merge JSON checkpoints from Hitansh (`llama-3_1-8b`), Rishabh (`mistral-7b`), and Swaraj (`ablation_qwen25_7b.json`), regenerate final plots & `tab_main.tex`, and verify unit tests.
-4. **Poster Column 1:** Author the **Banner / Motivation** + **"Diagnostic Discovery (Why 512 / Clipping Failed)"** section.
+1. **GPU Benchmarking (`Qwen2.5-7B-Instruct` — Quantized 4 Tasks DONE!):**
+   * Already measured on Kaggle `T4 x2`: Packed Storage **`5.764 GB`** (`6.05 b/w`), **SST-2 `98.0%`** (50), **GSM8K `78.0%`** (50), **SQuAD v2 `75.38 F1 / 60.00 EM`** (45 answerable), **CNN/DM `22.92 ROUGE-L`** (100).
+   * Remaining GPU step (~5 min): run `--fp16-only` calibration on Qwen so `fp16_matched` renders apples-to-apples retention on `fig_pareto_sw.pdf`. *(Live SW collapse sanity check moved to **Naitik**!)*
+2. **Final Repo Integration & Plot Generation:** Merge JSON checkpoints from Hitansh (`llama-3_1-8b`), Rishabh (`mistral-7b`), Swaraj (`ablation_qwen25_7b.json`), Naitik (`super_weights.json`), and Saarang (`TRACKER.md`/`RESULTS_SUMMARY.md` audit); regenerate final plots & `tab_main.tex`, and verify unit tests.
+3. **Poster Column 1 Top:** Author the **Banner / Motivation** + **"Diagnostic Discovery (Why Block-512 / Percentile-99.95 Failed)"** box (`0%/12% -> 92% -> 98%`).
 
 ---
 
@@ -31,11 +36,8 @@ python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks squad
 ```
 *Note on SQuAD v2:* ~50% of SQuAD v2 validation samples are unanswerable and skipped by `evaluate_squad`, so passing `--eval-samples 100` evaluates ~50 answerable questions (good sample size without taking too long).
 
-### Step B — Capture Live Super-Weight Spike Metrics on Qwen
-```bash
-python scripts/verify_super_weight.py --model Qwen/Qwen2.5-7B-Instruct --device cuda
-```
-Record the printed top-3 super-weight `(layer, row, col, spike_score)` values and update `configs/beacon_sw/super_weights.json` (only the `"qwen-2.5-7b"` block) if real hook detection reveals stronger coordinates than the reference placeholders.
+### Step B — Super-Weight Verification (Handed Off to Naitik)
+**Naitik** (`docs/NAITIK.md`) now handles `scripts/verify_super_weight.py` across `Qwen2.5-7B-Instruct` & `Mistral-7B` and updates `configs/beacon_sw/super_weights.json` with your already-observed Qwen top-6 hook coordinates.
 
 ### Step C — Final Merge & Asset Regeneration (Day 3)
 Once `results/beacon_sw/` and `data/` contain all three `__BEACON_SW.json` files + `ablation_qwen25_7b.json`:
@@ -64,7 +66,9 @@ From `data/qwen-2.5-7b__*.json`:
 
 ---
 
-## 4. Poster Content Checklist (Left Column)
-* [ ] **Header / Problem Box:** 2 bottlenecks of Original BEACON (`0.93 GB` 16-bit core on Qwen; 3-bit MLPs dropping GSM8K from `86.5% -> 72.0%`).
-* [ ] **Diagnostic Discovery Mini-Table:** Include the controlled `Qwen2.5-0.5B` finding proving why `percentile=99.95` (`0.0%`) and `block=512` (`12.0%`) failed and why `block=128 / fp16 / noClip / SW6` matches baseline (`92.0%`).
-* [ ] **Canary Sanity Check Rule:** Verify Qwen2.5-7B GSM8K score does not drop `> 2` pts below Original BEACON before publishing final poster assets.
+## 4. Work & Poster Checklist
+* [x] **Qwen2.5-7B Quantized GPU Evaluation (`5.764 GB`, `98.0% SST-2`, `78.0% GSM8K`, `75.38 F1`, `22.92 ROUGE-L`).**
+* [ ] Run quick `--fp16-only` calibration on Kaggle `T4 x2` (~5 min) while preserving quantized checkpoint, and commit `qwen-2.5-7b__BEACON_SW.json` (`results/beacon_sw/` & `data/`).
+* [ ] **Poster Header / Problem Box:** 2 bottlenecks of Original BEACON (`0.93 GB` 16-bit core on Qwen; 3-bit MLPs dropping GSM8K from `86.5% -> 72.0%`).
+* [ ] **Diagnostic Discovery Mini-Table:** Include the controlled `Qwen2.5-0.5B` finding proving why `percentile=99.95` (`0.0%`) and `block=512` (`12.0%`) failed and why `block=128 / fp16 / noClip / SW6 + GPTQ` preserves accuracy.
+* [ ] **Final Merge (Day 3):** Re-run `plot_results.py`, `ablation.py`, `make_all.py`, `pytest tests/` (`12/12`), and sync with Saarang's numerical audit before print export.

@@ -1,6 +1,10 @@
 # Track 2: Hitansh — Packer Engineering & `Llama-3.1-8B-Instruct` Benchmark
 
 **First:** Read [`docs/PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md) and [`docs/POSTER_PLAN.md`](./POSTER_PLAN.md).
+**Your Dedicated Notebook:** [`notebooks/hitansh_llama_3_1_8b.ipynb`](../notebooks/hitansh_llama_3_1_8b.ipynb) (built for Kaggle `T4 x2` & Google Colab + HF Secrets login).
+
+## Prompt to Copy-Paste Into Your AI Agent
+> *"Read `docs/PROJECT_CONTEXT.md`, `docs/POSTER_PLAN.md`, and `docs/HITANSH.md`. Strictly follow PTQ-only and zero-fabrication rules, help me run `llama-3_1-8b` across all 4 tasks with `--compare-fp16` on Kaggle `T4 x2`, verify Llama super weights, and commit ONLY my Llama JSONs."*
 
 ---
 
@@ -43,15 +47,23 @@
 git pull origin main
 export HF_TOKEN="hf_your_token_here"
 
-# Step 1: Fast canary (SST-2 + GSM8K, 50 samples)
-python scripts/run_gpu_suite.py --device cuda --models llama-3_1-8b --tasks sst2 gsm8k --eval-samples 50
+# Step 1: Fast canary (SST-2 + GSM8K, 50 samples, with matched FP16 baseline)
+python scripts/run_gpu_suite.py --device cuda --models llama-3_1-8b --tasks sst2 gsm8k --eval-samples 50 --compare-fp16
 
-# Step 2: Complete remaining tasks (checkpoints auto-resume)
-python scripts/run_gpu_suite.py --device cuda --models llama-3_1-8b --tasks sst2 squad_v2 gsm8k summarization --eval-samples 100
+# Step 2: Complete remaining tasks (checkpoints auto-resume; --compare-fp16 records matched SQuAD/CNN/DM FP16)
+python scripts/run_gpu_suite.py --device cuda --models llama-3_1-8b --tasks squad_v2 summarization --eval-samples 100 --compare-fp16
 
 # Optional Step 3: Sanity-check super-weight detection & collapse on Llama
 python scripts/verify_super_weight.py --model meta-llama/Meta-Llama-3.1-8B-Instruct --device cuda
 ```
+
+## 4. Work Checklist
+- [ ] Accept Llama-3.1-8B Meta license on HF and verify `HF_TOKEN` + `T4 x2` / 24GB VRAM.
+- [ ] Run Canary (`sst2`, `gsm8k` 50 samples + `--compare-fp16`), confirm `llama-3_1-8b__BEACON_SW.json` saves cleanly.
+- [ ] Run remaining tasks (`squad_v2`, `summarization` 100 samples + `--compare-fp16`) and verify `"fp16_matched"` has all 4 keys.
+- [ ] Check live Llama super-weight coordinates vs `configs/beacon_sw/super_weights.json`.
+- [ ] Design the **Packer Diagram** (`Core Dissolution + FP16 Meta + 48B SW Dict`) + narrative for `fig_storage_breakdown.pdf` on the poster.
+- [ ] Commit only `results/beacon_sw/llama-3_1-8b__BEACON_SW.json`, `data/llama-3_1-8b__BEACON_SW.json`, and `llama-3_1-8b` entry in `configs/beacon_sw/super_weights.json`.
 
 ### Files You Should Commit (After Checking Results Look Sane)
 * `results/beacon_sw/llama-3_1-8b__BEACON_SW.json`

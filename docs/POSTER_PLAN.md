@@ -9,26 +9,26 @@ This document coordinates the **visual layout, narrative, colors, timeline, and 
 ```text
 +---------------------------------------------------------------------------------------------------+
 |  BANNER: BEACON-SW — Pushing LLM Compression >=17-26% Beyond BEACON via Super-Weight Isolation    |
-|  Team: Rohan, Hitansh, Rishabh, Swaraj     |     Key Stat: Strictly PTQ (Zero Training / LoRA)    |
+|  Team: Rohan, Hitansh, Rishabh, Swaraj, Naitik, Saarang  |  Key Stat: Strictly PTQ (Zero QAT)     |
 +-------------------------------+-----------------------------------+-------------------------------+
-| COLUMN 1 (ROHAN)              | COLUMN 2 (RISHABH + HITANSH)      | COLUMN 3 (SWARAJ + ALL)       |
+| COLUMN 1 (ROHAN + NAITIK)     | COLUMN 2 (RISHABH + HITANSH)      | COLUMN 3 (SWARAJ + SAARANG)   |
 |                               |                                   |                               |
-| [1. Motivation & Bottlenecks] | [3. Method: Super-Weight + Solver]| [5. Quality vs. Storage]      |
-| - Orig BEACON loses ~1 GB to  |   (RISHABH)                       | - Fig: fig_pareto_sw.pdf      |
-|   locked 16-bit core layers   | - Bose-Einstein solver (p=3 floor |   (Teal stars hit <=40% FP16) |
-| - 3-bit MLPs crash GSM8K      |   eliminates 3-bit weakest links) | - Condensed tab_main.tex      |
-|                               | - 1-pass mlp.down_proj hook       |   (Qwen, Mistral, Llama vs    |
-| [2. Engineering Diagnostic]   | - Callout: "1 Scalar Breaks 7B!"  |    Original BEACON & INT4)    |
-| - Why Block-512 & 99.95%      |   (Mistral [1, 2070, 7310] demo)  |                               |
-|   clipping failed (0% -> 92%) |                                   | [6. 5-Row Ablation & Proof]   |
-| - Validated on Qwen2.5-0.5B   | [4. Packer & Buffer Savings]      | - Table: tab_ablation.tex     |
-|   before scaling to 7B-8B     |   (HITANSH)                       |   (Core Collapse -> SW Rescue |
-|                               | - Dissolve 16-bit core safely     |    -> Clip Pitfall -> Final)  |
-| [References]                  | - FP16 metadata (0.50->0.25 b/w)  |                               |
-| - BEACON (ACL), Super Weight  | - Sparse dict cost: ONLY 48 bytes | [7. Takeaways & Future Work]  |
-|   (Apple), Adaptive Weight    | - Fig: fig_storage_breakdown.pdf  | - Adaptive Weight Decay (QAT) |
-|   Decay (Apple, Future Work)  |   (-17.4% Qwen, -25.8% Mistral,   |   + AWQ/GPTQ for Block-512    |
-|                               |    -20.6% Llama)                  |                               |
+| [1. Motivation & Bottlenecks] | [4. Method: Solver + GPTQ PTQ]    | [6. Pareto Frontier & Table]  |
+|   (ROHAN)                     |   (RISHABH)                       |   (SAARANG)                   |
+| - Orig BEACON loses ~1 GB to  | - Bose-Einstein solver (p=3 floor | - Fig: fig_pareto_sw.pdf      |
+|   locked 16-bit core layers   |   eliminates 3-bit weakest links) |   (Teal stars hit <=40% FP16) |
+| - 3-bit MLPs crash GSM8K      | - Sequential Block-128 GPTQ       | - Matched-harness FP16 check  |
+|                               |   Hessian compensation            | - Condensed tab_main.tex      |
+| [2. Engineering Diagnostic]   |                                   |                               |
+|   (ROHAN)                     | [5. Packer & Buffer Savings]      | [7. 5-Row Ablation Proof]     |
+| - Why Block-512 & 99.95%      |   (HITANSH)                       |   (SWARAJ)                    |
+|   clipping failed (0% -> 98%) | - Dissolve 16-bit core safely     | - Table: tab_ablation.tex     |
+|                               | - FP16 metadata (0.50->0.25 b/w)  |   (Core Collapse -> SW Rescue |
+| [3. "1 Weight Breaks 7B!"     | - Sparse dict cost: ONLY 48 bytes |    -> Clip Pitfall -> Final)  |
+|  & 3-Bit Layer Shift] (NAITIK)| - Fig: fig_storage_breakdown.pdf  |                               |
+| - Mistral [1, 2070, 7310]     |   (-17.4% Qwen, -25.8% Mistral,   | [8. Takeaways & Future Work]  |
+|   baseline vs gibberish box   |    -20.6% Llama)                  |   (SAARANG)                   |
+| - 0 three-bit MLPs (p=2 -> 3) |                                   | - Adaptive Weight Decay (QAT) |
 +-------------------------------+-----------------------------------+-------------------------------+
 ```
 
@@ -68,23 +68,27 @@ If evaluators ask about `https://machinelearning.apple.com/research/adaptive-wei
 
 | Day | Technical & GPU Checkpoints | Poster Creation Checkpoints |
 |:---|:---|:---|
-| **Day 1 (Today)** | Everyone pulls `main` (`76f9089`).<br>• **Rohan:** Qwen2.5-7B (`sst2`, `gsm8k`)<br>• **Hitansh:** HF token + Llama-3.1-8B (`sst2`, `gsm8k` on Kaggle T4x2 / 24GB GPU)<br>• **Rishabh:** Mistral-7B collapse sanity check + (`sst2`, `gsm8k`)<br>• **Swaraj:** Extend runner + run Ablation Rows 2 & 3 | **Swaraj** creates shared 3-column A0 poster template & shares link. Each member drops initial bullet copy into their poster section. |
-| **Day 2** | Complete remaining tasks (`squad_v2`, `summarization`) + Ablation Row 4. Push individual `.json` files to GitHub by evening. | **Hitansh** creates the BEACON-SW packer diagram; **Rishabh** adds the Mistral collapse text box; **Rohan** adds diagnostic mini-table (`0% -> 92%`). |
-| **Day 3** | **Rohan** merges all checkpoints, runs `beacon_sw/plot_results.py` & `scripts/make_all.py`. **Swaraj** syncs `TRACKER.md` & `RESULTS_SUMMARY.md`. | **Swaraj** places final high-res plots/tables into poster. **Full team proofreads every number** against JSONs. **Export & send to print by night / Day 4 AM.** |
-| **Day 4** | Repo frozen & `pytest tests/` passes (`8/8`). | Print/mount physical poster + **run 3 timed dry runs** of the 3-minute relay pitch + Q&A defense practice. |
+| **Day 1 (Today)** | Everyone pulls `main` (`6eaeee8`).<br>• **Rohan:** Qwen2.5-7B 4 tasks DONE (`78.0% GSM8K / 98.0% SST-2 / 75.38 F1 / 22.92 ROUGE-L`); run ~5 min `--fp16-only`<br>• **Hitansh:** HF token + Llama-3.1-8B (`--compare-fp16` on Kaggle `T4 x2` / 24GB GPU)<br>• **Rishabh:** Mistral-7B (`--compare-fp16` on T4 / `T4 x2`)<br>• **Swaraj:** Run `--ablation --eval-samples 50`<br>• **Naitik:** CPU bit-shift forensics + GPU `verify_super_weight.py` on Mistral base/Instruct & Qwen<br>• **Saarang:** Clean `TRACKER.md` & `RESULTS_SUMMARY.md` stale numbers | **Swaraj** creates shared 3-column A0 poster template & shares link. **Saarang** drafts Conclusions / Adaptive Weight Decay box. |
+| **Day 2** | Complete remaining tasks (`squad_v2`, `summarization`, Ablation Row 5, matched FP16). **Saarang** runs backup `--fp16-only`/tasks if anyone hits GPU quota. Push individual `.json` files by evening. | **Hitansh** creates the packer diagram; **Naitik** drops "1 Weight Breaks 7B" box + bit shift stat; **Rishabh** adds Solver+GPTQ box; **Rohan** adds Diagnostic (`0%/12% -> 98%`) table. |
+| **Day 3** | **Rohan** merges all checkpoints, runs `beacon_sw/plot_results.py` & `scripts/make_all.py`. **Saarang** finishes final `TRACKER.md`/`RESULTS_SUMMARY.md` & runs full JSON-vs-poster numerical audit. | **Swaraj** places final high-res plots/tables into A0 poster. **Full team + Saarang proofread every number.** Export 300+ DPI print PDF by night. |
+| **Day 4** | Repo frozen & `pytest tests/` passes (`12/12`). | Print/mount physical poster + **Saarang** leads 3 timed dry runs of the **6-person ~3.5-min relay pitch** + Q&A defense. |
 
 ---
 
-## 5. 3-Minute Relay Pitch (45 Seconds Per Person)
+## 5. 6-Person ~3.5-Minute Relay Pitch (~35 Seconds Per Person)
 
-1. **Rohan (0:00–0:45 — Problem & Diagnostic Insight):**
-   > *"Standard Bose-Einstein allocation (BEACON) leaves two inefficiencies: an expensive 16-bit core costing ~1 GB, and 3-bit MLPs that break GSM8K reasoning. Crucially, we discovered naively enlarging blocks to 512 or clipping 99.95% of outliers destroys accuracy (`0–12%`), whereas Block-128 with FP16 metadata and zero non-super-weight clipping preserves full accuracy."*
-2. **Rishabh (0:45–1:30 — Why Super Weights Enable Core Dissolution):**
-   > *"Why do early layers normally fail if quantized? Yu et al. showed LLMs rely on a handful of extreme 'Super Weights' in `mlp.down_proj`. Zeroing out just ONE scalar coordinate `[1, 2070, 7310]` collapses Mistral-7B into gibberish [points to collapse box]. We run a single calibration forward pass to isolate the top 6 super weights and set BEACON's solver floor to `p=3` (4-bit minimum)."*
-3. **Hitansh (1:30–2:15 — Packer Architecture & Buffer Compression):**
-   > *"Once those 6 scalars are extracted into a tiny 48-byte FP16 dictionary, we safely dissolve the entire 1 GB FP16 core and cut metadata storage in half using FP16 scales/mins. Measuring exact packed buffer bytes—including payloads, metadata, embeddings, and norms—we cut storage by **17.4% on Qwen**, **25.8% on Mistral**, and **20.6% on Llama** [points to stacked bar chart]."*
-4. **Swaraj (2:15–3:00 — Ablation Proof & Pareto Frontier):**
-   > *"Our 5-row ablation confirms causality: dissolving the core without Super Weights collapses reasoning, adding our 48-byte protection rescues it, and raising the floor to 4-bit eliminates the GSM8K drop [points to ablation table]. On the Pareto frontier [points to teal stars], BEACON-SW hits strict `< 40%` FP16 storage while retaining quality—all 100% PTQ with zero retraining."*
+1. **Rohan (0:00–0:35 — Problem & Diagnostic Discovery):**
+   > *"Standard BEACON leaves ~1 GB locked in a 16-bit core and drops MLPs to 3-bit, hurting GSM8K reasoning. Crucially, naively using Block-512 or percentile-99.95 clipping collapsed accuracy to 0–12%; switching to Block-128 with FP16 metadata and zero clipping restored baseline performance."*
+2. **Naitik (0:35–1:10 — Super-Weight Forensics & 3-Bit Elimination):**
+   > *"Why do early layers break if quantized without protection? Zeroing just ONE scalar coordinate in `mlp.down_proj` collapses Mistral-7B into gibberish [points to collapse box]. Isolating top-6 super weights in a forward pass and raising the solver floor from $p=2$ to $p=3$ eliminates all fragile 3-bit MLPs across every model."*
+3. **Rishabh (1:10–1:45 — Bose–Einstein Allocation + GPTQ PTQ):**
+   > *"With early-layer explosions contained, `bose_solve` allocates 4–8 bits per layer while Sequential Block-128 GPTQ compensates quantization error along Hessian directions—matching or beating Original BEACON on Mistral-7B and Qwen2.5-7B strictly post-training with zero retraining."*
+4. **Hitansh (1:45–2:20 — Packer & Exact Buffer Savings):**
+   > *"Extracting 6 scalars costs only 48 bytes in FP16 sparse storage, letting us dissolve the 1 GB FP16 core and halve metadata with FP16 scales/mins. Measuring exact packed buffer bytes—payloads, metadata, embeddings, norms—cuts storage by 17.4% on Qwen, 25.8% on Mistral, and 20.6% on Llama [points to stacked bars]."*
+5. **Swaraj (2:20–2:55 — Causal Ablation Proof):**
+   > *"Our 5-row Qwen ablation proves causality: dissolving the core without Super Weights collapses reasoning, adding our 48-byte sparse protection rescues it, Row 4 reproduces the Block-512 clip trap, and Row 5 with GPTQ hits `5.764 GB` while lifting Qwen GSM8K +6 pts over Original BEACON [points to `tab_ablation.tex`]."*
+6. **Saarang (2:55–3:30 — Pareto Frontier & Future Work):**
+   > *"Matched against identical FP16 prompts, BEACON-SW hits strict `< 40%` FP16 storage while staying near the 100% quality frontier [points to Teal Stars]. Finally, unlike training-time methods such as Apple's Adaptive Weight Decay, BEACON-SW runs 100% post-training—and combining both in future work could unlock Block-512 without collapse."*
 
 ---
 

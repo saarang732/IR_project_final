@@ -49,7 +49,7 @@ IR-_BoseMem-Memory-Condensation/
 ├── results/beacon_sw/       # Per-model GPU checkpoints written by CheckpointManager
 ├── figures/                 # Output PDF & 300 DPI PNG plots
 ├── tables/                  # Output tab_main.tex, tab_ablation.tex
-└── tests/                   # CPU unit tests (pytest tests/ -> 8/8 passing)
+└── tests/                   # CPU unit tests (pytest tests/ -> 12/12 passing)
 ```
 
 ---
@@ -125,14 +125,16 @@ Previous debugging sessions solved **six major bugs**; preserve these fixes care
 
 ## 5. Git Conflict-Free Collaboration Workflow
 
-To prevent merge conflicts across 4 teammates running GPUs simultaneously:
+To prevent merge conflicts across 6 teammates running GPUs and editing docs simultaneously:
 1. Always `git pull origin main` before starting work.
-2. **Each person edits/writes ONLY their own checkpoint files:**
-   * **Rohan:** `results/beacon_sw/qwen-2.5-7b__BEACON_SW.json` & `data/qwen-2.5-7b__BEACON_SW.json`
-   * **Hitansh:** `results/beacon_sw/llama-3_1-8b__BEACON_SW.json` & `data/llama-3_1-8b__BEACON_SW.json`
-   * **Rishabh:** `results/beacon_sw/mistral-7b__BEACON_SW.json` & `data/mistral-7b__BEACON_SW.json`
-   * **Swaraj:** `results/beacon_sw/ablation_qwen25_7b.json`, `tables/tab_ablation.tex`, `TRACKER.md`, `RESULTS_SUMMARY.md`
-3. Only **Rohan** regenerates shared `figures/*` and `tables/tab_main.tex` via `python beacon_sw/plot_results.py` once teammates push their `.json` files (or teammates can preview locally without committing shared binaries until merge).
+2. **Each person edits/writes ONLY their own checkpoint & deliverable files:**
+   * **Rohan:** `results/beacon_sw/qwen-2.5-7b__BEACON_SW.json` & `data/qwen-2.5-7b__BEACON_SW.json` + final merge `figures/*` & `tables/tab_main.tex`
+   * **Hitansh:** `results/beacon_sw/llama-3_1-8b__BEACON_SW.json` & `data/llama-3_1-8b__BEACON_SW.json` (+ `llama-3_1-8b` entry in `super_weights.json`)
+   * **Rishabh:** `results/beacon_sw/mistral-7b__BEACON_SW.json` & `data/mistral-7b__BEACON_SW.json` (+ `mistral-7b` Instruct note in `super_weights.json`)
+   * **Swaraj:** `results/beacon_sw/ablation_qwen25_7b.json` & `tables/tab_ablation.tex` (+ A0 poster layout/print template)
+   * **Naitik:** `results/beacon_sw/sw_collapse_logs.md`, `results/beacon_sw/layer_bit_forensics.json`, `configs/beacon_sw/super_weights.json` (`qwen-2.5-7b` verified top-6 coords)
+   * **Saarang:** `TRACKER.md`, `RESULTS_SUMMARY.md`, `results/beacon_sw/preprint_audit.md` (and agrees before acting as GPU backup!)
+3. Only **Rohan** commits shared binary `figures/*` and `tables/tab_main.tex` after running `python beacon_sw/plot_results.py` once checkpoints merge (teammates can preview figures locally without committing `figures/`).
 4. Before committing any code change, run:
    ```bash
    PYTHONPATH=. pytest tests/
