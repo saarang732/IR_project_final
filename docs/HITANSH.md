@@ -1,0 +1,79 @@
+# Track 2: Hitansh — Packer Engineering & `Llama-3.1-8B-Instruct` Benchmark
+
+**First:** Read [`docs/PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md) and [`docs/POSTER_PLAN.md`](./POSTER_PLAN.md).
+
+---
+
+## 1. Your Scope & Ownership
+
+1. **GPU Benchmarking:** Run the BEACON-SW evaluation suite on **`Llama-3.1-8B-Instruct`** (`llama-3_1-8b` $\rightarrow$ `meta-llama/Meta-Llama-3.1-8B-Instruct`) across `sst2`, `gsm8k`, `squad_v2`, and `summarization`.
+2. **Super-Weight Coordinates Check:** Verify `configs/beacon_sw/super_weights.json` (`"llama-3_1-8b"` entry: Layer 2 `[3968, 7003]`, Layer 1 `[2048, 5120]`) against live single-forward-pass hook detection.
+3. **Poster Ownership (Center Column — Bottom + Packer Diagram):**
+   * Explain **Core Dissolution + FP16 Metadata + Sparse Super-Weight Dictionary** (`beacon_sw/packer.py`).
+   * Own the **Storage Buffer Breakdown Stacked Bar Chart** (`figures/fig_storage_breakdown.pdf`) and exact byte accounting narrative.
+
+---
+
+## 2. CRITICAL Hardware & Auth Warnings for Llama-3.1-8B
+
+**DO NOT ignore these two constraints—they will save you hours:**
+
+1. **Gated Repository (`HF_TOKEN` Required):**
+   * `meta-llama/Meta-Llama-3.1-8B-Instruct` is gated on Hugging Face.
+   * Ensure your HF account has accepted Meta's license at `huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct`, then set:
+     ```bash
+     export HF_TOKEN="hf_xxxxxxxxxxxxxxxxxxxx"
+     ```
+     (Or in Python/notebook: `from huggingface_hub import login; login(token=...)`).
+
+2. **VRAM Math (Why a Single 15 GB Colab T4 May Struggle on 8B):**
+   * `Llama-3.1-8B` has **8.03B parameters** $\rightarrow$ **`16.06 GB` (`14.96 GiB`) in unquantized FP16**.
+   * A single free Colab Tesla T4 only has `14.56 GiB` VRAM, so ~0.5–1.0 GiB overflows to CPU!
+   * **Best Free Solution: Use Kaggle `GPU T4 x2` Accelerator!**
+     * Kaggle's `T4 x2` gives **30 GB total VRAM across 2 GPUs (`cuda:0` + `cuda:1`)**.
+     * `scripts/run_gpu_suite.py` uses `device_map="auto"`, which automatically splits Llama-3.1-8B across both GPUs with **ZERO CPU offloading and zero PCIe thrashing**!
+   * *(Alternative: Any 24 GB GPU like RunPod RTX 3090/4090, Colab L4 24 GB, or A100 40 GB also fits 100% in VRAM).*
+   * **Important check in `scripts/run_gpu_suite.py`:** Notice `RealTaskEvaluator` sends input tensors to `self.device` (`cuda:0`), and `quantize_and_dequantize` copies each quantized tensor back to `module.weight.device` — this already works seamlessly across multi-GPU `device_map="auto"`!
+
+---
+
+## 3. Exact Commands to Execute
+
+```bash
+git pull origin main
+export HF_TOKEN="hf_your_token_here"
+
+# Step 1: Fast canary (SST-2 + GSM8K, 50 samples)
+python scripts/run_gpu_suite.py --device cuda --models llama-3_1-8b --tasks sst2 gsm8k --eval-samples 50
+
+# Step 2: Complete remaining tasks (checkpoints auto-resume)
+python scripts/run_gpu_suite.py --device cuda --models llama-3_1-8b --tasks sst2 squad_v2 gsm8k summarization --eval-samples 100
+
+# Optional Step 3: Sanity-check super-weight detection & collapse on Llama
+python scripts/verify_super_weight.py --model meta-llama/Meta-Llama-3.1-8B-Instruct --device cuda
+```
+
+### Files You Should Commit (After Checking Results Look Sane)
+* `results/beacon_sw/llama-3_1-8b__BEACON_SW.json`
+* `data/llama-3_1-8b__BEACON_SW.json`
+* (If new coordinates found) the `"llama-3_1-8b"` entry in `configs/beacon_sw/super_weights.json`.
+
+---
+
+## 4. Byte-Level Accounting Cheat Sheet (For Your Poster Section)
+
+Why BEACON-SW saves **17.4%–25.8%** storage in `beacon_sw/packer.py`:
+1. **Dissolving 16-bit Protected Core (`--protected-core-layers 0`):**
+   * Original BEACON kept the first $\lceil 0.1 L \rceil$ layers in uncompressed FP16 (costing **`0.932 GB` on Qwen, `1.309 GB` on Mistral, `1.309 GB` on Llama** on the `gsm8k` allocation).
+   * Isolating 6 super-weight scalars lets us quantize those early layers cleanly down to 4 bits.
+2. **FP16 Block Metadata (`--block-size 128 --meta-dtype fp16`):**
+   * Original BEACON stored per-block `scale` + `min` in FP32 (`8 bytes / 128 weights = 0.50 b/w`).
+   * Converting metadata to FP16 (`4 bytes / 128 weights = 0.25 b/w`) cuts metadata overhead by **50%** (`~189 MB` saved on 7B, `~220 MB` on 8B) with **zero accuracy drop**.
+3. **Sparse Super-Weight Dictionary Footprint (`SparseSuperWeightDict`):**
+   * Format: `uint16 layer (2B) + uint16 row (2B) + uint16 col (2B) + fp16 value (2B) = 8 bytes/entry`.
+   * Protecting `top_k=6` super weights costs **48 bytes total** (literally negligible compared to the ~1.3–1.5 GB saved!).
+
+### Llama-3.1-8B Target Metrics
+* **Original BEACON:** `7.455–7.509 GB` | **Target:** $\le 6.35\text{ GB}$
+* **BEACON-SW Measured Storage:** **`5.946 GB`** (`5.92 b/w`, **-20.58% saved**)
+* **Baseline Reference:** FP16 (`M0`) GSM8K = `79.00%`, SST-2 = `94.38%` | Uniform INT4 (`M2`) GSM8K = `72.50%`, SST-2 = `92.62%` | Original BEACON GSM8K = `63.25%`, SST-2 = `91.88%`
