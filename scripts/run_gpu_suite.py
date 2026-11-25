@@ -39,6 +39,7 @@ from beacon_sw.packer import (
     SuperWeightBlockwiseQuantizer,
     SequentialGPTQQuantizer,
     audit_packed_storage,
+    resolve_device_map,
 )
 from beacon_sw.ablation import (
     ABLATION_DEFINITIONS,
@@ -656,7 +657,9 @@ def run_gpu_eval(args):
         if tokenizer.pad_token_id is None:
             tokenizer.pad_token_id = tokenizer.eos_token_id
 
-        device_map = "auto" if args.device == "cuda" else args.device
+        device_map = resolve_device_map(args.device)
+        if args.device == "cuda" and torch.cuda.is_available():
+            print(f"Device Map: {device_map} across {torch.cuda.device_count()} CUDA GPU(s)", flush=True)
         model = AutoModelForCausalLM.from_pretrained(
             repo_id,
             torch_dtype=torch.float16,
@@ -758,7 +761,7 @@ def run_ablation_gpu(args):
         model = AutoModelForCausalLM.from_pretrained(
             repo_id,
             torch_dtype=torch.float16,
-            device_map="auto" if args.device == "cuda" else args.device,
+            device_map=resolve_device_map(args.device),
             low_cpu_mem_usage=True,
         )
         calib_dev = next(model.parameters()).device

@@ -102,7 +102,7 @@ Previous debugging sessions solved **six major bugs**; preserve these fixes care
 
 3. **Do NOT Cap T4 GPU Memory with `max_memory={0: "12GiB", "cpu": "24GiB"}`:**
    * Setting a 12 GiB cap forces `accelerate` to offload layers to CPU and **swap ~500 MB across PCIe on every single generated token** (turning a 90-second run into a 2-hour stall!).
-   * `scripts/run_gpu_suite.py` uses `device_map="auto"` without `max_memory` so 7B models stay on GPU, while doing temporary quantile/quantization math on `.cpu()`.
+   * `scripts/run_gpu_suite.py` automatically picks `device_map="balanced"` on multi-GPU nodes (such as Kaggle `T4 x2`, keeping `> 7 GB` free VRAM on every GPU for fast CUDA Cholesky) and `"auto"` on single GPUs without `max_memory`.
    * **Important exception for Llama-3.1-8B (`16.06 GB` FP16):** Fits cleanly on **Kaggle `GPU T4 x2`** (30 GB total VRAM across 2 GPUs), **24 GB GPUs** (RTX 3090/4090/L4/A10G), or **A100**, whereas a single 15 GB Colab T4 lacks VRAM for unquantized 8B FP16 weights!
 
 4. **`torch.quantile` 16.7M Element Kernel Limit (`beacon_sw/packer.py`):**

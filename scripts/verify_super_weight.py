@@ -23,6 +23,7 @@ from beacon_sw.super_weight import (
     get_super_weights_for_model,
     REFERENCE_SUPER_WEIGHTS,
 )
+from beacon_sw.packer import resolve_device_map
 
 
 def run_synthetic_verification():
@@ -77,7 +78,7 @@ def run_model_verification(model_name: str, device: str = "cuda"):
 
     print(f"Loading tokenizer & model {model_name}...")
     tokenizer = AutoTokenizer.from_pretrained(model_name)
-    device_map = "auto" if device == "cuda" else device
+    device_map = resolve_device_map(device)
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         torch_dtype=torch.float16,

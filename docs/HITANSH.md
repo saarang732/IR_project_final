@@ -31,9 +31,9 @@
    * A single free Colab Tesla T4 only has `14.56 GiB` VRAM, so ~0.5–1.0 GiB overflows to CPU!
    * **Best Free Solution: Use Kaggle `GPU T4 x2` Accelerator!**
      * Kaggle's `T4 x2` gives **30 GB total VRAM across 2 GPUs (`cuda:0` + `cuda:1`)**.
-     * `scripts/run_gpu_suite.py` uses `device_map="auto"`, which automatically splits Llama-3.1-8B across both GPUs with **ZERO CPU offloading and zero PCIe thrashing**!
+     * `scripts/run_gpu_suite.py` automatically uses `device_map="balanced"` on multi-GPU setups (`T4 x2`), splitting Llama-3.1-8B evenly (`~7.5 GB` per GPU) with **ZERO CPU offloading and `> 7 GB` free VRAM per GPU** for CUDA GPTQ!
    * *(Alternative: Any 24 GB GPU like RunPod RTX 3090/4090, Colab L4 24 GB, or A100 40 GB also fits 100% in VRAM).*
-   * **Important check in `scripts/run_gpu_suite.py`:** Notice `RealTaskEvaluator` sends input tensors to `self.device` (`cuda:0`), and `quantize_and_dequantize` copies each quantized tensor back to `module.weight.device` — this already works seamlessly across multi-GPU `device_map="auto"`!
+   * **Important check in `scripts/run_gpu_suite.py`:** Notice `RealTaskEvaluator` sends input tensors to `self.device` (`cuda:0`), and `SequentialGPTQQuantizer` copies each quantized tensor back to `module.weight.device` — this works seamlessly across multi-GPU `device_map="balanced"`.
 
 ---
 

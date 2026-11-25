@@ -176,3 +176,36 @@ def test_sequential_gptq_multi_batch_tiny_transformer():
     assert model.layers[1].mlp.down_proj.weight[10, 20].item() == pytest.approx(95.0, rel=1e-4)
     for p in model.parameters():
         assert not torch.isnan(p).any()
+
+
+def test_multi_gpu_device_map_and_hessian_device_selection(monkeypatch):
+    """Verify multi-GPU uses balanced sharding and spills Hessians to roomy CUDA GPU before CPU."""
+    from beacon_sw.packer import resolve_device_map
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 2)
+    assert resolve_device_map("cuda") == "balanced"
+
+    # cuda:0 full (0.5 GiB free), cuda:1 roomy (10 GiB free) -> pick cuda:1 for 18944-dim down_proj
+    free_map = {0: (int(0.5e9), int(15e9)), 1: (int(10.0e9), int(15e9))}
+    monkeypatch.setattr(
+        torch.cuda,
+        "mem_get_info",
+        lambda dev=0: free_map[dev.index if isinstance(dev, torch.device) else dev],
+    )
+    selected = SequentialGPTQQuantizer._select_hessian_device(torch.device("cuda:0"), in_features=18944)
+    assert selected == torch.device("cuda:1")
+
+    # Both GPUs full -> CPU fallback
+    tight_map = {0: (int(0.5e9), int(15e9)), 1: (int(1.0e9), int(15e9))}
+    monkeypatch.setattr(
+        torch.cuda,
+        "mem_get_info",
+        lambda dev=0: tight_map[dev.index if isinstance(dev, torch.device) else dev],
+    )
+    assert SequentialGPTQQuantizer._select_hessian_device(torch.device("cuda:0"), in_features=18944) == torch.device("cpu")
+
+    # Single GPU stays 'auto'
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+    assert resolve_device_map("cuda") == "auto"
+    assert resolve_device_map("cpu") == "cpu"
