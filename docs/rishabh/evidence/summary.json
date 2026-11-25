@@ -1,0 +1,67 @@
+{
+  "source_bundle_sha256": "6f5ec5bfa334df21dc428fc3056e6cb71b808dfcfda67f9fca50579c5048fbaf",
+  "environment": {
+    "commit": "8b3260dd1057d1396b98674916a95e1b297c2870",
+    "archive_sha256": "7f40e74ef65a555b3487479dc1e660456c20f63e2969085f107f335bd67096ae",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "datasets": "4.8.5",
+      "accelerate": "1.15.0",
+      "rouge-score": "0.1.2"
+    }
+  },
+  "scores_on_0_to_100_scale": {
+    "sst2": {
+      "metric": "sst2_acc",
+      "examples_requested": 50,
+      "fp16": 96.0,
+      "beacon_sw": 88.0
+    },
+    "gsm8k": {
+      "metric": "gsm8k_strict_acc",
+      "examples_requested": 50,
+      "fp16": 30.0,
+      "beacon_sw": 30.0
+    },
+    "squad_v2": {
+      "metric": "squad_f1",
+      "examples_requested": 100,
+      "fp16": 76.45061728395062,
+      "beacon_sw": 73.34455667789001,
+      "answerable_examples": 45,
+      "fp16_em": 60.0,
+      "beacon_sw_em": 55.55555555555556
+    },
+    "summarization": {
+      "metric": "rougeL",
+      "examples_requested": 100,
+      "fp16": 24.90723694555787,
+      "beacon_sw": 25.728390464458293
+    }
+  },
+  "packed_storage_audit": {
+    "weight_payload_bytes": 3598712832,
+    "metadata_bytes": 218103808,
+    "core_fp16_bytes": 0,
+    "super_weight_dict_bytes": 48,
+    "bias_bytes": 0,
+    "embeddings_and_norms_bytes": 537403904,
+    "total_packed_bytes": 4354220592,
+    "total_packed_gb": 4.354220592,
+    "effective_avg_bits_per_weight": 4.805967206889175
+  },
+  "original_beacon_mean_storage_gb": 5.8987729920000005,
+  "packed_savings_vs_original_beacon_percent": 26.184299719530557,
+  "historical_gsm8k_references_percent": {
+    "original_beacon": 41.25,
+    "fp16": 46.5,
+    "uniform_int4": 46.5
+  },
+  "historical_gsm8k_comparability": "Historical reference scores were collected outside this matched 50-example run."
+}

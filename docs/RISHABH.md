@@ -1,5 +1,7 @@
 # Track 3: Rishabh — Super-Weight Verification & `Mistral-7B` Benchmark
 
+The four matched GPU comparisons are complete. The experiment write-up includes the measured results, poster copy and speaking notes. [Experiment summary](rishabh/EXPERIMENT.md) · [Naitik’s coordinate handoff](rishabh/NAITIK_HANDOFF.md)
+
 **First:** Read [`docs/PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md) and [`docs/POSTER_PLAN.md`](./POSTER_PLAN.md).
 **Your Dedicated Notebook:** [`notebooks/rishabh_mistral_7b.ipynb`](../notebooks/rishabh_mistral_7b.ipynb) (works on Kaggle `T4 x2` & Google Colab).
 
@@ -13,7 +15,7 @@
 1. **GPU Benchmarking:** Run `scripts/run_gpu_suite.py` on **`mistral-7b`** (`mistralai/Mistral-7B-Instruct-v0.1`) across `sst2`, `gsm8k`, `squad_v2`, and `summarization` (with `--compare-fp16` for matched FP16 retention). *(Super-weight zero-out collapse forensics on `Mistral-7B-v0.1` has moved to **Naitik (`docs/NAITIK.md`)** so you can focus on Mistral-7B quantization benchmarks and the Method section!)*
 2. **Super-Weight Check for `mistral-7b`:** Inspect your printed `Super Weights for mistral-7b` coordinates from `run_gpu_suite.py` and share with **Naitik**.
 3. **Poster Ownership (Center Column Top — Allocation Solver + GPTQ Method Box):**
-   * Explain **Bose–Einstein Layer Capacity Allocation (`bose_solve` with floor $p=3$)** + **Sequential Block-128 GPTQ Hessian Compensation** (`SequentialGPTQQuantizer`), and showcase your **Mistral-7B (-25.84% storage)** benchmark results.
+   * Explain **Bose–Einstein Layer Capacity Allocation (`bose_solve` with floor $p=3$)** + **Sequential Block-128 GPTQ Hessian Compensation** (`SequentialGPTQQuantizer`), and showcase the **26.18% packed-storage reduction** for Mistral-7B.
 
 ---
 
@@ -32,11 +34,11 @@ python scripts/run_gpu_suite.py --device cuda --models mistral-7b --tasks squad_
 ```
 
 ## Work Checklist
-- [ ] Pull `main` and run Mistral-7B canary (`sst2`, `gsm8k` 50 samples + `--compare-fp16`).
-- [ ] Run remaining Mistral tasks (`squad_v2`, `summarization` 100 samples + `--compare-fp16`) and confirm `"fp16_matched"` has all 4 keys.
-- [ ] Record printed Mistral super-weight coordinates & verify GSM8K recovery vs Original BEACON (`41.25%` -> target `~46.5%`).
-- [ ] Author Poster Center Column Top (**Bose–Einstein Solver $p=3$ + Sequential Block-128 GPTQ PTQ**).
-- [ ] Commit only `results/beacon_sw/mistral-7b__BEACON_SW.json` and `data/mistral-7b__BEACON_SW.json` (coordinate with Naitik before touching `super_weights.json`).
+- [x] Run the Mistral-7B canary (`sst2`, `gsm8k` 50 samples + `--compare-fp16`).
+- [x] Run the remaining Mistral tasks (`squad_v2`, `summarization` 100 samples + `--compare-fp16`) and confirm `"fp16_matched"` has all 4 keys.
+- [x] Record six detected super weights and report GSM8K against matched FP16 and the historical BEACON reference.
+- [x] Author the top-center poster box (**Bose–Einstein solver $p=3$ and sequential block-128 GPTQ PTQ**).
+- [x] Commit the two Mistral benchmark JSONs.
 
 ### Files You Should Commit
 * `results/beacon_sw/mistral-7b__BEACON_SW.json`
@@ -49,7 +51,7 @@ python scripts/run_gpu_suite.py --device cuda --models mistral-7b --tasks squad_
 
 From `data/mistral-7b__*.json`:
 * **Original BEACON (`BOSESIR`):** `5.885–5.912 GB` (`6.51 b/w`) | **Target:** $\le 5.00\text{ GB}$
-* **BEACON-SW Measured Storage:** **`4.375 GB`** (`4.83 b/w`, **-25.84% saved** — massive storage win!)
+* **BEACON-SW packed storage:** **`4.354 GB`** (`4.81 b/w`), **26.18% less** than the four-task Original BEACON storage average. [Byte audit](rishabh/evidence/summary.json)
 * **Baseline Reference:**
   * FP16 (`M0`) GSM8K = `46.50%`, SST-2 = `95.12%`, SQuAD = `30.57`, CNN/DM = `21.36`
   * Uniform INT4 (`M2`) GSM8K = `46.50%`, SST-2 = `91.00%`, SQuAD = `22.40`, CNN/DM = `20.84`
