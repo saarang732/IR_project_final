@@ -2,6 +2,8 @@
 
 The benchmark and handoff are complete. The live run used two Tesla T4s. BEACON-SW reached 4.354 GB of packed storage, a 26.18% reduction against the historical Original BEACON mean. On 50 matched GSM8K examples, FP16 and BEACON-SW both scored 30%.
 
+[One-page handoff](readme-rizsahay.md) · [PDF](handoff-rizsahay.pdf)
+
 | What you need | Where to find it |
 |---|---|
 | Results, poster Methods box and speaking notes | [Experiment summary](EXPERIMENT.md) |
