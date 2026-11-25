@@ -41,3 +41,24 @@ When opening this repo with your AI assistant, start with:
 * **Remaining Sprint Work:**
   * **Rohan:** Quick ~5 min `--fp16-only` on Qwen + final merge (`plot_results.py`, `ablation.py`, `make_all.py`).
   * **Hitansh (`Llama-3.1-8B`), Rishabh (`Mistral-7B`), Swaraj (`--ablation`), Naitik (SW collapse & bit forensics), Saarang (docs sync, audit & pitch rehearsal).**
+
+---
+
+## Kaggle (`GPU T4 x2`) Step-by-Step Setup
+
+All 7 notebooks in `notebooks/` work out of the box on **Kaggle** (recommended free 30 GB VRAM runtime):
+
+1. **Create & Configure Notebook:**
+   * Go to `kaggle.com` → **Create** → **New Notebook**.
+   * **File → Import Notebook** → upload your personal `notebooks/<your_name>_*.ipynb`.
+   * Right sidebar **Session Options**:
+     * **Accelerator:** Select **`GPU T4 x2`** (recommended for all 7B/8B models; required for Hitansh's `Llama-3.1-8B`).
+     * **Internet:** Toggle **On** (required for HuggingFace model/dataset downloads & `pip install`).
+2. **Private Repo / HuggingFace Authentication (Choose One):**
+   * **Option A (Secrets — Recommended):** Click **Add-ons → Secrets** in the top menu:
+     * Add `GITHUB_TOKEN` (a GitHub PAT with `repo` read access so Cell 2 clones the private repo automatically).
+     * **Hitansh only:** Also add `HF_TOKEN` (from an account that accepted Meta's `Llama-3.1-8B-Instruct` license).
+   * **Option B (Zero Tokens via `repo.zip`):** On the right sidebar click **+ Add Input → Upload**, upload `repo.zip`, and Cell 2 auto-detects `/kaggle/input/**/repo.zip`.
+3. **Run & Download Outputs:**
+   * Click **Run All** (or step through cells). Quantizing a 7B/8B model takes ~43 min on `T4 x2` and checkpoints automatically after every task.
+   * The final cell packs your results into `/kaggle/working/<name>_*_outputs.zip` and prints a clickable download link (also downloadable from the right sidebar under **Output → `/kaggle/working`**).
