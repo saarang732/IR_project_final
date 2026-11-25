@@ -21,8 +21,8 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 from common import (
-    TAB, MODELS, NICE_MODEL, SHORT_MODEL, TASKS, TASKS4, CONDS,
-    COND_LABEL_MPL, storage_pct, ret, ret_mean, gb_mean, C, savefig,
+    TAB, MODELS, NICE_MODEL, SHORT_MODEL, TASKS, TASKS4, CONDS, PRIMARY,
+    COND_LABEL_MPL, storage_pct, load, ret, ret_mean, gb_mean, C, savefig,
     bose_solve, QUANTA_TO_BITS
 )
 from beacon_sw.packer import audit_packed_storage
@@ -39,36 +39,62 @@ COLOR_MAP = {
 }
 
 
+def get_sw_retention(model: str, task: str) -> float:
+    """Computes BEACON-SW retention (%) against matched-harness FP16 when recorded, else M0."""
+    sw_val = TAB[model].get(("BEACON_SW", task), (np.nan,))[0]
+    if not np.isfinite(sw_val):
+        return float("nan")
+    ckpt = load(model, "BEACON_SW")
+    if ckpt and isinstance(ckpt.get("fp16_matched"), dict):
+        fp16_val = ckpt["fp16_matched"].get(task)
+        if fp16_val is not None and np.isfinite(fp16_val) and fp16_val > 0:
+            return 100.0 * float(sw_val) / float(fp16_val)
+    return ret(model, "BEACON_SW", task)
+
+
 def plot_pareto_frontier():
     """Generates the multi-model Quality vs Storage Pareto Frontier."""
     models_to_plot = ["qwen-2.5-7b", "mistral-7b", "llama-3_1-8b"]
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.3), gridspec_kw={"wspace": 0.28})
 
-    for ax, m in zip(axes, models_to_plot):
+    max_mean_y = 105.0
+    panel_data = []
+    for m in models_to_plot:
+        entries = []
         for cond in ["M0", "M1", "M2", "M3", "BEACON", "BEACON_SW"]:
-            # Check if any task metrics exist for this model/condition
-            vals = [ret(m, cond, t) for t in TASKS4 if (cond, t) in TAB[m] and not np.isnan(ret(m, cond, t))]
+            vals = [
+                (get_sw_retention(m, t) if cond == "BEACON_SW" else ret(m, cond, t))
+                for t in TASKS4
+                if (cond, t) in TAB[m]
+            ]
+            vals = [v for v in vals if np.isfinite(v)]
             if not vals:
                 continue
-
-            x = storage_pct(m, cond)
             y = float(np.mean(vals))
-            y_err_min = min(vals)
-            y_err_max = max(vals)
+            max_mean_y = max(max_mean_y, y)
+            entries.append((cond, storage_pct(m, cond), y, min(vals), max(vals)))
+        panel_data.append((m, entries))
 
+    y_upper = max(115.0, float(np.ceil((max_mean_y + 8.0) / 10.0) * 10.0))
+
+    for ax, (m, entries) in zip(axes, panel_data):
+        for cond, x, y, y_err_min, y_err_max in entries:
             col = COLOR_MAP[cond]
             mrk = MARK[cond]
-            sz = 90 if cond == "BEACON_SW" else (65 if cond == "BEACON" else 35)
+            sz = 105 if cond == "BEACON_SW" else (65 if cond == "BEACON" else 35)
+            z_ord = 6 if cond == "BEACON_SW" else 4
 
             # Error bar for task range
-            ax.plot([x, x], [y_err_min, y_err_max], color=col, lw=1.0, alpha=0.4, zorder=2)
-            ax.scatter([x], [y], s=sz, marker=mrk, color=col, edgecolor="white", lw=0.5, zorder=4,
-                       label=COND_LABEL_MPL[cond] if m == models_to_plot[0] else "")
+            ax.plot([x, x], [y_err_min, y_err_max], color=col, lw=1.0, alpha=0.45, zorder=2)
+            ax.scatter(
+                [x], [y], s=sz, marker=mrk, color=col, edgecolor="white", lw=0.6, zorder=z_ord,
+                label=COND_LABEL_MPL[cond] if m == models_to_plot[0] else ""
+            )
 
         ax.axhline(100, color="#888888", lw=0.6, ls=":")
         ax.set_title(NICE_MODEL[m], loc="left", fontsize=8.2, fontweight="bold", pad=3)
         ax.set_xlim(22, 60)
-        ax.set_ylim(40, 115)
+        ax.set_ylim(40, y_upper)
         ax.set_xlabel("Storage (% of FP16)", labelpad=2, fontsize=7.5)
         if m == models_to_plot[0]:
             ax.set_ylabel("Quality Retained w/o ICD (%)", labelpad=2, fontsize=7.5)
@@ -243,10 +269,19 @@ def update_main_table():
             }[cond]
 
             vals = [TAB[m][(cond, t)][0] for t in TASKS]
-            bpw = np.mean([TAB[m][(cond, t)][2] for t in TASKS])
-            cells = " & ".join(fmt(v, 1 if v >= 10 else 2) for v in vals)
+            bpw_vals = [TAB[m][(cond, t)][2] for t in TASKS if np.isfinite(TAB[m][(cond, t)][2])]
+            bpw = float(np.mean(bpw_vals)) if bpw_vals else float("nan")
+            cells = " & ".join(fmt(v, 1 if (np.isfinite(v) and v >= 10) else 2) for v in vals)
+            if cond == "BEACON_SW":
+                r_all = [get_sw_retention(m, t) for t in TASKS]
+                r_4 = [get_sw_retention(m, t) for t in TASKS4]
+                ret_all = float(np.nanmean(r_all)) if any(np.isfinite(x) for x in r_all) else float("nan")
+                ret_no_icd = float(np.nanmean(r_4)) if any(np.isfinite(x) for x in r_4) else float("nan")
+            else:
+                ret_all = ret_mean(m, cond)
+                ret_no_icd = ret_mean(m, cond, TASKS4)
             row = (f"{lab} & {fmt(gb_mean(m, cond))} & {fmt(storage_pct(m, cond), 0)} & {fmt(bpw, 2)} & {cells} & "
-                   f"{fmt(ret_mean(m, cond))} & {fmt(ret_mean(m, cond, TASKS4))} \\\\")
+                   f"{fmt(ret_all)} & {fmt(ret_no_icd)} \\\\")
             if cond == "BEACON_SW":
                 row = r"\rowcolor{beaconbg}" + row
             L.append(row)

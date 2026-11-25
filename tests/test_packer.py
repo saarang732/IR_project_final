@@ -209,3 +209,23 @@ def test_multi_gpu_device_map_and_hessian_device_selection(monkeypatch):
     monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
     assert resolve_device_map("cuda") == "auto"
     assert resolve_device_map("cpu") == "cpu"
+
+
+def test_matched_fp16_retention_helper(monkeypatch):
+    """Verify get_sw_retention uses matched-harness FP16 when present and M0 fallback otherwise."""
+    import beacon_sw.plot_results as pr
+
+    monkeypatch.setitem(
+        pr.TAB["qwen-2.5-7b"],
+        ("BEACON_SW", "squad_v2"),
+        (75.38, 5.764, 6.05, 15.231),
+    )
+    monkeypatch.setattr(
+        pr,
+        "load",
+        lambda m, c: {"fp16_matched": {"squad_v2": 77.0}} if (m == "qwen-2.5-7b" and c == "BEACON_SW") else None,
+    )
+    assert pr.get_sw_retention("qwen-2.5-7b", "squad_v2") == pytest.approx(100.0 * 75.38 / 77.0, rel=1e-4)
+
+    monkeypatch.setattr(pr, "load", lambda m, c: None)
+    assert pr.get_sw_retention("qwen-2.5-7b", "squad_v2") == pytest.approx(pr.ret("qwen-2.5-7b", "BEACON_SW", "squad_v2"), rel=1e-4)

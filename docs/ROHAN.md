@@ -24,6 +24,10 @@ python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks sst2 
 
 # Once SST-2 & GSM8K checkpoint cleanly, run SQuAD v2 & Summarization (resumes automatically):
 python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks sst2 squad_v2 gsm8k summarization --eval-samples 100
+
+# Calibrate apples-to-apples FP16 retention under the identical prompt harness (~4-5 min total, skips quantization):
+python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks sst2 gsm8k --eval-samples 50 --fp16-only
+python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks squad_v2 summarization --eval-samples 100 --fp16-only
 ```
 *Note on SQuAD v2:* ~50% of SQuAD v2 validation samples are unanswerable and skipped by `evaluate_squad`, so passing `--eval-samples 100` evaluates ~50 answerable questions (good sample size without taking too long).
 

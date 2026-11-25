@@ -29,7 +29,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-from common import load, bose_solve, QUANTA_TO_BITS, MODELS, TASKS
+from common import load, bose_solve, QUANTA_TO_BITS, MODELS, TASKS, PRIMARY
 from beacon_sw.super_weight import (
     SuperWeightDetector,
     get_super_weights_for_model,
@@ -426,6 +426,47 @@ class CheckpointManager:
                 return json.load(f)
         return None
 
+    def _write_checkpoint_files(self, model_key: str, ckpt: Dict[str, Any]):
+        """Persists checkpoint identically under results/beacon_sw/ and data/."""
+        with open(self.get_checkpoint_path(model_key), "w") as f:
+            json.dump(ckpt, f, indent=2)
+        with open(os.path.join("data", f"{model_key}__BEACON_SW.json"), "w") as f:
+            json.dump(ckpt, f, indent=2)
+
+    def _base_checkpoint(
+        self, model_key: str, weights_gb: float, fp16_equivalent_gb: float
+    ) -> Dict[str, Any]:
+        return {
+            "model_key": model_key,
+            "repo_id": HF_REPOS.get(model_key, model_key),
+            "condition": "BEACON_SW",
+            "timestamp": time.time(),
+            "weights_gb": weights_gb,
+            "weights_fp16_equivalent_gb": fp16_equivalent_gb,
+            "beacon_sw": {},
+            "bosesir": {},
+            "fp16_matched": {},
+        }
+
+    def save_fp16_matched(
+        self,
+        model_key: str,
+        task: str,
+        score: float,
+        details: Optional[Dict[str, float]] = None,
+        weights_gb: float = 0.0,
+        fp16_equivalent_gb: float = 0.0,
+    ):
+        """Records unquantized FP16 baseline score on the identical evaluator harness."""
+        ckpt = self.load_checkpoint(model_key) or self._base_checkpoint(
+            model_key, weights_gb, fp16_equivalent_gb
+        )
+        ckpt.setdefault("fp16_matched", {})[task] = float(score)
+        if details is not None:
+            ckpt.setdefault("fp16_matched_details", {})[task] = details
+        self._write_checkpoint_files(model_key, ckpt)
+        print(f"  [FP16 MATCHED] Recorded {model_key} -> {task}: {score:.2f}")
+
     def save_task_result(
         self,
         model_key: str,
@@ -437,18 +478,9 @@ class CheckpointManager:
         bit_summary: Dict[str, Any],
         per_layer_audit: Optional[List[Dict[str, Any]]] = None,
     ):
-        ckpt = self.load_checkpoint(model_key)
-        if ckpt is None:
-            ckpt = {
-                "model_key": model_key,
-                "repo_id": HF_REPOS.get(model_key, model_key),
-                "condition": "BEACON_SW",
-                "timestamp": time.time(),
-                "weights_gb": weights_gb,
-                "weights_fp16_equivalent_gb": fp16_equivalent_gb,
-                "beacon_sw": {},
-                "bosesir": {},
-            }
+        ckpt = self.load_checkpoint(model_key) or self._base_checkpoint(
+            model_key, weights_gb, fp16_equivalent_gb
+        )
 
         task_data = {
             "task_metrics": task_metrics,
@@ -468,10 +500,7 @@ class CheckpointManager:
         ckpt["bosesir"][task] = task_data
         ckpt["weights_gb"] = float(np.mean([v["weights_gb"] for v in ckpt["beacon_sw"].values()]))
 
-        with open(self.get_checkpoint_path(model_key), "w") as f:
-            json.dump(ckpt, f, indent=2)
-        with open(os.path.join("data", f"{model_key}__BEACON_SW.json"), "w") as f:
-            json.dump(ckpt, f, indent=2)
+        self._write_checkpoint_files(model_key, ckpt)
 
         if per_layer_audit:
             audit_dict = {
@@ -667,20 +696,6 @@ def run_gpu_eval(args):
             low_cpu_mem_usage=True,
         )
 
-        # Optional FP16 harness calibration sanity check
-        if args.compare_fp16:
-            fp_eval = RealTaskEvaluator(model, tokenizer, device=args.device)
-            for t in [tk for tk in args.tasks if tk in ("sst2", "gsm8k")]:
-                print(f"[FP16 Baseline Harness Check] {model_key} -> {t}: {fp_eval.evaluate_task(t, min(args.eval_samples, 50))}")
-
-        # Detect super weights via single calibration forward pass
-        calib_dev = next(model.parameters()).device
-        calib_inputs = tokenizer("The key insight behind transformer architectures is", return_tensors="pt").to(calib_dev)
-        sw_coords = get_super_weights_for_model(
-            model_key, model=model, input_ids=calib_inputs["input_ids"], top_k=6
-        )
-        print(f"Super Weights for {model_key}: {sw_coords}")
-
         existing_ckpt = None if args.overwrite else (ckpt_mgr.load_checkpoint(model_key) if args.resume else None)
 
         assigned, bit_summary = solve_layer_bits(model_key, final_cfg)
@@ -690,9 +705,68 @@ def run_gpu_eval(args):
             block_size=final_cfg["block_size"],
             meta_dtype=final_cfg["meta_dtype"],
             protected_core_layers=final_cfg.get("protected_core_layers", 0),
-            preserved_super_weights_count=len(sw_coords),
+            preserved_super_weights_count=6,
         )
         fp16_equiv = load(model_key, "M0")["weights_fp16_equivalent_gb"]
+
+        # Optional matched-harness FP16 evaluation (saves directly into fp16_matched)
+        if args.compare_fp16 or args.fp16_only:
+            fp_eval = RealTaskEvaluator(model, tokenizer, device=args.device)
+            recorded_fp16 = {} if args.overwrite else (existing_ckpt or {}).get("fp16_matched", {})
+            for t in args.tasks:
+                prev_v = recorded_fp16.get(t)
+                if prev_v is not None and np.isfinite(prev_v) and prev_v > 0:
+                    print(f"Skipping matched FP16 {model_key} -> {t} (already recorded: {prev_v:.2f})", flush=True)
+                    continue
+                res = fp_eval.evaluate_task(t, n_samples=args.eval_samples)
+                p_key = PRIMARY.get(t, next(iter(res.keys()), ""))
+                p_val = float(res.get(p_key, float("nan")))
+                ckpt_mgr.save_fp16_matched(
+                    model_key, t, p_val, details=res,
+                    weights_gb=storage["total_packed_gb"], fp16_equivalent_gb=fp16_equiv,
+                )
+            del fp_eval
+            if args.fp16_only:
+                del model, tokenizer
+                gc.collect()
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+                continue
+
+        pending_tasks = [
+            t for t in args.tasks
+            if not (
+                existing_ckpt
+                and t in existing_ckpt.get("beacon_sw", {})
+                and any(
+                    np.isfinite(v) and v > 0.0
+                    for v in existing_ckpt["beacon_sw"][t].get("task_metrics", {}).values()
+                )
+            )
+        ]
+        if not pending_tasks:
+            print(f"All requested tasks for {model_key} already completed; skipping quantization.", flush=True)
+            del model, tokenizer
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            continue
+
+        # Detect super weights via single calibration forward pass
+        calib_dev = next(model.parameters()).device
+        calib_inputs = tokenizer("The key insight behind transformer architectures is", return_tensors="pt").to(calib_dev)
+        sw_coords = get_super_weights_for_model(
+            model_key, model=model, input_ids=calib_inputs["input_ids"], top_k=6
+        )
+        print(f"Super Weights for {model_key}: {sw_coords}")
+        storage = audit_packed_storage(
+            model_key=model_key,
+            assigned_bits=assigned,
+            block_size=final_cfg["block_size"],
+            meta_dtype=final_cfg["meta_dtype"],
+            protected_core_layers=final_cfg.get("protected_core_layers", 0),
+            preserved_super_weights_count=len(sw_coords),
+        )
 
         apply_quantization(model, tokenizer, final_cfg, assigned, sw_coords, method=args.quant_method)
         evaluator = RealTaskEvaluator(model, tokenizer, device=args.device)
@@ -802,6 +876,7 @@ def main():
     parser.add_argument("--quant-method", choices=["gptq", "rtn"], default="gptq", help="PTQ quantizer algorithm")
     parser.add_argument("--ablation", action="store_true", help="Run 5-row component ablation on Qwen2.5-7B")
     parser.add_argument("--compare-fp16", action="store_true", help="Evaluate FP16 baseline under same harness before quantizing")
+    parser.add_argument("--fp16-only", action="store_true", help="Record matched-harness FP16 baselines without quantizing")
     parser.add_argument("--eval-samples", type=int, default=100, help="Number of samples to evaluate per task")
     args = parser.parse_args()
 
