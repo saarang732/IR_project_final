@@ -19,8 +19,8 @@
 ```bash
 git pull origin main
 
-# Check VRAM is clear (~14.4 GiB free on T4). Recommended order: fast SST-2 & GSM8K canary first:
-python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks sst2 gsm8k --eval-samples 50
+# Check VRAM is clear (~14.4 GiB free on T4). Recommended order: fast SST-2 & GSM8K canary first (--overwrite replaces old RTN checkpoint):
+python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks sst2 gsm8k --eval-samples 50 --overwrite
 
 # Once SST-2 & GSM8K checkpoint cleanly, run SQuAD v2 & Summarization (resumes automatically):
 python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks sst2 squad_v2 gsm8k summarization --eval-samples 100

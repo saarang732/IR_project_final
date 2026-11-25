@@ -6,6 +6,7 @@ import torch.nn as nn
 from beacon_sw.packer import (
     QuantizationConfig,
     SuperWeightBlockwiseQuantizer,
+    SequentialGPTQQuantizer,
     SparseSuperWeightDict,
     audit_packed_storage,
     compute_layer_buffer_bytes,
@@ -127,3 +128,33 @@ def test_fp16_zero_block_no_nan():
     assert out.dtype == torch.float16
     assert not torch.isnan(out).any()
     assert not torch.isinf(out).any()
+
+
+def test_sequential_gptq_beats_rtn_and_preserves_super_weight():
+    """Verify SequentialGPTQQuantizer lowers correlated output error vs RTN and preserves SW."""
+    torch.manual_seed(7)
+    W = torch.randn(32, 256, dtype=torch.float16) * 0.2
+    sw_r, sw_c = 5, 19
+    W[sw_r, sw_c] = 75.5
+
+    # Correlated calibration activations
+    z = torch.randn(64, 1)
+    X = z @ torch.randn(1, 256) + 0.2 * torch.randn(64, 256)
+    H = (X.t() @ X) * (2.0 / X.shape[0])
+
+    cfg = QuantizationConfig(block_size=128, meta_dtype="fp16", preserve_super_weights=True, outlier_clip=None)
+    sw = [{"layer": 1, "module": "down_proj", "row": sw_r, "col": sw_c}]
+
+    rtn = SuperWeightBlockwiseQuantizer(cfg)
+    w_rtn = rtn.quantize_and_dequantize(W, bits=4, layer_idx=1, module_name="down_proj", super_weights=sw)
+
+    gptq = SequentialGPTQQuantizer(cfg)
+    w_gptq = gptq.quantize_matrix(W, H, bits=4, layer_idx=1, module_name="down_proj", super_weights=sw)
+
+    assert w_gptq[sw_r, sw_c].item() == pytest.approx(75.5, rel=1e-4)
+    assert not torch.isnan(w_gptq).any()
+
+    y_ref = X.float() @ W.float().t()
+    err_rtn = (y_ref - X.float() @ w_rtn.float().t()).pow(2).mean().item()
+    err_gptq = (y_ref - X.float() @ w_gptq.float().t()).pow(2).mean().item()
+    assert err_gptq < err_rtn, f"Expected GPTQ MSE ({err_gptq:.4f}) < RTN MSE ({err_rtn:.4f})"

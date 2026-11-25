@@ -55,6 +55,33 @@ class SparseSuperWeightDict:
         self.entries.clear()
 
 
+def _extract_super_weight_mask(
+    weight: torch.Tensor,
+    layer_idx: int,
+    module_name: str,
+    super_weights: Optional[List[Dict[str, Any]]],
+    sparse_dict: SparseSuperWeightDict,
+    preserve_super_weights: bool = True,
+) -> Tuple[torch.Tensor, bool]:
+    """Extracts matching super weights into sparse_dict and returns boolean mask + flag."""
+    sw_mask = torch.zeros(weight.shape, dtype=torch.bool, device=weight.device)
+    has_sw = False
+    if preserve_super_weights and super_weights:
+        for sw in super_weights:
+            sw_layer = sw.get("layer")
+            sw_mod = sw.get("module", "")
+            if sw_layer == layer_idx and (
+                not sw_mod or sw_mod.endswith(module_name) or module_name.endswith(sw_mod)
+            ):
+                r, c = sw["row"], sw["col"]
+                if r < weight.shape[0] and c < weight.shape[1]:
+                    sw_val = float(weight[r, c].item())
+                    sparse_dict.add(layer_idx, module_name, r, c, sw_val)
+                    sw_mask[r, c] = True
+                    has_sw = True
+    return sw_mask, has_sw
+
+
 class SuperWeightBlockwiseQuantizer:
     """Blockwise affine quantizer with super-weight isolation and outlier clipping."""
 
@@ -114,18 +141,14 @@ class SuperWeightBlockwiseQuantizer:
         total_numel = w_float.numel()
 
         # Build mask for super weights in this module
-        sw_mask = torch.zeros(orig_shape, dtype=torch.bool, device=weight.device)
-        has_sw = False
-        if self.cfg.preserve_super_weights and super_weights:
-            for sw in super_weights:
-                sw_layer = sw.get("layer")
-                sw_mod = sw.get("module", "")
-                if sw_layer == layer_idx and (not sw_mod or sw_mod.endswith(module_name) or module_name.endswith(sw_mod)):
-                    r, c = sw["row"], sw["col"]
-                    sw_val = float(weight[r, c].item())
-                    self.sparse_dict.add(layer_idx, module_name, r, c, sw_val)
-                    sw_mask[r, c] = True
-                    has_sw = True
+        sw_mask, has_sw = _extract_super_weight_mask(
+            weight,
+            layer_idx,
+            module_name,
+            super_weights,
+            self.sparse_dict,
+            preserve_super_weights=self.cfg.preserve_super_weights,
+        )
 
         # Outlier clipping
         w_work = w_float.clone()
@@ -184,6 +207,330 @@ class SuperWeightBlockwiseQuantizer:
             self.sparse_dict.restore_to_tensor(layer_idx, module_name, w_hat)
 
         return w_hat
+
+
+class SequentialGPTQQuantizer:
+    """Strict-PTQ layer-by-layer GPTQ quantizer with Super-Weight FP16 preservation.
+
+    Uses closed-form inverse Hessian column error compensation within block-aligned
+    groups of ``block_size`` along ``in_features``, matching BEACON-SW's exact packed
+    buffer layout (zero extra storage overhead vs. RTN).
+    """
+
+    def __init__(self, config: QuantizationConfig):
+        self.cfg = config
+        self.sparse_dict = SparseSuperWeightDict()
+
+    @staticmethod
+    def _compute_hinv_upper(H: torch.Tensor) -> Optional[torch.Tensor]:
+        """Computes upper-triangular inverse Cholesky factor safely with escalating damping."""
+        cols = H.shape[0]
+        idx = torch.arange(cols, device=H.device)
+        mean_diag = torch.mean(torch.diag(H)).clamp(min=1e-6)
+        for mult in (0.01, 0.05, 0.25):
+            try:
+                H_d = H.clone()
+                H_d[idx, idx] += mult * mean_diag
+                L = torch.linalg.cholesky(H_d)
+                Hinv = torch.cholesky_inverse(L)
+                return torch.linalg.cholesky(Hinv, upper=True)
+            except Exception:
+                continue
+        return None
+
+    def quantize_matrix(
+        self,
+        weight: torch.Tensor,
+        H: torch.Tensor,
+        bits: int,
+        layer_idx: int,
+        module_name: str,
+        super_weights: Optional[List[Dict[str, Any]]] = None,
+    ) -> torch.Tensor:
+        """Quantizes a single linear weight [out, in] via group-wise Block GPTQ."""
+        if bits == 16:
+            return weight.clone()
+
+        orig_dtype = weight.dtype
+        orig_dev = weight.device
+        W = weight.float().clone()
+        rows, cols = W.shape
+
+        # Extract super weights and replace with row mean to avoid Hessian distortion
+        sw_mask, has_sw = _extract_super_weight_mask(
+            weight,
+            layer_idx,
+            module_name,
+            super_weights,
+            self.sparse_dict,
+            preserve_super_weights=self.cfg.preserve_super_weights,
+        )
+        if has_sw:
+            row_means = W.mean(dim=1, keepdim=True).expand_as(W)
+            W[sw_mask] = row_means[sw_mask]
+
+        # Ensure H and W live on same compute device (CPU fallback if VRAM tight)
+        H_work = H.float()
+        if H_work.device != W.device:
+            W = W.to(H_work.device)
+
+        Hinv = self._compute_hinv_upper(H_work)
+        if Hinv is None and H_work.device.type == "cuda":
+            # Graceful fallback to CPU Cholesky if CUDA VRAM is too tight
+            H_work = H_work.cpu()
+            W = W.cpu()
+            torch.cuda.empty_cache()
+            Hinv = self._compute_hinv_upper(H_work)
+        if Hinv is None:
+            # Diagonal-only inverse fallback guarantees no LinAlgError crash
+            diag_safe = torch.diag(H_work).clamp(min=1e-5).rsqrt().sqrt()
+            Hinv = torch.diag(diag_safe)
+
+        qmax = 2**bits - 1
+        block_size = self.cfg.block_size
+        Q = torch.zeros_like(W)
+
+        for i1 in range(0, cols, block_size):
+            i2 = min(i1 + block_size, cols)
+            count = i2 - i1
+            W1 = W[:, i1:i2].clone()
+            Q1 = torch.zeros_like(W1)
+            Err1 = torch.zeros_like(W1)
+            Hinv1 = Hinv[i1:i2, i1:i2]
+
+            b_min = W1.amin(dim=1, keepdim=True)
+            b_max = W1.amax(dim=1, keepdim=True)
+            scales = (b_max - b_min) / float(qmax)
+            if self.cfg.meta_dtype == "fp16":
+                scales = scales.half().float()
+                b_min = b_min.half().float()
+            scales = torch.clamp(scales, min=1e-5)
+
+            for i in range(count):
+                w = W1[:, i : i + 1]
+                d = Hinv1[i, i].clamp(min=1e-6)
+                q = torch.clamp(torch.round((w - b_min) / scales), 0, qmax) * scales + b_min
+                Q1[:, i : i + 1] = q
+                err = (w - q) / d
+                if i + 1 < count:
+                    W1[:, i + 1 :] -= err @ Hinv1[i : i + 1, i + 1 :]
+                Err1[:, i : i + 1] = err
+
+            Q[:, i1:i2] = Q1
+            if i2 < cols:
+                W[:, i2:] -= Err1 @ Hinv[i1:i2, i2:]
+
+        w_hat = Q.to(device=orig_dev, dtype=orig_dtype)
+        if has_sw:
+            self.sparse_dict.restore_to_tensor(layer_idx, module_name, w_hat)
+        return w_hat
+
+    @staticmethod
+    def _find_decoder_layers(model: nn.Module) -> Tuple[Optional[nn.ModuleList], List[nn.Module]]:
+        """Locates transformer block list + peripheral large modules (embed/lm_head/norm)."""
+        if hasattr(model, "model") and hasattr(model.model, "layers"):
+            periph = [
+                getattr(model.model, attr)
+                for attr in ("embed_tokens", "norm", "rotary_emb")
+                if hasattr(model.model, attr) and getattr(model.model, attr) is not None
+            ]
+            if hasattr(model, "lm_head") and model.lm_head is not None:
+                periph.append(model.lm_head)
+            return model.model.layers, periph
+        if hasattr(model, "layers"):
+            periph = [
+                getattr(model, attr)
+                for attr in ("embed", "lm_head")
+                if hasattr(model, attr) and getattr(model, attr) is not None
+            ]
+            return model.layers, periph
+        return None, []
+
+    @torch.no_grad()
+    def quantize_model(
+        self,
+        model: nn.Module,
+        calib_batches: List[torch.Tensor],
+        assigned_bits: Dict[Tuple[int, str], int],
+        super_weights: Optional[List[Dict[str, Any]]] = None,
+        protected_core_layers: int = 0,
+    ):
+        """Sequentially quantizes all decoder layers with zero extra storage bytes."""
+        import gc
+
+        layers, peripherals = self._find_decoder_layers(model)
+        if layers is None:
+            raise ValueError("Unsupported model architecture: could not locate transformer layers.")
+
+        # 1. Capture exact layer-0 inputs across calibration micro-batches via Catcher
+        caught: List[Tuple[torch.Tensor, Dict[str, Any]]] = []
+
+        class _StopForward(Exception):
+            pass
+
+        def _catch_hook(_mod, args, kwargs):
+            caught.append((args[0].detach(), kwargs))
+            raise _StopForward()
+
+        hook = layers[0].register_forward_pre_hook(_catch_hook, with_kwargs=True)
+        in_dev = next(model.parameters()).device
+        try:
+            for batch in calib_batches:
+                try:
+                    _ = model(batch.to(in_dev))
+                except _StopForward:
+                    pass
+        finally:
+            hook.remove()
+
+        # 2. Temporarily offload non-hooked embeddings/lm_head (+ up to 3 idle tail layers if VRAM < 3.6 GB)
+        saved_periph_devs: List[Tuple[nn.Module, torch.device]] = []
+        for pm in peripherals:
+            if getattr(pm, "_hf_hook", None) is None:
+                try:
+                    p_dev = next(pm.parameters()).device
+                    if p_dev.type == "cuda":
+                        pm.to("cpu")
+                        saved_periph_devs.append((pm, p_dev))
+                except StopIteration:
+                    pass
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+            if in_dev.type == "cuda":
+                free_vram = torch.cuda.mem_get_info(in_dev)[0]
+                if free_vram < 3_600_000_000:
+                    # Offload tail layers temporarily so CUDA Cholesky has >3.6 GB headroom
+                    for tail_layer in reversed(layers[max(1, len(layers) - 3) :]):
+                        if getattr(tail_layer, "_hf_hook", None) is None:
+                            t_dev = next(tail_layer.parameters()).device
+                            if t_dev.type == "cuda":
+                                tail_layer.to("cpu")
+                                saved_periph_devs.append((tail_layer, t_dev))
+                                torch.cuda.empty_cache()
+                                if torch.cuda.mem_get_info(in_dev)[0] >= 3_600_000_000:
+                                    break
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+        # 3. Sequential layer-by-layer Hessian capture + GPTQ quantization
+        total_tokens = sum(h.shape[0] * h.shape[1] for h, _ in caught)
+        scale_factor = 2.0 / max(1, total_tokens)
+
+        # Track modules offloaded temporarily so we restore each layer to GPU right before processing it
+        offloaded_lookup = {id(m): d for m, d in saved_periph_devs}
+
+        for l_idx, layer in enumerate(layers):
+            if id(layer) in offloaded_lookup:
+                layer.to(offloaded_lookup[id(layer)])
+                # Remove from saved_periph_devs since already restored
+                saved_periph_devs = [(m, d) for m, d in saved_periph_devs if id(m) != id(layer)]
+                del offloaded_lookup[id(layer)]
+            layer_projs = [
+                (sub_name, mod)
+                for sub_name, mod in layer.named_modules()
+                if isinstance(mod, nn.Linear) and any(sub_name.endswith(p) for p in ("proj",))
+            ]
+            # Skip protected core layers cleanly while propagating hidden states
+            skip_layer = l_idx < protected_core_layers or all(
+                assigned_bits.get((l_idx, sn.split(".")[-1]), 4) == 16 for sn, _ in layer_projs
+            )
+
+            if not skip_layer and layer_projs:
+                # Deduplicate identical input activations: (q,k,v) share 1 H; (gate,up) share 1 H
+                group_leaders: Dict[str, nn.Linear] = {}
+                leader_for_proj: Dict[str, str] = {}
+                for sub_name, mod in layer_projs:
+                    ptype = sub_name.split(".")[-1]
+                    if ptype in ("q_proj", "k_proj", "v_proj"):
+                        gkey = "attn_qkv"
+                    elif ptype in ("gate_proj", "up_proj"):
+                        gkey = "mlp_gu"
+                    else:
+                        gkey = ptype
+                    leader_for_proj[sub_name] = gkey
+                    if gkey not in group_leaders:
+                        group_leaders[gkey] = mod
+
+                hessians: Dict[str, torch.Tensor] = {}
+                acc_hooks = []
+
+                def _make_h_hook(gk: str):
+                    def _fn(m, args, _out):
+                        x = args[0].detach().reshape(-1, args[0].shape[-1])
+                        in_f = x.shape[-1]
+                        # Check if GPU has safe room for float32 H + Hinv; else accumulate on CPU
+                        target_dev = x.device
+                        if target_dev.type == "cuda":
+                            free_b = torch.cuda.mem_get_info(target_dev)[0]
+                            needed_b = (in_f * in_f * 4) * 2.5
+                            if free_b < needed_b + 250_000_000:
+                                target_dev = torch.device("cpu")
+                        xf = x.to(target_dev, dtype=torch.float32)
+                        h_chunk = (xf.t() @ xf) * scale_factor
+                        if gk in hessians:
+                            hessians[gk].add_(h_chunk)
+                        else:
+                            hessians[gk] = h_chunk
+                    return _fn
+
+                for gk, leader_mod in group_leaders.items():
+                    acc_hooks.append(leader_mod.register_forward_hook(_make_h_hook(gk)))
+
+                try:
+                    for h_in, kw in caught:
+                        _ = layer(h_in, **kw)
+                finally:
+                    for hh in acc_hooks:
+                        hh.remove()
+
+                # Quantize each group sequentially and free its Hessian immediately to minimize VRAM peak
+                group_order = ["attn_qkv", "o_proj", "mlp_gu", "down_proj"]
+                by_group: Dict[str, List[Tuple[str, nn.Module]]] = {g: [] for g in group_order}
+                for sub_name, mod in layer_projs:
+                    by_group[leader_for_proj[sub_name]].append((sub_name, mod))
+
+                for gkey in group_order:
+                    if gkey not in hessians:
+                        continue
+                    H_mat = hessians.pop(gkey)
+                    for sub_name, mod in by_group[gkey]:
+                        if getattr(mod.weight, "is_meta", False):
+                            continue
+                        ptype = sub_name.split(".")[-1]
+                        b = assigned_bits.get((l_idx, ptype), 4)
+                        w_q = self.quantize_matrix(
+                            mod.weight.data,
+                            H_mat,
+                            bits=b,
+                            layer_idx=l_idx,
+                            module_name=ptype,
+                            super_weights=super_weights,
+                        )
+                        mod.weight.data.copy_(w_q)
+                    del H_mat
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+
+                del hessians
+                gc.collect()
+
+            # Propagate updated quantized layer outputs forward to calibrate layer l_idx + 1
+            if l_idx + 1 < len(layers):
+                next_caught: List[Tuple[torch.Tensor, Dict[str, Any]]] = []
+                for h_in, kw in caught:
+                    out = layer(h_in, **kw)
+                    h_next = out[0] if isinstance(out, tuple) else out
+                    next_caught.append((h_next.detach(), kw))
+                caught = next_caught
+
+        # 4. Restore peripheral embeddings/lm_head to GPU
+        for pm, p_dev in saved_periph_devs:
+            pm.to(p_dev)
+        del caught
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
 
 def compute_layer_buffer_bytes(

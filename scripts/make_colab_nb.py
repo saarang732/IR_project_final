@@ -161,11 +161,14 @@ cells = [
             "    total_gb = torch.cuda.mem_get_info()[1] / (1024**3)\n",
             "    print(f\"Available GPU VRAM: {free_gb:.2f} GiB / {total_gb:.2f} GiB\")\n",
             "\n",
-            "# Option 1: Fast canary evaluation on Qwen2.5-7B (GSM8K + SST-2, 50 samples each)\n",
-            "!python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks gsm8k sst2 --eval-samples 50\n",
+            "# Option 1: Fast canary evaluation on Qwen2.5-7B (SST-2 + GSM8K, 50 samples each, GPTQ + SW)\n",
+            "!python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b --tasks sst2 gsm8k --eval-samples 50 --overwrite\n",
             "\n",
-            "# Option 2: Full evaluation across all models (uncomment to run full suite):\n",
-            "# !python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b mistral-7b llama-3_1-8b --eval-samples 100"
+            "# Option 2: Full evaluation across all models / tasks:\n",
+            "# !python scripts/run_gpu_suite.py --device cuda --models qwen-2.5-7b mistral-7b llama-3_1-8b --eval-samples 100\n",
+            "\n",
+            "# Option 3: 5-Row Component Ablation on Qwen2.5-7B:\n",
+            "# !python scripts/run_gpu_suite.py --device cuda --ablation --eval-samples 50"
         ]
     },
     {

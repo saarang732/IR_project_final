@@ -159,10 +159,18 @@ def compute_ablation_storage(model_key: str = "qwen-2.5-7b") -> List[Dict[str, A
 
 def generate_ablation_tables(ablation_data: List[Dict[str, Any]]) -> Tuple[str, str]:
     """Generates Markdown and LaTeX ablation summary tables.
-    Storage numbers are strictly measured. Empirical metrics are read from real checkpoints if available,
-    otherwise clearly marked as Pending GPU Run.
+    Storage numbers are strictly measured. Empirical metrics are read from real checkpoints
+    (results/beacon_sw/ablation_qwen25_7b.json or qwen-2.5-7b__BEACON_SW.json) if available,
+    otherwise clearly marked as Pending GPU Execution.
     """
-    # Check if a live evaluation checkpoint exists
+    ablation_ckpt = "results/beacon_sw/ablation_qwen25_7b.json"
+    ablation_metrics_by_row: Dict[int, Dict[str, float]] = {}
+    if os.path.exists(ablation_ckpt):
+        with open(ablation_ckpt) as f:
+            for item in json.load(f):
+                if "measured_metrics" in item:
+                    ablation_metrics_by_row[item["row_id"]] = item["measured_metrics"]
+
     ckpt_path = "results/beacon_sw/qwen-2.5-7b__BEACON_SW.json"
     live_metrics = {}
     if os.path.exists(ckpt_path):
@@ -172,11 +180,9 @@ def generate_ablation_tables(ablation_data: List[Dict[str, Any]]) -> Tuple[str, 
             if "sst2" in b and "gsm8k" in b:
                 live_metrics = {
                     "sst2": b["sst2"]["task_metrics"].get("sst2_acc"),
-                    "gsm8k": b["gsm8k"]["task_metrics"].get("gsm8k_strict_acc")
+                    "gsm8k": b["gsm8k"]["task_metrics"].get("gsm8k_strict_acc"),
                 }
 
-    # Baseline Row 1 is known from original BEACON logged runs
-    # Rows 2-5 require GPU execution
     orig_gb = ablation_data[0]["storage"]["total_packed_gb"]
 
     md_lines = [
@@ -207,10 +213,15 @@ def generate_ablation_tables(ablation_data: List[Dict[str, Any]]) -> Tuple[str, 
         blk_str = f"{cfg['block_size']}/{cfg['meta_dtype'].upper()}"
         pc_str = f"({cfg['p_floor']},{cfg['c_ceiling']})"
 
+        row_m = item.get("measured_metrics") or ablation_metrics_by_row.get(rid, {})
         if rid == 1:
             sst2_str = "92.75"
             gsm8k_str = "72.00"
             status_str = "Baseline BEACON (Logged)"
+        elif row_m and row_m.get("sst2_acc") is not None and np.isfinite(row_m["sst2_acc"]):
+            sst2_str = f"{row_m['sst2_acc']:.2f}"
+            gsm8k_str = f"{row_m['gsm8k_strict_acc']:.2f}"
+            status_str = "Final BEACON-SW (Measured)" if rid == 5 else "Measured (GPU Ablation)"
         elif rid == 5 and live_metrics.get("sst2") is not None and np.isfinite(live_metrics.get("sst2", np.nan)):
             sst2_str = f"{live_metrics['sst2']:.2f}"
             gsm8k_str = f"{live_metrics['gsm8k']:.2f}"

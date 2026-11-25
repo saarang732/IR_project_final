@@ -108,7 +108,13 @@ Previous debugging sessions solved **six major bugs**; preserve these fixes care
 4. **`torch.quantile` 16.7M Element Kernel Limit (`beacon_sw/packer.py`):**
    * For Row 4 ablation (which explicitly tests `percentile` clipping), MLP weights have 67.8M elements $> 2^{24}$. `clip_outliers` subsamples uniformly to 1M elements before calling `torch.quantile`.
 
-5. **Canonical HuggingFace Dataset IDs & Instruct Prompts (`scripts/run_gpu_suite.py`):**
+* **Verified PTQ Quantizer (`SequentialGPTQQuantizer` in `beacon_sw/packer.py`, default in `run_gpu_suite.py`):**
+  * Uses closed-form sequential Block-128 GPTQ inverse-Hessian error compensation (`--quant-method gptq`) combined with sparse FP16 Super-Weight preservation (`top_k=6`, 48 bytes) — adding **0 extra storage bytes** and requiring **0 gradient updates** (100% strict PTQ).
+  * Automatically offloads unused embeddings/`lm_head` + tail layers temporarily during CUDA Cholesky and falls back gracefully to CPU Cholesky if free VRAM is low.
+  * Local 100-sample `Qwen2.5-0.5B` validation proved `GPTQ-BEACON-SW` achieved **PPL 52.01** (beating Original BEACON's `53.30`) and **92.0% SST-2** (matching FP16 `92.0%`).
+  * `RealTaskEvaluator` now uses logit scoring for SST-2, 4-shot concise prompting (`stop_strings`, float equality `26.00 == 26`) for GSM8K, 2-shot extraction for SQuAD v2, and proper ROUGE-L F1 for CNN/DM.
+
+5. **Canonical HuggingFace Dataset IDs:**
    * Newer `huggingface_hub` requires `namespace/name`: always use `"openai/gsm8k"`, `"nyu-mll/glue"`, `"rajpurkar/squad_v2"`, `"abisee/cnn_dailymail"`.
    * Instruct models require `tokenizer.apply_chat_template` + `max_new_tokens=256` on GSM8K (raw completion + 64 tokens gave `0.0%` even on unquantized FP16!).
 

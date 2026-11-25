@@ -16,29 +16,28 @@
 
 ---
 
-## 2. CRITICAL Engineering Gap You Must Implement First
+## 2. Ablation Mode Is Already Built Into `scripts/run_gpu_suite.py`!
 
-Read `beacon_sw/ablation.py` and `scripts/run_gpu_suite.py` carefully before touching GPU!
+Read `beacon_sw/ablation.py` and `scripts/run_gpu_suite.py`:
 
-### What Exists Today vs. What Is Needed
+### What Each Row Measures
 * **Row 1 (Original BEACON):** Already logged in `data/qwen-2.5-7b__BOSESIR.json` (`6.995 GB`, SST-2 `92.75%`, GSM8K `72.00%`).
-* **Row 5 (Final BEACON-SW):** Covered by Rohan's `qwen-2.5-7b` run using `configs/beacon_sw/final.json` (`5.764 GB`, `p=3, c=7, rho=0.45, 128/fp16, core=0, SW=Yes, noClip`).
-* **Rows 2, 3, and 4 (MISSING GPU Runner Support!):**
-  * Currently `scripts/run_gpu_suite.py::run_gpu_eval()` ONLY loads `configs/beacon_sw/final.json`—it does **not** yet have an `--ablation` mode to evaluate Rows 2, 3, and 4 from `beacon_sw/ablation.py::ABLATION_DEFINITIONS`!
-  * Furthermore, in `beacon_sw/ablation.py::generate_ablation_tables()` (lines 210–221), Rows 2–4 currently output `"--"` (`Pending GPU Execution`) unconditionally—it only reads `live_metrics` for Row 5!
+* **Row 2 (`Dissolve Core w/o SW`, RTN):** `p=2, c=7, rho=0.50, core=0, preserve_super_weights=False, block=128/fp32` — verifies collapse when core is dissolved without Super-Weight protection.
+* **Row 3 (`Row 2 + SW Preservation`, RTN):** `p=2, c=7, rho=0.50, core=0, preserve_super_weights=True, block=128/fp32` — proves 48-byte sparse FP16 Super Weights rescue accuracy.
+* **Row 4 (`Row 3 + Clip + Block-512/FP16`, RTN):** Proves why coarse `Block-512 + percentile 99.95` fails without retraining, justifying our pivot in Row 5.
+* **Row 5 (`Final BEACON-SW`, GPTQ):** `p=3, c=7, rho=0.45, block=128/fp16, core=0, SW=Yes, noClip` with `SequentialGPTQQuantizer`.
 
-### Exact Task for Your AI Agent
-Ask your agent to implement a clean **`--ablation-rows`** (or dedicated `scripts/run_ablation_gpu.py`) runner that:
-1. Loads `Qwen/Qwen2.5-7B-Instruct` once cleanly on CUDA (`device_map="auto"`, no `max_memory` cap!), detects super weights (`top_k=6`), or **copies base weights cleanly / reloads model between rows** (`del model; gc.collect(); torch.cuda.empty_cache()` so quantization of Row 2 never leaks into Row 3!).
-   * *Tip for Colab/Kaggle speed:* Instead of re-downloading weights, copy state dict or reload from HF local disk cache (`~10s` per row!) between Row 2, Row 3, and Row 4.
-2. Evaluates `RealTaskEvaluator` (`evaluate_sst2` and `evaluate_gsm8k` from `scripts/run_gpu_suite.py`, e.g., `--eval-samples 50`) for:
-   * **Row 2 (`Dissolve Core w/o SW`):** `p=2, c=7, rho=0.50, core=0, preserve_super_weights=False, outlier_clip=None, block=128/fp32` — **proves expected reasoning/accuracy collapse when core is dissolved without Super-Weight protection!**
-   * **Row 3 (`Row 2 + SW Preservation`):** `p=2, c=7, rho=0.50, core=0, preserve_super_weights=True, outlier_clip=None, block=128/fp32` — **proves sparse FP16 Super Weights rescue accuracy!**
-   * **Row 4 (`Row 3 + Clip + Block-512/FP16`):** Keep Row 4 (`p=2, c=7, block=512/fp16, clip=99.95`) as empirical confirmation on 7B of why coarse Block-512 + global percentile clipping fails without retraining, justifying Row 5's `block=128/fp16, p=3, c=7, rho=0.45, noClip`! *(Run Row 4 on `n=20` or `50` samples—verify with our `clip_outliers` 1M quantile subsampler already in `packer.py`).*
-3. Saves measured `(sst2_acc, gsm8k_strict_acc)` per `row_id` into `results/beacon_sw/ablation_qwen25_7b.json` (in a `"measured_metrics"` dict on each row).
-4. Updates `beacon_sw/ablation.py::generate_ablation_tables()` so Rows 2, 3, 4, and 5 automatically display measured numbers from `results/beacon_sw/ablation_qwen25_7b.json` & `results/beacon_sw/qwen-2.5-7b__BEACON_SW.json` instead of `"--"`, regenerating `tables/tab_ablation.tex`.
+### Exact Command to Execute the Ablation on GPU
+`scripts/run_gpu_suite.py` already includes `--ablation` (and `beacon_sw/ablation.py::generate_ablation_tables()` reads `"measured_metrics"` directly from `results/beacon_sw/ablation_qwen25_7b.json`):
 
-*(Keep `--dry-run` working and verify `PYTHONPATH=. pytest tests/` stays 8/8 passing!)*
+```bash
+git pull origin main
+python scripts/run_gpu_suite.py --device cuda --ablation --eval-samples 50
+```
+* It reloads cached `Qwen2.5-7B-Instruct` cleanly between rows (preserving `meta`/VRAM hygiene), evaluates SST-2 (logit scoring) & GSM8K (4-shot), checkpoints after every row into `results/beacon_sw/ablation_qwen25_7b.json`, and regenerates `tables/tab_ablation.tex` automatically!
+* Note: Pass `--overwrite` if you need to re-run previously recorded rows.
+
+*(Keep `--dry-run` working and verify `PYTHONPATH=. pytest tests/` stays 9/9 passing!)*
 
 ---
 
