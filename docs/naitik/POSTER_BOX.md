@@ -10,7 +10,7 @@ Figures (300 DPI PNG and vector PDF, regenerate with `python scripts/plot_sw_for
 
 ## Box 3a: "One Scalar, One Model"
 
-**Headline:** In Mistral-7B, zeroing **one** of its 7 billion weights multiplies perplexity by **670×**.
+**Headline:** In **base** Mistral-7B, zeroing **one** of its 7 billion weights multiplies perplexity by **670×**.
 
 **Side-by-side panel (Mistral-7B-v0.1, greedy, 30 new tokens, prompt in bold):**
 
@@ -63,13 +63,13 @@ Figure: `fig_bit_shift.png`.
 
 ## Pitch slot (Naitik, 0:35–1:10, about 35 s)
 
-> "Why can we throw away BEACON's protected 16-bit core? Because the damage is concentrated. In Mistral-7B, a single weight, layer 1, row 2070, column 7310, is so important that zeroing it multiplies perplexity 670 times and the model starts printing dots *[point to panel]*. We find these super weights with one forward pass and keep the top six in FP16, which costs 48 bytes. Interestingly, the instruction-tuned models we benchmark are much more tolerant, so that protection is cheap insurance rather than the whole story. The other half is the solver: raising its floor from p = 2 to p = 3 removes every 3-bit MLP layer, 18 to 20 per model, down to zero *[point to tiles]*, and freeing the core recovers up to 1.3 GB."
+> "Super weights are real: in **base** Mistral-7B, one weight, layer 1, row 2070, column 7310, is so important that zeroing it multiplies perplexity 670 times and the model starts printing dots *[point to panel]*. But the instruction-tuned models we benchmark are far more tolerant: the same test moves perplexity only about 1.1×. So we find the top six in one forward pass and keep them in FP16 for 48 bytes, as cheap insurance, not a rescue. What actually removes the weak links is the solver: raising its floor from p = 2 to p = 3 takes the 3-bit MLP layers from 17 to 20 per model down to zero *[point to tiles]*, and dropping the 16-bit core frees up to 1.3 GB."
 
-This replaces the draft line in `POSTER_PLAN.md` ("Zeroing just ONE scalar ... collapses Mistral-7B into gibberish"). That line was only true for the base model, and our benchmarks use Instruct.
+This replaces the draft line in `POSTER_PLAN.md` ("Zeroing just ONE scalar ... collapses Mistral-7B into gibberish"). That line was only true for the base model, and our benchmarks use Instruct. It follows the team framing in Saarang's audit: removing the core is safe, and SW preservation is 48-byte insurance, not a rescue.
 
 ## Q&A prep
 
-- **"If Instruct models barely react, why preserve super weights?"** It costs 48 bytes, and the measurement above is weight *removal* in FP16, not quantization noise. Whether preservation changes accuracy *under quantization* is tested causally in Swaraj's ablation (rows with and without SW), so cite those rows rather than this box.
+- **"If Instruct models barely react, why preserve super weights?"** It costs 48 bytes. Swaraj's ablation tested it under quantization on Qwen2.5-7B-Instruct: without SW (Row 2) SST-2 96.0 / GSM8K 76.0, with SW (Row 3) 96.0 / 72.0, both at 6.358 GB. That is 2 GSM8K questions out of 50, within noise, which matches the mild collapse result here. So we present it as insurance for models whose super weights are load-bearing (like base Mistral), not as an accuracy gain. (Source: `results/beacon_sw/ablation_qwen25_7b.json`, branch `swaraj`.)
 - **"Is the coordinate stable?"** Yes. `L1 [2070, 7310]` is rank 1 in both Mistral base and Instruct, and it matches Yu et al. Rishabh's two independent GPU runs found the identical six Mistral-Instruct coordinates, values and spike scores (`docs/rishabh/NAITIK_HANDOFF.md` on branch `rizsahay`).
 - **"Why did zeroing all six hurt less than zeroing the top one (Qwen 8.30 vs 8.38)?"** These are single measurements on one short passage. Treat differences under about 0.1 PPL as noise; the claim is about orders of magnitude (670× vs ~1.1×).
 - **"Perplexity on what?"** One fixed general-science passage (in `sw_top6_detection.json` → `_meta.ppl_text`), fp16, no sampling. It is a sanity probe, not a benchmark.
