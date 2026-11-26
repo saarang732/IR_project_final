@@ -269,6 +269,9 @@ def update_main_table():
             }[cond]
 
             vals = [TAB[m][(cond, t)][0] for t in TASKS]
+            gb_vals = [TAB[m][(cond, t)][1] for t in TASKS if np.isfinite(TAB[m][(cond, t)][1])]
+            gb = float(np.mean(gb_vals)) if gb_vals else float("nan")
+            pct = (100.0 * gb / TAB[m][("M0", "sst2")][3]) if np.isfinite(gb) else float("nan")
             bpw_vals = [TAB[m][(cond, t)][2] for t in TASKS if np.isfinite(TAB[m][(cond, t)][2])]
             bpw = float(np.mean(bpw_vals)) if bpw_vals else float("nan")
             cells = " & ".join(fmt(v, 1 if (np.isfinite(v) and v >= 10) else 2) for v in vals)
@@ -280,7 +283,7 @@ def update_main_table():
             else:
                 ret_all = ret_mean(m, cond)
                 ret_no_icd = ret_mean(m, cond, TASKS4)
-            row = (f"{lab} & {fmt(gb_mean(m, cond))} & {fmt(storage_pct(m, cond), 0)} & {fmt(bpw, 2)} & {cells} & "
+            row = (f"{lab} & {fmt(gb)} & {fmt(pct, 0)} & {fmt(bpw, 2)} & {cells} & "
                    f"{fmt(ret_all)} & {fmt(ret_no_icd)} \\\\")
             if cond == "BEACON_SW":
                 row = r"\rowcolor{beaconbg}" + row
