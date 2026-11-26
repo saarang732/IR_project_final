@@ -8,7 +8,7 @@
 
 ### Status Breakdown:
 - **Storage Reductions (PROVEN & MEASURED):** The exact packed buffer accounting and solver allocations have been executed and verified down to the single byte. All 7–8B models achieve $\mathbf{\ge 15\%}$ **storage reduction** relative to Original BEACON.
-- **Empirical Accuracy Retention (Qwen2.5-7B & Mistral-7B MEASURED; Llama IN PROGRESS):** Live evaluation runs on Kaggle T4 x2 via `scripts/run_gpu_suite.py` (SST-2 logit scoring, 4-shot GSM8K, 2-shot SQuAD v2 answerable, CNN/DM ROUGE-L), with matched-harness FP16 baselines (`--fp16-only` / `fp16_matched`). Metrics are reported only once committed to `results/beacon_sw/`.
+- **Empirical Accuracy Retention (ALL 3 MODELS MEASURED):** Live evaluation runs on Kaggle T4 x2 via `scripts/run_gpu_suite.py` (SST-2 logit scoring, 4-shot GSM8K, 2-shot SQuAD v2 answerable, CNN/DM ROUGE-L), with matched-harness FP16 baselines (`--fp16-only` / `fp16_matched`). Metrics are reported only once committed to `results/beacon_sw/`.
 
 ---
 
@@ -36,9 +36,12 @@ BEACON-SW and FP16 are scored with the same prompts and samples (`fp16_matched`)
 | | GSM8K (strict acc %) | **30.0** | 30.0 | 100.0% |
 | | SQuAD v2 (F1 / EM) | **73.34 / 55.56** | 76.45 / 60.00 | 95.9% (F1) |
 | | CNN/DM (ROUGE-L) | **25.73** | 24.91 | 103.3% |
-| **Llama-3.1-8B-Instruct** | all 4 tasks | *Pending GPU (Hitansh)* | *Pending* | -- |
+| **Llama-3.1-8B-Instruct** | SST-2 (acc %) | **96.0** | 98.0 | 98.0% |
+| | GSM8K (strict acc %) | **70.0** | 74.0 | 94.6% |
+| | SQuAD v2 (F1 / EM) | **84.59 / 71.11** | 87.67 / 73.33 | 96.5% (F1) |
+| | CNN/DM (ROUGE-L) | **22.41** | 24.31 | 92.2% |
 
-Sources: `results/beacon_sw/qwen-2.5-7b__BEACON_SW.json` (commit `07a1a48`; all four Qwen tasks record `weights_gb = 5.764`) and `results/beacon_sw/mistral-7b__BEACON_SW.json` (Rishabh, branch `rizsahay`; all four tasks record `weights_gb = 4.354`). Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. Mistral-Instruct-v0.1's low absolute GSM8K (30%) is the model's own FP16 level on this harness, not a quantization loss.
+Sources: `results/beacon_sw/qwen-2.5-7b__BEACON_SW.json` (commit `07a1a48`; all four Qwen tasks record `weights_gb = 5.764`) and `results/beacon_sw/mistral-7b__BEACON_SW.json` (Rishabh, branch `rizsahay`; all four tasks record `weights_gb = 4.354`) and `results/beacon_sw/llama-3_1-8b__BEACON_SW.json` (Hitansh, branch `hitansh`; all four tasks record `weights_gb = 5.946`). Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. Mistral-Instruct-v0.1's low absolute GSM8K (30%) is the model's own FP16 level on this harness, not a quantization loss. With 50-example tasks one question equals 2 points, so gaps of 2–4 points are within sampling noise.
 
 ---
 

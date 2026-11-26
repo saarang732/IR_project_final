@@ -75,7 +75,8 @@
 - **Task Accuracy (BEACON-SW vs matched-harness FP16):**
   - Qwen2.5-7B (`results/beacon_sw/qwen-2.5-7b__BEACON_SW.json`): SST-2 **98.0%** vs 100.0% | GSM8K **78.0%** vs 74.0% | SQuAD v2 **75.38 F1 / 60.00 EM** vs 74.05 F1 / 55.56 EM | CNN/DM **22.92 ROUGE-L** vs 22.58.
   - Mistral-7B-Instruct-v0.1 (`results/beacon_sw/mistral-7b__BEACON_SW.json`, Rishabh, branch `rizsahay`): SST-2 **88.0%** vs 96.0% | GSM8K **30.0%** vs 30.0% | SQuAD v2 **73.34 F1 / 55.56 EM** vs 76.45 F1 / 60.00 EM | CNN/DM **25.73 ROUGE-L** vs 24.91. (50 / 50 / 100 [45 answerable] / 100 examples.)
-  - Llama-3.1-8B: Pending GPU (Hitansh).
+  - Llama-3.1-8B-Instruct (`results/beacon_sw/llama-3_1-8b__BEACON_SW.json`, Hitansh, branch `hitansh`): SST-2 **96.0%** vs 98.0% | GSM8K **70.0%** vs 74.0% | SQuAD v2 **84.59 F1 / 71.11 EM** vs 87.67 F1 / 73.33 EM | CNN/DM **22.41 ROUGE-L** vs 24.31. (50 / 50 / 100 [45 answerable] / 100 examples.)
+  - Llama super weight: measured primary L1 [788, 2427] replaces the old placeholder coordinates in `configs/beacon_sw/super_weights.json` (Hitansh).
 - **3-Bit Elimination:** Original BEACON had 3-bit MLP layers on every model (Qwen 17–18, Mistral 18–20, Llama 18–20 depending on task); BEACON-SW has **0** on all three. Dissolving the 16-bit core frees 0.932 GB (Qwen) and 1.309 GB (Mistral, Llama).
 - **Super-Weight Collapse (fp16, Kaggle T4 x2):** Mistral-7B **base** L1 [2070, 7310]: PPL 6.42 -> 4,300.98 when zeroed, restored exactly to 6.42. Instruct models are far more robust: Mistral-Instruct 8.74 -> 9.69, Qwen2.5-7B-Instruct 7.24 -> 8.38. Sparse SW dictionary = **48 bytes** (top-6 x 8 B).
   - Source: `results/beacon_sw/layer_bit_forensics.json` + `sw_collapse_logs.md` (Naitik, branch `naitik`).
