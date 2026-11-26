@@ -1,0 +1,2944 @@
+{
+  "_meta": {
+    "generated_by": "scripts/export_sw_forensics.py",
+    "beacon_sw_config": {
+      "p_floor": 3,
+      "c_ceiling": 7,
+      "rho": 0.45,
+      "block_size": 128,
+      "meta_dtype": "fp16",
+      "protected_core_layers": 0,
+      "preserve_super_weights": true,
+      "outlier_clip": null,
+      "clip_threshold": 99.95
+    },
+    "beacon_sw_super_weights_top_k": 6,
+    "original_storage_config": {
+      "block_size": 128,
+      "meta_dtype": "fp32",
+      "protected_core_layers": "len(core_layers) per task"
+    },
+    "notes": [
+      "Original BEACON allocations are the logged per-task BOSESIR allocations (read verbatim).",
+      "BEACON-SW allocation comes from run_gpu_suite.solve_layer_bits (sst2 energies, task-independent).",
+      "Storage figures are exact packed-byte accounting via beacon_sw.packer.audit_packed_storage.",
+      "No accuracy metrics are computed or reported here."
+    ]
+  },
+  "qwen-2.5-7b": {
+    "n_layers": 28,
+    "original_beacon_by_task": {
+      "sst2": {
+        "core_layers": [
+          0,
+          1
+        ],
+        "N_F": 91.0,
+        "mu": -0.8559052271668377,
+        "proj_bit_histogram": {
+          "3": 54,
+          "4": 72,
+          "8": 56,
+          "16": 14
+        },
+        "n_layers_16bit_core": 2,
+        "n_layers_3bit_mlp": 18,
+        "n_projs_3bit": 54,
+        "n_projs_below_4bit": 54,
+        "mean_mlp_bits_quantized_layers": 4.538461538461538,
+        "mean_attn_bits_quantized_layers": 5.230769230769231,
+        "mean_mlp_bits_incl_core": 5.357142857142857,
+        "mean_attn_bits_incl_core": 6.0,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3503489024,
+          "metadata_bytes": 378699776,
+          "core_fp16_bytes": 932184064,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 258048,
+          "embeddings_and_norms_bytes": 2180398592,
+          "total_packed_bytes": 6995029504,
+          "total_packed_gb": 6.995029504,
+          "effective_avg_bits_per_weight": 7.348214311826486
+        }
+      },
+      "squad_v2": {
+        "core_layers": [
+          0,
+          1
+        ],
+        "N_F": 91.0,
+        "mu": -1.3243289785584649,
+        "proj_bit_histogram": {
+          "3": 54,
+          "4": 72,
+          "8": 56,
+          "16": 14
+        },
+        "n_layers_16bit_core": 2,
+        "n_layers_3bit_mlp": 18,
+        "n_projs_3bit": 54,
+        "n_projs_below_4bit": 54,
+        "mean_mlp_bits_quantized_layers": 4.538461538461538,
+        "mean_attn_bits_quantized_layers": 5.230769230769231,
+        "mean_mlp_bits_incl_core": 5.357142857142857,
+        "mean_attn_bits_incl_core": 6.0,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3503489024,
+          "metadata_bytes": 378699776,
+          "core_fp16_bytes": 932184064,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 258048,
+          "embeddings_and_norms_bytes": 2180398592,
+          "total_packed_bytes": 6995029504,
+          "total_packed_gb": 6.995029504,
+          "effective_avg_bits_per_weight": 7.348214311826486
+        }
+      },
+      "gsm8k": {
+        "core_layers": [
+          0,
+          1
+        ],
+        "N_F": 91.0,
+        "mu": -1.163905851285341,
+        "proj_bit_histogram": {
+          "3": 54,
+          "4": 72,
+          "8": 56,
+          "16": 14
+        },
+        "n_layers_16bit_core": 2,
+        "n_layers_3bit_mlp": 18,
+        "n_projs_3bit": 54,
+        "n_projs_below_4bit": 54,
+        "mean_mlp_bits_quantized_layers": 4.538461538461538,
+        "mean_attn_bits_quantized_layers": 5.230769230769231,
+        "mean_mlp_bits_incl_core": 5.357142857142857,
+        "mean_attn_bits_incl_core": 6.0,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3503489024,
+          "metadata_bytes": 378699776,
+          "core_fp16_bytes": 932184064,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 258048,
+          "embeddings_and_norms_bytes": 2180398592,
+          "total_packed_bytes": 6995029504,
+          "total_packed_gb": 6.995029504,
+          "effective_avg_bits_per_weight": 7.348214311826486
+        }
+      },
+      "summarization": {
+        "core_layers": [
+          0,
+          1
+        ],
+        "N_F": 91.0,
+        "mu": -0.2359827216985997,
+        "proj_bit_histogram": {
+          "3": 51,
+          "4": 75,
+          "5": 7,
+          "8": 49,
+          "16": 14
+        },
+        "n_layers_16bit_core": 2,
+        "n_layers_3bit_mlp": 17,
+        "n_projs_3bit": 51,
+        "n_projs_below_4bit": 51,
+        "mean_mlp_bits_quantized_layers": 4.461538461538462,
+        "mean_attn_bits_quantized_layers": 5.115384615384615,
+        "mean_mlp_bits_incl_core": 5.285714285714286,
+        "mean_attn_bits_incl_core": 5.892857142857143,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 5,
+            "attn_bits": 5
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 4,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3441557504,
+          "metadata_bytes": 378699776,
+          "core_fp16_bytes": 932184064,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 258048,
+          "embeddings_and_norms_bytes": 2180398592,
+          "total_packed_bytes": 6933097984,
+          "total_packed_gb": 6.933097984,
+          "effective_avg_bits_per_weight": 7.283155818312351
+        }
+      }
+    },
+    "beacon_sw": {
+      "solver": {
+        "n_core_16bit_layers": 0,
+        "n_thermal_layers": 28,
+        "mean_thermal_bits": 4.142857142857143,
+        "min_thermal_bits": 4,
+        "max_thermal_bits": 8,
+        "mu": -3.7220106401528947,
+        "N_F": 88.2
+      },
+      "proj_bit_histogram": {
+        "4": 189,
+        "8": 7
+      },
+      "n_layers_16bit_core": 0,
+      "n_layers_3bit_mlp": 0,
+      "n_projs_3bit": 0,
+      "n_projs_below_4bit": 0,
+      "mean_mlp_bits_quantized_layers": 4.142857142857143,
+      "mean_attn_bits_quantized_layers": 4.142857142857143,
+      "mean_mlp_bits_incl_core": 4.142857142857143,
+      "mean_attn_bits_incl_core": 4.142857142857143,
+      "per_layer": [
+        {
+          "layer": 0,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 1,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 2,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 3,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 4,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 5,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 6,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 7,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 8,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 9,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 10,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 11,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 12,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 13,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 14,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 15,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 16,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 17,
+          "mlp_bits": 8,
+          "attn_bits": 8
+        },
+        {
+          "layer": 18,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 19,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 20,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 21,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 22,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 23,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 24,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 25,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 26,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 27,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        }
+      ],
+      "storage": {
+        "weight_payload_bytes": 3379167232,
+        "metadata_bytes": 203915264,
+        "core_fp16_bytes": 0,
+        "super_weight_dict_bytes": 48,
+        "bias_bytes": 258048,
+        "embeddings_and_norms_bytes": 2180398592,
+        "total_packed_bytes": 5763739184,
+        "total_packed_gb": 5.763739184,
+        "effective_avg_bits_per_weight": 6.054755128235684
+      }
+    },
+    "shift_summary": {
+      "orig_3bit_mlp_layers_by_task": {
+        "sst2": 18,
+        "squad_v2": 18,
+        "gsm8k": 18,
+        "summarization": 17
+      },
+      "sw_3bit_mlp_layers": 0,
+      "orig_core_fp16_gb_by_task": {
+        "sst2": 0.932184064,
+        "squad_v2": 0.932184064,
+        "gsm8k": 0.932184064,
+        "summarization": 0.932184064
+      },
+      "sw_core_fp16_gb": 0.0,
+      "orig_mean_total_gb_over_tasks": 6.979546623999999,
+      "sw_total_gb": 5.763739184,
+      "pct_saved_vs_orig_mean": 17.419576163003207
+    }
+  },
+  "mistral-7b": {
+    "n_layers": 32,
+    "original_beacon_by_task": {
+      "sst2": {
+        "core_layers": [
+          0,
+          1,
+          2
+        ],
+        "N_F": 101.5,
+        "mu": -0.09564982350403728,
+        "proj_bit_histogram": {
+          "3": 54,
+          "4": 86,
+          "5": 7,
+          "8": 56,
+          "16": 21
+        },
+        "n_layers_16bit_core": 3,
+        "n_layers_3bit_mlp": 18,
+        "n_projs_3bit": 54,
+        "n_projs_below_4bit": 54,
+        "mean_mlp_bits_quantized_layers": 4.517241379310345,
+        "mean_attn_bits_quantized_layers": 5.137931034482759,
+        "mean_mlp_bits_incl_core": 5.59375,
+        "mean_attn_bits_incl_core": 6.15625,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 4,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 5,
+            "attn_bits": 5
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 4,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 28,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 29,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 30,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 31,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3665821696,
+          "metadata_bytes": 395313152,
+          "core_fp16_bytes": 1308622848,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 0,
+          "embeddings_and_norms_bytes": 537403904,
+          "total_packed_bytes": 5907161600,
+          "total_packed_gb": 5.9071616,
+          "effective_avg_bits_per_weight": 6.520024499345574
+        }
+      },
+      "squad_v2": {
+        "core_layers": [
+          0,
+          1,
+          2
+        ],
+        "N_F": 101.5,
+        "mu": -0.2571785342013444,
+        "proj_bit_histogram": {
+          "3": 60,
+          "4": 80,
+          "6": 7,
+          "8": 56,
+          "16": 21
+        },
+        "n_layers_16bit_core": 3,
+        "n_layers_3bit_mlp": 20,
+        "n_projs_3bit": 60,
+        "n_projs_below_4bit": 60,
+        "mean_mlp_bits_quantized_layers": 4.482758620689655,
+        "mean_attn_bits_quantized_layers": 5.172413793103448,
+        "mean_mlp_bits_incl_core": 5.5625,
+        "mean_attn_bits_incl_core": 6.1875,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 6,
+            "attn_bits": 6
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 28,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 29,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 30,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 31,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3649044480,
+          "metadata_bytes": 395313152,
+          "core_fp16_bytes": 1308622848,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 0,
+          "embeddings_and_norms_bytes": 537403904,
+          "total_packed_bytes": 5890384384,
+          "total_packed_gb": 5.890384384,
+          "effective_avg_bits_per_weight": 6.501506661717632
+        }
+      },
+      "gsm8k": {
+        "core_layers": [
+          0,
+          1,
+          2
+        ],
+        "N_F": 101.5,
+        "mu": -0.4385818620718038,
+        "proj_bit_histogram": {
+          "3": 57,
+          "4": 83,
+          "6": 7,
+          "8": 56,
+          "16": 21
+        },
+        "n_layers_16bit_core": 3,
+        "n_layers_3bit_mlp": 19,
+        "n_projs_3bit": 57,
+        "n_projs_below_4bit": 57,
+        "mean_mlp_bits_quantized_layers": 4.517241379310345,
+        "mean_attn_bits_quantized_layers": 5.172413793103448,
+        "mean_mlp_bits_incl_core": 5.59375,
+        "mean_attn_bits_incl_core": 6.1875,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 6,
+            "attn_bits": 6
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 4,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 28,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 29,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 30,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 31,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3671064576,
+          "metadata_bytes": 395313152,
+          "core_fp16_bytes": 1308622848,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 0,
+          "embeddings_and_norms_bytes": 537403904,
+          "total_packed_bytes": 5912404480,
+          "total_packed_gb": 5.91240448,
+          "effective_avg_bits_per_weight": 6.525811323604306
+        }
+      },
+      "summarization": {
+        "core_layers": [
+          0,
+          1,
+          2
+        ],
+        "N_F": 101.5,
+        "mu": -0.5872621826828754,
+        "proj_bit_histogram": {
+          "3": 57,
+          "4": 83,
+          "5": 7,
+          "8": 56,
+          "16": 21
+        },
+        "n_layers_16bit_core": 3,
+        "n_layers_3bit_mlp": 19,
+        "n_projs_3bit": 57,
+        "n_projs_below_4bit": 57,
+        "mean_mlp_bits_quantized_layers": 4.482758620689655,
+        "mean_attn_bits_quantized_layers": 5.137931034482759,
+        "mean_mlp_bits_incl_core": 5.5625,
+        "mean_attn_bits_incl_core": 6.15625,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 5,
+            "attn_bits": 5
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 4,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 28,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 29,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 30,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 31,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3643801600,
+          "metadata_bytes": 395313152,
+          "core_fp16_bytes": 1308622848,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 0,
+          "embeddings_and_norms_bytes": 537403904,
+          "total_packed_bytes": 5885141504,
+          "total_packed_gb": 5.885141504,
+          "effective_avg_bits_per_weight": 6.495719837458901
+        }
+      }
+    },
+    "beacon_sw": {
+      "solver": {
+        "n_core_16bit_layers": 0,
+        "n_thermal_layers": 32,
+        "mean_thermal_bits": 4.125,
+        "min_thermal_bits": 4,
+        "max_thermal_bits": 6,
+        "mu": -4.527948306384678,
+        "N_F": 100.8
+      },
+      "proj_bit_histogram": {
+        "4": 210,
+        "6": 14
+      },
+      "n_layers_16bit_core": 0,
+      "n_layers_3bit_mlp": 0,
+      "n_projs_3bit": 0,
+      "n_projs_below_4bit": 0,
+      "mean_mlp_bits_quantized_layers": 4.125,
+      "mean_attn_bits_quantized_layers": 4.125,
+      "mean_mlp_bits_incl_core": 4.125,
+      "mean_attn_bits_incl_core": 4.125,
+      "per_layer": [
+        {
+          "layer": 0,
+          "mlp_bits": 6,
+          "attn_bits": 6
+        },
+        {
+          "layer": 1,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 2,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 3,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 4,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 5,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 6,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 7,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 8,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 9,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 10,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 11,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 12,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 13,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 14,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 15,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 16,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 17,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 18,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 19,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 20,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 21,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 22,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 23,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 24,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 25,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 26,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 27,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 28,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 29,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 30,
+          "mlp_bits": 6,
+          "attn_bits": 6
+        },
+        {
+          "layer": 31,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        }
+      ],
+      "storage": {
+        "weight_payload_bytes": 3598712832,
+        "metadata_bytes": 218103808,
+        "core_fp16_bytes": 0,
+        "super_weight_dict_bytes": 48,
+        "bias_bytes": 0,
+        "embeddings_and_norms_bytes": 537403904,
+        "total_packed_bytes": 4354220592,
+        "total_packed_gb": 4.354220592,
+        "effective_avg_bits_per_weight": 4.805967206889175
+      }
+    },
+    "shift_summary": {
+      "orig_3bit_mlp_layers_by_task": {
+        "sst2": 18,
+        "squad_v2": 20,
+        "gsm8k": 19,
+        "summarization": 19
+      },
+      "sw_3bit_mlp_layers": 0,
+      "orig_core_fp16_gb_by_task": {
+        "sst2": 1.308622848,
+        "squad_v2": 1.308622848,
+        "gsm8k": 1.308622848,
+        "summarization": 1.308622848
+      },
+      "sw_core_fp16_gb": 0.0,
+      "orig_mean_total_gb_over_tasks": 5.898772992,
+      "sw_total_gb": 4.354220592,
+      "pct_saved_vs_orig_mean": 26.18429971953055
+    }
+  },
+  "llama-3_1-8b": {
+    "n_layers": 32,
+    "original_beacon_by_task": {
+      "sst2": {
+        "core_layers": [
+          0,
+          1,
+          2
+        ],
+        "N_F": 101.5,
+        "mu": -0.5528071880982198,
+        "proj_bit_histogram": {
+          "3": 60,
+          "4": 80,
+          "6": 7,
+          "8": 56,
+          "16": 21
+        },
+        "n_layers_16bit_core": 3,
+        "n_layers_3bit_mlp": 20,
+        "n_projs_3bit": 60,
+        "n_projs_below_4bit": 60,
+        "mean_mlp_bits_quantized_layers": 4.482758620689655,
+        "mean_attn_bits_quantized_layers": 5.172413793103448,
+        "mean_mlp_bits_incl_core": 5.5625,
+        "mean_attn_bits_incl_core": 6.1875,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 6,
+            "attn_bits": 6
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 28,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 29,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 30,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 31,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3649044480,
+          "metadata_bytes": 395313152,
+          "core_fp16_bytes": 1308622848,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 0,
+          "embeddings_and_norms_bytes": 2101879296,
+          "total_packed_bytes": 7454859776,
+          "total_packed_gb": 7.454859776,
+          "effective_avg_bits_per_weight": 7.426766634971094
+        }
+      },
+      "squad_v2": {
+        "core_layers": [
+          0,
+          1,
+          2
+        ],
+        "N_F": 101.5,
+        "mu": -0.7980116754718903,
+        "proj_bit_histogram": {
+          "3": 60,
+          "4": 80,
+          "8": 63,
+          "16": 21
+        },
+        "n_layers_16bit_core": 3,
+        "n_layers_3bit_mlp": 20,
+        "n_projs_3bit": 60,
+        "n_projs_below_4bit": 60,
+        "mean_mlp_bits_quantized_layers": 4.551724137931035,
+        "mean_attn_bits_quantized_layers": 5.241379310344827,
+        "mean_mlp_bits_incl_core": 5.625,
+        "mean_attn_bits_incl_core": 6.25,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 28,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 29,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 30,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 31,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3703570432,
+          "metadata_bytes": 395313152,
+          "core_fp16_bytes": 1308622848,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 0,
+          "embeddings_and_norms_bytes": 2101879296,
+          "total_packed_bytes": 7509385728,
+          "total_packed_gb": 7.509385728,
+          "effective_avg_bits_per_weight": 7.481087109563699
+        }
+      },
+      "gsm8k": {
+        "core_layers": [
+          0,
+          1,
+          2
+        ],
+        "N_F": 101.5,
+        "mu": -0.5862571784427985,
+        "proj_bit_histogram": {
+          "3": 60,
+          "4": 80,
+          "8": 63,
+          "16": 21
+        },
+        "n_layers_16bit_core": 3,
+        "n_layers_3bit_mlp": 20,
+        "n_projs_3bit": 60,
+        "n_projs_below_4bit": 60,
+        "mean_mlp_bits_quantized_layers": 4.551724137931035,
+        "mean_attn_bits_quantized_layers": 5.241379310344827,
+        "mean_mlp_bits_incl_core": 5.625,
+        "mean_attn_bits_incl_core": 6.25,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 28,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 29,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 30,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 31,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3703570432,
+          "metadata_bytes": 395313152,
+          "core_fp16_bytes": 1308622848,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 0,
+          "embeddings_and_norms_bytes": 2101879296,
+          "total_packed_bytes": 7509385728,
+          "total_packed_gb": 7.509385728,
+          "effective_avg_bits_per_weight": 7.481087109563699
+        }
+      },
+      "summarization": {
+        "core_layers": [
+          0,
+          1,
+          2
+        ],
+        "N_F": 101.5,
+        "mu": -0.275268509436597,
+        "proj_bit_histogram": {
+          "3": 54,
+          "4": 86,
+          "5": 7,
+          "8": 56,
+          "16": 21
+        },
+        "n_layers_16bit_core": 3,
+        "n_layers_3bit_mlp": 18,
+        "n_projs_3bit": 54,
+        "n_projs_below_4bit": 54,
+        "mean_mlp_bits_quantized_layers": 4.517241379310345,
+        "mean_attn_bits_quantized_layers": 5.137931034482759,
+        "mean_mlp_bits_incl_core": 5.59375,
+        "mean_attn_bits_incl_core": 6.15625,
+        "per_layer": [
+          {
+            "layer": 0,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 1,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 2,
+            "mlp_bits": 16,
+            "attn_bits": 16
+          },
+          {
+            "layer": 3,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 4,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 5,
+            "mlp_bits": 4,
+            "attn_bits": 4
+          },
+          {
+            "layer": 6,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 7,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 8,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 9,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 10,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 11,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 12,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 13,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 14,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 15,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 16,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 17,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 18,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 19,
+            "mlp_bits": 5,
+            "attn_bits": 5
+          },
+          {
+            "layer": 20,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 21,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 22,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 23,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 24,
+            "mlp_bits": 4,
+            "attn_bits": 4
+          },
+          {
+            "layer": 25,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 26,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 27,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 28,
+            "mlp_bits": 3,
+            "attn_bits": 4
+          },
+          {
+            "layer": 29,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 30,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          },
+          {
+            "layer": 31,
+            "mlp_bits": 8,
+            "attn_bits": 8
+          }
+        ],
+        "storage": {
+          "weight_payload_bytes": 3665821696,
+          "metadata_bytes": 395313152,
+          "core_fp16_bytes": 1308622848,
+          "super_weight_dict_bytes": 0,
+          "bias_bytes": 0,
+          "embeddings_and_norms_bytes": 2101879296,
+          "total_packed_bytes": 7471636992,
+          "total_packed_gb": 7.471636992,
+          "effective_avg_bits_per_weight": 7.443480627153434
+        }
+      }
+    },
+    "beacon_sw": {
+      "solver": {
+        "n_core_16bit_layers": 0,
+        "n_thermal_layers": 32,
+        "mean_thermal_bits": 4.15625,
+        "min_thermal_bits": 4,
+        "max_thermal_bits": 8,
+        "mu": -3.1612193450080888,
+        "N_F": 100.8
+      },
+      "proj_bit_histogram": {
+        "4": 210,
+        "5": 7,
+        "8": 7
+      },
+      "n_layers_16bit_core": 0,
+      "n_layers_3bit_mlp": 0,
+      "n_projs_3bit": 0,
+      "n_projs_below_4bit": 0,
+      "mean_mlp_bits_quantized_layers": 4.15625,
+      "mean_attn_bits_quantized_layers": 4.15625,
+      "mean_mlp_bits_incl_core": 4.15625,
+      "mean_attn_bits_incl_core": 4.15625,
+      "per_layer": [
+        {
+          "layer": 0,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 1,
+          "mlp_bits": 5,
+          "attn_bits": 5
+        },
+        {
+          "layer": 2,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 3,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 4,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 5,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 6,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 7,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 8,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 9,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 10,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 11,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 12,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 13,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 14,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 15,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 16,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 17,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 18,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 19,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 20,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 21,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 22,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 23,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 24,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 25,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 26,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 27,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 28,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 29,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 30,
+          "mlp_bits": 4,
+          "attn_bits": 4
+        },
+        {
+          "layer": 31,
+          "mlp_bits": 8,
+          "attn_bits": 8
+        }
+      ],
+      "storage": {
+        "weight_payload_bytes": 3625975808,
+        "metadata_bytes": 218103808,
+        "core_fp16_bytes": 0,
+        "super_weight_dict_bytes": 48,
+        "bias_bytes": 0,
+        "embeddings_and_norms_bytes": 2101879296,
+        "total_packed_bytes": 5945958960,
+        "total_packed_gb": 5.94595896,
+        "effective_avg_bits_per_weight": 5.923552010891027
+      }
+    },
+    "shift_summary": {
+      "orig_3bit_mlp_layers_by_task": {
+        "sst2": 20,
+        "squad_v2": 20,
+        "gsm8k": 20,
+        "summarization": 18
+      },
+      "sw_3bit_mlp_layers": 0,
+      "orig_core_fp16_gb_by_task": {
+        "sst2": 1.308622848,
+        "squad_v2": 1.308622848,
+        "gsm8k": 1.308622848,
+        "summarization": 1.308622848
+      },
+      "sw_core_fp16_gb": 0.0,
+      "orig_mean_total_gb_over_tasks": 7.486317056000001,
+      "sw_total_gb": 5.94595896,
+      "pct_saved_vs_orig_mean": 20.575646001600507
+    }
+  }
+}
