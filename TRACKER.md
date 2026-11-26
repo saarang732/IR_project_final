@@ -55,10 +55,12 @@
 - [x] Implemented `--dry-run` flag runnable locally on CPU with synthetic model (verified complete execution in 1s).
 - [x] 5-row component ablation pipeline on Qwen2.5-7B (`beacon_sw/ablation.py`, `tables/tab_ablation.tex`, `results/beacon_sw/ablation_qwen25_7b.json`):
   - Row 1 (Original BEACON): 6.995 GB, SST-2: 92.75%, GSM8K: 72.00% (logged baseline, data/qwen-2.5-7b__BOSESIR.json)
-  - Row 2 (Dissolve core, no SW): 6.329 GB — accuracy Pending GPU (Swaraj)
-  - Row 3 (+ SW preservation): 6.329 GB — accuracy Pending GPU (Swaraj)
-  - Row 4 (+ Percentile clip + Block-512/FP16): 5.972 GB — accuracy Pending GPU (Swaraj)
-  - Row 5 (Final BEACON-SW, p=3/c=7/rho=0.45, Block-128/FP16, no clip): 5.764 GB — accuracy Pending GPU (Swaraj)
+  - Row 2 (Dissolve core, no SW, RTN): 6.358 GB, SST-2: 96.00%, GSM8K: 76.00%
+  - Row 3 (+ SW preservation, RTN): 6.358 GB, SST-2: 96.00%, GSM8K: 72.00%
+  - Row 4 (+ Percentile 99.95% clip + Block-512/FP16, RTN): 6.001 GB, SST-2: **58.00%**, GSM8K: **0.00%** (collapse)
+  - Row 5 (Final BEACON-SW, p=3/c=7/rho=0.45, Block-128/FP16, no clip, GPTQ): **5.764 GB**, SST-2: **98.00%**, GSM8K: **78.00%** (identical to Rohan's main run)
+  - Rows 2-5 measured on Kaggle T4 x2, 50 samples/task, top-6 SWs (48 B) — `results/beacon_sw/ablation_qwen25_7b.json` (Swaraj, branch `swaraj`). Row 1 is the logged BEACON baseline from a different harness, so Row 1 vs Rows 2-5 is not a matched comparison.
+  - Findings: dissolving the core is safe; SW preservation makes no measurable difference on this Instruct model (Row 3 vs Row 2 = 2 GSM8K questions, within noise); Block-512 + clipping collapses the model; Row 5 is the best row at the smallest size but changes several settings at once (p=3, rho=0.45, FP16 meta, GPTQ).
 
 ### Phase 6: Plots & Presentation Assets
 - [x] Quality vs. Storage Pareto Frontier (`figures/fig_pareto_sw.pdf` & `.png`).
