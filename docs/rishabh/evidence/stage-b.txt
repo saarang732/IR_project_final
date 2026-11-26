@@ -1,0 +1,136 @@
+================================================================================
+            RUNNING REMOTE GPU BENCHMARK SUITE
+================================================================================
+
+==========================================
+Loading Model: mistral-7b (mistralai/Mistral-7B-Instruct-v0.1) | Method: GPTQ
+==========================================
+Device Map: balanced across 2 CUDA GPU(s)
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795643285.511573     324 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:08<00:08,  8.55s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:12<00:00,  5.81s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:12<00:00,  6.22s/it]
+Loading SQuAD v2 validation split (scanning 100 samples)...
+
+Generating train split:   0%|          | 0/130319 [00:00<?, ? examples/s]
+Generating train split:  45%|████▍     | 58000/130319 [00:00<00:00, 574826.93 examples/s]
+Generating train split: 100%|██████████| 130319/130319 [00:00<00:00, 737217.66 examples/s]
+
+Generating validation split:   0%|          | 0/11873 [00:00<?, ? examples/s]
+Generating validation split: 100%|██████████| 11873/11873 [00:00<00:00, 697074.07 examples/s]
+  [SQuAD v2 20 answerable] Running F1: 74.2
+  [SQuAD v2 40 answerable] Running F1: 74.1
+  [SQuAD v2 Final (45 answerable)] F1: 76.45 | EM: 60.00
+  [FP16 MATCHED] Recorded mistral-7b -> squad_v2: 76.45
+Loading CNN/DailyMail test split (evaluating 100 samples)...
+
+Generating train split:   0%|          | 0/287113 [00:00<?, ? examples/s]
+Generating train split:   2%|▏         | 5000/287113 [00:00<00:06, 43140.98 examples/s]
+Generating train split:   5%|▍         | 13000/287113 [00:00<00:04, 60137.20 examples/s]
+Generating train split:   8%|▊         | 23000/287113 [00:00<00:03, 74183.25 examples/s]
+Generating train split:  12%|█▏        | 34000/287113 [00:00<00:03, 70247.36 examples/s]
+Generating train split:  16%|█▌        | 46000/287113 [00:00<00:03, 69351.76 examples/s]
+Generating train split:  20%|█▉        | 56000/287113 [00:00<00:03, 70011.91 examples/s]
+Generating train split:  22%|██▏       | 64000/287113 [00:00<00:03, 69332.08 examples/s]
+Generating train split:  26%|██▌       | 74000/287113 [00:01<00:03, 69457.95 examples/s]
+Generating train split:  29%|██▊       | 82000/287113 [00:01<00:02, 71570.07 examples/s]
+Generating train split:  32%|███▏      | 93000/287113 [00:01<00:02, 69308.74 examples/s]
+Generating train split:  35%|███▌      | 101705/287113 [00:01<00:02, 66162.02 examples/s]
+Generating train split:  39%|███▉      | 111705/287113 [00:01<00:02, 67949.98 examples/s]
+Generating train split:  42%|████▏     | 119705/287113 [00:01<00:02, 68183.10 examples/s]
+Generating train split:  45%|████▌     | 129705/287113 [00:01<00:02, 72844.55 examples/s]
+Generating train split:  48%|████▊     | 137705/287113 [00:01<00:02, 72828.49 examples/s]
+Generating train split:  51%|█████     | 145705/287113 [00:02<00:01, 72841.67 examples/s]
+Generating train split:  54%|█████▍    | 155705/287113 [00:02<00:01, 73119.94 examples/s]
+Generating train split:  58%|█████▊    | 165705/287113 [00:02<00:01, 77779.46 examples/s]
+Generating train split:  61%|██████    | 173705/287113 [00:02<00:01, 76794.44 examples/s]
+Generating train split:  64%|██████▎   | 182705/287113 [00:02<00:02, 40655.06 examples/s]
+Generating train split:  68%|██████▊   | 196409/287113 [00:03<00:01, 52768.00 examples/s]
+Generating train split:  71%|███████   | 204409/287113 [00:03<00:01, 55693.05 examples/s]
+Generating train split:  74%|███████▍  | 213409/287113 [00:03<00:01, 60937.27 examples/s]
+Generating train split:  77%|███████▋  | 222409/287113 [00:03<00:01, 63081.80 examples/s]
+Generating train split:  81%|████████▏ | 233409/287113 [00:03<00:00, 63295.78 examples/s]
+Generating train split:  84%|████████▍ | 241409/287113 [00:03<00:00, 63238.74 examples/s]
+Generating train split:  87%|████████▋ | 249409/287113 [00:03<00:00, 66102.83 examples/s]
+Generating train split:  89%|████████▉ | 256409/287113 [00:03<00:00, 63859.02 examples/s]
+Generating train split:  92%|█████████▏| 263409/287113 [00:04<00:00, 62991.00 examples/s]
+Generating train split:  95%|█████████▍| 271409/287113 [00:04<00:00, 65507.80 examples/s]
+Generating train split:  97%|█████████▋| 279409/287113 [00:04<00:00, 63803.27 examples/s]
+Generating train split: 100%|██████████| 287113/287113 [00:04<00:00, 65604.75 examples/s]
+Generating train split: 100%|██████████| 287113/287113 [00:04<00:00, 65161.95 examples/s]
+
+Generating validation split:   0%|          | 0/13368 [00:00<?, ? examples/s]
+Generating validation split:  45%|████▍     | 6000/13368 [00:00<00:00, 54759.14 examples/s]
+Generating validation split: 100%|██████████| 13368/13368 [00:00<00:00, 66089.64 examples/s]
+
+Generating test split:   0%|          | 0/11490 [00:00<?, ? examples/s]
+Generating test split:  61%|██████    | 7000/11490 [00:00<00:00, 63321.17 examples/s]
+Generating test split: 100%|██████████| 11490/11490 [00:00<00:00, 71787.96 examples/s]
+  [CNN/DM 10/100] Running ROUGE-L: 25.89
+  [CNN/DM 20/100] Running ROUGE-L: 23.21
+  [CNN/DM 30/100] Running ROUGE-L: 23.26
+  [CNN/DM 40/100] Running ROUGE-L: 23.59
+  [CNN/DM 50/100] Running ROUGE-L: 23.77
+  [CNN/DM 60/100] Running ROUGE-L: 24.32
+  [CNN/DM 70/100] Running ROUGE-L: 24.57
+  [CNN/DM 80/100] Running ROUGE-L: 25.21
+  [CNN/DM 90/100] Running ROUGE-L: 24.88
+  [CNN/DM 100/100] Running ROUGE-L: 24.91
+  [FP16 MATCHED] Recorded mistral-7b -> summarization: 24.91
+Super Weights for mistral-7b: [{'layer': 1, 'module': 'model.layers.1.mlp.down_proj', 'row': 2070, 'col': 7310, 'weight_value': -0.29296875, 'input_spike': 838.0, 'output_spike': 248.375, 'spike_score': 480119240.20809394, 'input_ratio_over_median': 65185.90537657573, 'output_ratio_over_median': 7365.384241186327}, {'layer': 31, 'module': 'model.layers.31.mlp.down_proj', 'row': 53, 'col': 2187, 'weight_value': 0.08837890625, 'input_spike': 602.5, 'output_spike': 60.78125, 'spike_score': 60440.360177895105, 'input_ratio_over_median': 1599.377792929025, 'output_ratio_over_median': 37.78992083365587}, {'layer': 19, 'module': 'model.layers.19.mlp.down_proj', 'row': 2070, 'col': 5496, 'weight_value': -0.2138671875, 'input_spike': 32.125, 'output_spike': 16.890625, 'spike_score': 17832.91395044786, 'input_ratio_over_median': 171.66861444025253, 'output_ratio_over_median': 103.87987349111168}, {'layer': 0, 'module': 'model.layers.0.mlp.down_proj', 'row': 3878, 'col': 2354, 'weight_value': -0.04150390625, 'input_spike': 3.716796875, 'output_spike': 0.184326171875, 'spike_score': 13910.310539957469, 'input_ratio_over_median': 614.3344196463928, 'output_ratio_over_median': 22.642896271324272}, {'layer': 30, 'module': 'model.layers.30.mlp.down_proj', 'row': 2070, 'col': 630, 'weight_value': 0.00494384765625, 'input_spike': 59.4375, 'output_spike': 17.09375, 'spike_score': 10460.121620489712, 'input_ratio_over_median': 167.3237066298426, 'output_ratio_over_median': 62.51428342804906}, {'layer': 8, 'module': 'model.layers.8.mlp.down_proj', 'row': 2070, 'col': 10855, 'weight_value': 0.1923828125, 'input_spike': 5.15234375, 'output_spike': 2.63671875, 'spike_score': 6554.693960139945, 'input_ratio_over_median': 84.9682798981349, 'output_ratio_over_median': 77.14283457306783}]
+Running sequential GPTQ Hessian quantization + Super-Weight preservation...
+  [GPTQ Layer 01/32] 7 projs (cuda:0) in 12.4s
+  [GPTQ Layer 02/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 03/32] 7 projs (cuda:0) in 12.4s
+  [GPTQ Layer 04/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 05/32] 7 projs (cuda:0) in 12.5s
+  [GPTQ Layer 06/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 07/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 08/32] 7 projs (cuda:0) in 12.4s
+  [GPTQ Layer 09/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 10/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 11/32] 7 projs (cuda:0) in 12.4s
+  [GPTQ Layer 12/32] 7 projs (cuda:0) in 12.4s
+  [GPTQ Layer 13/32] 7 projs (cuda:0) in 12.4s
+  [GPTQ Layer 14/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 15/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 16/32] 7 projs (cuda:0) in 12.4s
+  [GPTQ Layer 17/32] 7 projs (cuda:1) in 12.0s
+  [GPTQ Layer 18/32] 7 projs (cuda:1) in 12.3s
+  [GPTQ Layer 19/32] 7 projs (cuda:1) in 12.2s
+  [GPTQ Layer 20/32] 7 projs (cuda:1) in 12.3s
+  [GPTQ Layer 21/32] 7 projs (cuda:1) in 12.3s
+  [GPTQ Layer 22/32] 7 projs (cuda:1) in 12.4s
+  [GPTQ Layer 23/32] 7 projs (cuda:1) in 12.5s
+  [GPTQ Layer 24/32] 7 projs (cuda:1) in 12.7s
+  [GPTQ Layer 25/32] 7 projs (cuda:1) in 12.7s
+  [GPTQ Layer 26/32] 7 projs (cuda:1) in 12.7s
+  [GPTQ Layer 27/32] 7 projs (cuda:1) in 12.6s
+  [GPTQ Layer 28/32] 7 projs (cuda:1) in 12.6s
+  [GPTQ Layer 29/32] 7 projs (cuda:1) in 12.5s
+  [GPTQ Layer 30/32] 7 projs (cuda:1) in 12.5s
+  [GPTQ Layer 31/32] 7 projs (cuda:1) in 12.7s
+  [GPTQ Layer 32/32] 7 projs (cuda:1) in 12.7s
+Running live evaluation: mistral-7b -> squad_v2...
+Loading SQuAD v2 validation split (scanning 100 samples)...
+  [SQuAD v2 20 answerable] Running F1: 68.6
+  [SQuAD v2 40 answerable] Running F1: 71.3
+  [SQuAD v2 Final (45 answerable)] F1: 73.34 | EM: 55.56
+  [CHECKPOINT] Saved mistral-7b -> squad_v2 (Packed: 4.354 GB, 4.81 b/w)
+Running live evaluation: mistral-7b -> summarization...
+Loading CNN/DailyMail test split (evaluating 100 samples)...
+  [CNN/DM 10/100] Running ROUGE-L: 27.86
+  [CNN/DM 20/100] Running ROUGE-L: 25.12
+  [CNN/DM 30/100] Running ROUGE-L: 24.70
+  [CNN/DM 40/100] Running ROUGE-L: 25.70
+  [CNN/DM 50/100] Running ROUGE-L: 26.10
+  [CNN/DM 60/100] Running ROUGE-L: 26.12
+  [CNN/DM 70/100] Running ROUGE-L: 26.30
+  [CNN/DM 80/100] Running ROUGE-L: 26.42
+  [CNN/DM 90/100] Running ROUGE-L: 25.85
+  [CNN/DM 100/100] Running ROUGE-L: 25.73
+  [CHECKPOINT] Saved mistral-7b -> summarization (Packed: 4.354 GB, 4.81 b/w)

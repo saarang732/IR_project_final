@@ -1,0 +1,150 @@
+{
+  "stage-a": [
+    {
+      "layer": 1,
+      "module": "model.layers.1.mlp.down_proj",
+      "row": 2070,
+      "col": 7310,
+      "weight_value": -0.29296875,
+      "input_spike": 838.0,
+      "output_spike": 248.375,
+      "spike_score": 480119240.20809394,
+      "input_ratio_over_median": 65185.90537657573,
+      "output_ratio_over_median": 7365.384241186327
+    },
+    {
+      "layer": 31,
+      "module": "model.layers.31.mlp.down_proj",
+      "row": 53,
+      "col": 2187,
+      "weight_value": 0.08837890625,
+      "input_spike": 602.5,
+      "output_spike": 60.78125,
+      "spike_score": 60440.360177895105,
+      "input_ratio_over_median": 1599.377792929025,
+      "output_ratio_over_median": 37.78992083365587
+    },
+    {
+      "layer": 19,
+      "module": "model.layers.19.mlp.down_proj",
+      "row": 2070,
+      "col": 5496,
+      "weight_value": -0.2138671875,
+      "input_spike": 32.125,
+      "output_spike": 16.890625,
+      "spike_score": 17832.91395044786,
+      "input_ratio_over_median": 171.66861444025253,
+      "output_ratio_over_median": 103.87987349111168
+    },
+    {
+      "layer": 0,
+      "module": "model.layers.0.mlp.down_proj",
+      "row": 3878,
+      "col": 2354,
+      "weight_value": -0.04150390625,
+      "input_spike": 3.716796875,
+      "output_spike": 0.184326171875,
+      "spike_score": 13910.310539957469,
+      "input_ratio_over_median": 614.3344196463928,
+      "output_ratio_over_median": 22.642896271324272
+    },
+    {
+      "layer": 30,
+      "module": "model.layers.30.mlp.down_proj",
+      "row": 2070,
+      "col": 630,
+      "weight_value": 0.00494384765625,
+      "input_spike": 59.4375,
+      "output_spike": 17.09375,
+      "spike_score": 10460.121620489712,
+      "input_ratio_over_median": 167.3237066298426,
+      "output_ratio_over_median": 62.51428342804906
+    },
+    {
+      "layer": 8,
+      "module": "model.layers.8.mlp.down_proj",
+      "row": 2070,
+      "col": 10855,
+      "weight_value": 0.1923828125,
+      "input_spike": 5.15234375,
+      "output_spike": 2.63671875,
+      "spike_score": 6554.693960139945,
+      "input_ratio_over_median": 84.9682798981349,
+      "output_ratio_over_median": 77.14283457306783
+    }
+  ],
+  "stage-b": [
+    {
+      "layer": 1,
+      "module": "model.layers.1.mlp.down_proj",
+      "row": 2070,
+      "col": 7310,
+      "weight_value": -0.29296875,
+      "input_spike": 838.0,
+      "output_spike": 248.375,
+      "spike_score": 480119240.20809394,
+      "input_ratio_over_median": 65185.90537657573,
+      "output_ratio_over_median": 7365.384241186327
+    },
+    {
+      "layer": 31,
+      "module": "model.layers.31.mlp.down_proj",
+      "row": 53,
+      "col": 2187,
+      "weight_value": 0.08837890625,
+      "input_spike": 602.5,
+      "output_spike": 60.78125,
+      "spike_score": 60440.360177895105,
+      "input_ratio_over_median": 1599.377792929025,
+      "output_ratio_over_median": 37.78992083365587
+    },
+    {
+      "layer": 19,
+      "module": "model.layers.19.mlp.down_proj",
+      "row": 2070,
+      "col": 5496,
+      "weight_value": -0.2138671875,
+      "input_spike": 32.125,
+      "output_spike": 16.890625,
+      "spike_score": 17832.91395044786,
+      "input_ratio_over_median": 171.66861444025253,
+      "output_ratio_over_median": 103.87987349111168
+    },
+    {
+      "layer": 0,
+      "module": "model.layers.0.mlp.down_proj",
+      "row": 3878,
+      "col": 2354,
+      "weight_value": -0.04150390625,
+      "input_spike": 3.716796875,
+      "output_spike": 0.184326171875,
+      "spike_score": 13910.310539957469,
+      "input_ratio_over_median": 614.3344196463928,
+      "output_ratio_over_median": 22.642896271324272
+    },
+    {
+      "layer": 30,
+      "module": "model.layers.30.mlp.down_proj",
+      "row": 2070,
+      "col": 630,
+      "weight_value": 0.00494384765625,
+      "input_spike": 59.4375,
+      "output_spike": 17.09375,
+      "spike_score": 10460.121620489712,
+      "input_ratio_over_median": 167.3237066298426,
+      "output_ratio_over_median": 62.51428342804906
+    },
+    {
+      "layer": 8,
+      "module": "model.layers.8.mlp.down_proj",
+      "row": 2070,
+      "col": 10855,
+      "weight_value": 0.1923828125,
+      "input_spike": 5.15234375,
+      "output_spike": 2.63671875,
+      "spike_score": 6554.693960139945,
+      "input_ratio_over_median": 84.9682798981349,
+      "output_ratio_over_median": 77.14283457306783
+    }
+  ]
+}

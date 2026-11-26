@@ -1,0 +1,170 @@
+================================================================================
+            RUNNING REMOTE GPU BENCHMARK SUITE
+================================================================================
+
+==========================================
+Loading Model: mistral-7b (mistralai/Mistral-7B-Instruct-v0.1) | Method: GPTQ
+==========================================
+Device Map: balanced across 2 CUDA GPU(s)
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795641826.975187     184 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching 2 files:  50%|█████     | 1/2 [01:02<01:02, 62.56s/it]
+Fetching 2 files: 100%|██████████| 2/2 [01:02<00:00, 31.28s/it]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:13<00:13, 13.17s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:30<00:00, 15.77s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:30<00:00, 15.38s/it]
+Loading SST-2 validation split (evaluating 50 samples, logit scoring)...
+  [SST-2 20/50] Current Acc: 100.0%
+  [SST-2 40/50] Current Acc: 97.5%
+  [SST-2 50/50] Current Acc: 96.0%
+  [FP16 MATCHED] Recorded mistral-7b -> sst2: 96.00
+Loading GSM8K test split (evaluating 50 samples, 4-shot)...
+  [GSM8K 1/50] Pred: 18 | Gold: 18 | Acc: 100.0% | Sample: 'Janet’s ducks lay 16 eggs per day. She eats 3 for breakfast,'
+  [GSM8K 2/50] Pred: 4 | Gold: 3 | Acc: 50.0% | Sample: 'It takes 2 bolts of blue fiber and half that much white fibe'
+  [GSM8K 3/50] Pred: 50000 | Gold: 70000 | Acc: 33.3%
+  [GSM8K 4/50] Pred: 540 | Gold: 540 | Acc: 50.0%
+  [GSM8K 5/50] Pred: 40 | Gold: 20 | Acc: 40.0%
+  [GSM8K 6/50] Pred: 0 | Gold: 64 | Acc: 33.3%
+  [GSM8K 7/50] Pred: 108 | Gold: 260 | Acc: 28.6%
+  [GSM8K 8/50] Pred: 200 | Gold: 160 | Acc: 25.0%
+  [GSM8K 9/50] Pred: 315 | Gold: 45 | Acc: 22.2%
+  [GSM8K 10/50] Pred: 412 | Gold: 460 | Acc: 20.0%
+  [GSM8K 11/50] Pred: 366 | Gold: 366 | Acc: 27.3%
+  [GSM8K 12/50] Pred: 1088 | Gold: 694 | Acc: 25.0%
+  [GSM8K 13/50] Pred: 3 | Gold: 13 | Acc: 23.1%
+  [GSM8K 14/50] Pred: 5 | Gold: 18 | Acc: 21.4%
+  [GSM8K 15/50] Pred: 20 | Gold: 60 | Acc: 20.0%
+  [GSM8K 16/50] Pred: 2.5 | Gold: 125 | Acc: 18.8%
+  [GSM8K 17/50] Pred: 80 | Gold: 230 | Acc: 17.6%
+  [GSM8K 18/50] Pred: 50000 | Gold: 57500 | Acc: 16.7%
+  [GSM8K 19/50] Pred: 13028672 | Gold: 7 | Acc: 15.8%
+  [GSM8K 20/50] Pred: 6 | Gold: 6 | Acc: 20.0%
+  [GSM8K 21/50] Pred: 29.4 | Gold: 15 | Acc: 19.0%
+  [GSM8K 22/50] Pred: 8 | Gold: 14 | Acc: 18.2%
+  [GSM8K 23/50] Pred: 7 | Gold: 7 | Acc: 21.7%
+  [GSM8K 24/50] Pred: 8 | Gold: 8 | Acc: 25.0%
+  [GSM8K 25/50] Pred: 26 | Gold: 26 | Acc: 28.0%
+  [GSM8K 26/50] Pred: 3 | Gold: 2 | Acc: 26.9%
+  [GSM8K 27/50] Pred: 210 | Gold: 243 | Acc: 25.9%
+  [GSM8K 28/50] Pred: 16 | Gold: 16 | Acc: 28.6%
+  [GSM8K 29/50] Pred: 20 | Gold: 25 | Acc: 27.6%
+  [GSM8K 30/50] Pred: 105 | Gold: 104 | Acc: 26.7%
+  [GSM8K 31/50] Pred: 21 | Gold: 109 | Acc: 25.8%
+  [GSM8K 32/50] Pred: 35 | Gold: 80 | Acc: 25.0%
+  [GSM8K 33/50] Pred: 35 | Gold: 35 | Acc: 27.3%
+  [GSM8K 34/50] Pred: 60 | Gold: 70 | Acc: 26.5%
+  [GSM8K 35/50] Pred: 43 | Gold: 23 | Acc: 25.7%
+  [GSM8K 36/50] Pred: 5 | Gold: 9 | Acc: 25.0%
+  [GSM8K 37/50] Pred: 37.5 | Gold: 75 | Acc: 24.3%
+  [GSM8K 38/50] Pred: 40 | Gold: 2 | Acc: 23.7%
+  [GSM8K 39/50] Pred: 10 | Gold: 10 | Acc: 25.6%
+  [GSM8K 40/50] Pred: 54 | Gold: 18 | Acc: 25.0%
+  [GSM8K 41/50] Pred: 8 | Gold: 8 | Acc: 26.8%
+  [GSM8K 42/50] Pred: 200 | Gold: 200 | Acc: 28.6%
+  [GSM8K 43/50] Pred: 26 | Gold: 26 | Acc: 30.2%
+  [GSM8K 44/50] Pred: 240 | Gold: 48 | Acc: 29.5%
+  [GSM8K 45/50] Pred: 30 | Gold: 20 | Acc: 28.9%
+  [GSM8K 46/50] Pred: 44 | Gold: 104 | Acc: 28.3%
+  [GSM8K 47/50] Pred: 163 | Gold: 163 | Acc: 29.8%
+  [GSM8K 48/50] Pred: 100 | Gold: 800 | Acc: 29.2%
+  [GSM8K 49/50] Pred: 2 | Gold: 8 | Acc: 28.6%
+  [GSM8K 50/50] Pred: 30 | Gold: 30 | Acc: 30.0%
+  [FP16 MATCHED] Recorded mistral-7b -> gsm8k: 30.00
+Super Weights for mistral-7b: [{'layer': 1, 'module': 'model.layers.1.mlp.down_proj', 'row': 2070, 'col': 7310, 'weight_value': -0.29296875, 'input_spike': 838.0, 'output_spike': 248.375, 'spike_score': 480119240.20809394, 'input_ratio_over_median': 65185.90537657573, 'output_ratio_over_median': 7365.384241186327}, {'layer': 31, 'module': 'model.layers.31.mlp.down_proj', 'row': 53, 'col': 2187, 'weight_value': 0.08837890625, 'input_spike': 602.5, 'output_spike': 60.78125, 'spike_score': 60440.360177895105, 'input_ratio_over_median': 1599.377792929025, 'output_ratio_over_median': 37.78992083365587}, {'layer': 19, 'module': 'model.layers.19.mlp.down_proj', 'row': 2070, 'col': 5496, 'weight_value': -0.2138671875, 'input_spike': 32.125, 'output_spike': 16.890625, 'spike_score': 17832.91395044786, 'input_ratio_over_median': 171.66861444025253, 'output_ratio_over_median': 103.87987349111168}, {'layer': 0, 'module': 'model.layers.0.mlp.down_proj', 'row': 3878, 'col': 2354, 'weight_value': -0.04150390625, 'input_spike': 3.716796875, 'output_spike': 0.184326171875, 'spike_score': 13910.310539957469, 'input_ratio_over_median': 614.3344196463928, 'output_ratio_over_median': 22.642896271324272}, {'layer': 30, 'module': 'model.layers.30.mlp.down_proj', 'row': 2070, 'col': 630, 'weight_value': 0.00494384765625, 'input_spike': 59.4375, 'output_spike': 17.09375, 'spike_score': 10460.121620489712, 'input_ratio_over_median': 167.3237066298426, 'output_ratio_over_median': 62.51428342804906}, {'layer': 8, 'module': 'model.layers.8.mlp.down_proj', 'row': 2070, 'col': 10855, 'weight_value': 0.1923828125, 'input_spike': 5.15234375, 'output_spike': 2.63671875, 'spike_score': 6554.693960139945, 'input_ratio_over_median': 84.9682798981349, 'output_ratio_over_median': 77.14283457306783}]
+Running sequential GPTQ Hessian quantization + Super-Weight preservation...
+  [GPTQ Layer 01/32] 7 projs (cuda:0) in 12.6s
+  [GPTQ Layer 02/32] 7 projs (cuda:0) in 12.2s
+  [GPTQ Layer 03/32] 7 projs (cuda:0) in 12.2s
+  [GPTQ Layer 04/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 05/32] 7 projs (cuda:0) in 12.2s
+  [GPTQ Layer 06/32] 7 projs (cuda:0) in 12.2s
+  [GPTQ Layer 07/32] 7 projs (cuda:0) in 12.1s
+  [GPTQ Layer 08/32] 7 projs (cuda:0) in 12.1s
+  [GPTQ Layer 09/32] 7 projs (cuda:0) in 12.3s
+  [GPTQ Layer 10/32] 7 projs (cuda:0) in 12.2s
+  [GPTQ Layer 11/32] 7 projs (cuda:0) in 12.1s
+  [GPTQ Layer 12/32] 7 projs (cuda:0) in 12.2s
+  [GPTQ Layer 13/32] 7 projs (cuda:0) in 12.1s
+  [GPTQ Layer 14/32] 7 projs (cuda:0) in 12.2s
+  [GPTQ Layer 15/32] 7 projs (cuda:0) in 12.1s
+  [GPTQ Layer 16/32] 7 projs (cuda:0) in 12.1s
+  [GPTQ Layer 17/32] 7 projs (cuda:1) in 11.9s
+  [GPTQ Layer 18/32] 7 projs (cuda:1) in 12.0s
+  [GPTQ Layer 19/32] 7 projs (cuda:1) in 12.1s
+  [GPTQ Layer 20/32] 7 projs (cuda:1) in 12.2s
+  [GPTQ Layer 21/32] 7 projs (cuda:1) in 12.3s
+  [GPTQ Layer 22/32] 7 projs (cuda:1) in 12.4s
+  [GPTQ Layer 23/32] 7 projs (cuda:1) in 12.4s
+  [GPTQ Layer 24/32] 7 projs (cuda:1) in 12.5s
+  [GPTQ Layer 25/32] 7 projs (cuda:1) in 12.7s
+  [GPTQ Layer 26/32] 7 projs (cuda:1) in 12.6s
+  [GPTQ Layer 27/32] 7 projs (cuda:1) in 12.5s
+  [GPTQ Layer 28/32] 7 projs (cuda:1) in 12.5s
+  [GPTQ Layer 29/32] 7 projs (cuda:1) in 12.4s
+  [GPTQ Layer 30/32] 7 projs (cuda:1) in 12.6s
+  [GPTQ Layer 31/32] 7 projs (cuda:1) in 12.4s
+  [GPTQ Layer 32/32] 7 projs (cuda:1) in 12.5s
+Running live evaluation: mistral-7b -> sst2...
+Loading SST-2 validation split (evaluating 50 samples, logit scoring)...
+  [SST-2 20/50] Current Acc: 90.0%
+  [SST-2 40/50] Current Acc: 87.5%
+  [SST-2 50/50] Current Acc: 88.0%
+  [CHECKPOINT] Saved mistral-7b -> sst2 (Packed: 4.354 GB, 4.81 b/w)
+Running live evaluation: mistral-7b -> gsm8k...
+Loading GSM8K test split (evaluating 50 samples, 4-shot)...
+  [GSM8K 1/50] Pred: 18 | Gold: 18 | Acc: 100.0% | Sample: 'Janet’s ducks lay 16 eggs per day. She eats 3 for breakfast,'
+  [GSM8K 2/50] Pred: 4.5 | Gold: 3 | Acc: 50.0% | Sample: 'A robe takes 2 bolts of blue fiber and half that much white '
+  [GSM8K 3/50] Pred: 50000 | Gold: 70000 | Acc: 33.3%
+  [GSM8K 4/50] Pred: 540 | Gold: 540 | Acc: 50.0%
+  [GSM8K 5/50] Pred: 60 | Gold: 20 | Acc: 40.0%
+  [GSM8K 6/50] Pred: 3 | Gold: 64 | Acc: 33.3%
+  [GSM8K 7/50] Pred: 108 | Gold: 260 | Acc: 28.6%
+  [GSM8K 8/50] Pred: 120 | Gold: 160 | Acc: 25.0%
+  [GSM8K 9/50] Pred: 315 | Gold: 45 | Acc: 22.2%
+  [GSM8K 10/50] Pred: 412 | Gold: 460 | Acc: 20.0%
+  [GSM8K 11/50] Pred: 366 | Gold: 366 | Acc: 27.3%
+  [GSM8K 12/50] Pred: 236 | Gold: 694 | Acc: 25.0%
+  [GSM8K 13/50] Pred: 12 | Gold: 13 | Acc: 23.1%
+  [GSM8K 14/50] Pred: 3 | Gold: 18 | Acc: 21.4%
+  [GSM8K 15/50] Pred: 20 | Gold: 60 | Acc: 20.0%
+  [GSM8K 16/50] Pred: 125 | Gold: 125 | Acc: 25.0%
+  [GSM8K 17/50] Pred: 80 | Gold: 230 | Acc: 23.5%
+  [GSM8K 18/50] Pred: 57500 | Gold: 57500 | Acc: 27.8%
+  [GSM8K 19/50] Pred: 6 | Gold: 7 | Acc: 26.3%
+  [GSM8K 20/50] Pred: 2 | Gold: 6 | Acc: 25.0%
+  [GSM8K 21/50] Pred: 6 | Gold: 15 | Acc: 23.8%
+  [GSM8K 22/50] Pred: 8 | Gold: 14 | Acc: 22.7%
+  [GSM8K 23/50] Pred: 7 | Gold: 7 | Acc: 26.1%
+  [GSM8K 24/50] Pred: 8 | Gold: 8 | Acc: 29.2%
+  [GSM8K 25/50] Pred: 26 | Gold: 26 | Acc: 32.0%
+  [GSM8K 26/50] Pred: 5 | Gold: 2 | Acc: 30.8%
+  [GSM8K 27/50] Pred: 210 | Gold: 243 | Acc: 29.6%
+  [GSM8K 28/50] Pred: 233.33 | Gold: 16 | Acc: 28.6%
+  [GSM8K 29/50] Pred: 20 | Gold: 25 | Acc: 27.6%
+  [GSM8K 30/50] Pred: 105 | Gold: 104 | Acc: 26.7%
+  [GSM8K 31/50] Pred: 130 | Gold: 109 | Acc: 25.8%
+  [GSM8K 32/50] Pred: 35 | Gold: 80 | Acc: 25.0%
+  [GSM8K 33/50] Pred: 35 | Gold: 35 | Acc: 27.3%
+  [GSM8K 34/50] Pred: 60 | Gold: 70 | Acc: 26.5%
+  [GSM8K 35/50] Pred: 23 | Gold: 23 | Acc: 28.6%
+  [GSM8K 36/50] Pred: 5 | Gold: 9 | Acc: 27.8%
+  [GSM8K 37/50] Pred: 37.5 | Gold: 75 | Acc: 27.0%
+  [GSM8K 38/50] Pred: 40 | Gold: 2 | Acc: 26.3%
+  [GSM8K 39/50] Pred: 10 | Gold: 10 | Acc: 28.2%
+  [GSM8K 40/50] Pred: 12.5 | Gold: 18 | Acc: 27.5%
+  [GSM8K 41/50] Pred: 8 | Gold: 8 | Acc: 29.3%
+  [GSM8K 42/50] Pred: 200 | Gold: 200 | Acc: 31.0%
+  [GSM8K 43/50] Pred: 26 | Gold: 26 | Acc: 32.6%
+  [GSM8K 44/50] Pred: 0.8 | Gold: 48 | Acc: 31.8%
+  [GSM8K 45/50] Pred: 40 | Gold: 20 | Acc: 31.1%
+  [GSM8K 46/50] Pred: 44 | Gold: 104 | Acc: 30.4%
+  [GSM8K 47/50] Pred: 197 | Gold: 163 | Acc: 29.8%
+  [GSM8K 48/50] Pred: 7 | Gold: 800 | Acc: 29.2%
+  [GSM8K 49/50] Pred: 2 | Gold: 8 | Acc: 28.6%
+  [GSM8K 50/50] Pred: 30 | Gold: 30 | Acc: 30.0%
+  [CHECKPOINT] Saved mistral-7b -> gsm8k (Packed: 4.354 GB, 4.81 b/w)
