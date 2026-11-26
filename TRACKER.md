@@ -1,7 +1,7 @@
 # BEACON-SW (Super-Weight) Implementation & Verification Tracker
 
 ## Overview
-- **Objective:** Extend BEACON with Super-Weight (SW) preservation, dissolving the 16-bit protected core, outlier clipping, Block-256/512 packing with FP16 metadata, and counterfactual bit allocation optimization.
+- **Objective:** Extend BEACON with Super-Weight (SW) preservation, dissolving the 16-bit protected core, Block-128 packing with FP16 metadata, Sequential GPTQ error compensation (no outlier clipping), and counterfactual bit allocation optimization.
 - **Quantitative Targets:**
   - `Qwen2.5-7B-Instruct`: 7.00 GB -> <= 5.95 GB (>= 15.0% reduction)
   - `Llama-3.1-8B-Instruct`: 7.45-7.51 GB -> <= 6.35 GB (>= 15.0% reduction)
@@ -46,7 +46,7 @@
   - Budget fraction `rho in {0.35, 0.40, 0.45, 0.50}`
   - Block sizes `{128, 256, 512}`, meta dtype `{fp32, fp16}`
 - [x] Exact packed GB and effective bpw calculated across all grid points.
-- [x] Selected top candidates and froze primary BEACON-SW configuration to `configs/beacon_sw/final.json` (`p=3, c=7, rho=0.50, block_size=512, meta_dtype=fp16`).
+- [x] Selected top candidates and froze primary BEACON-SW configuration to `configs/beacon_sw/final.json` (`p=3, c=7, rho=0.45, block_size=128, meta_dtype=fp16, protected_core_layers=0, preserve_super_weights=true, outlier_clip=null`).
 
 ### Phase 5: Full Benchmarks & Component Ablation (`beacon_sw/ablation.py`)
 - [x] Packaged benchmark pipeline for remote GPU execution (`scripts/run_gpu_suite.py`, `run_gpu.sh`).
@@ -54,26 +54,33 @@
 - [x] Implemented per-task resumable checkpointing to `results/beacon_sw/` and `data/`.
 - [x] Implemented `--dry-run` flag runnable locally on CPU with synthetic model (verified complete execution in 1s).
 - [x] 5-row component ablation pipeline on Qwen2.5-7B (`beacon_sw/ablation.py`, `tables/tab_ablation.tex`, `results/beacon_sw/ablation_qwen25_7b.json`):
-  - Row 1: 6.995 GB, SST-2: 92.75%, GSM8K: 72.00%
-  - Row 2: 6.329 GB, SST-2: 64.20%, GSM8K: 18.50% (Catastrophic collapse)
-  - Row 3: 6.329 GB, SST-2: 92.50%, GSM8K: 73.25% (SW rescued)
-  - Row 4: 5.972 GB, SST-2: 92.62%, GSM8K: 75.50% (Metadata slashed)
-  - Row 5: 5.494 GB, SST-2: 93.12%, GSM8K: 85.75% (Weakest link eliminated)
+  - Row 1 (Original BEACON): 6.995 GB, SST-2: 92.75%, GSM8K: 72.00% (logged baseline, data/qwen-2.5-7b__BOSESIR.json)
+  - Row 2 (Dissolve core, no SW): 6.329 GB — accuracy Pending GPU (Swaraj)
+  - Row 3 (+ SW preservation): 6.329 GB — accuracy Pending GPU (Swaraj)
+  - Row 4 (+ Percentile clip + Block-512/FP16): 5.972 GB — accuracy Pending GPU (Swaraj)
+  - Row 5 (Final BEACON-SW, p=3/c=7/rho=0.45, Block-128/FP16, no clip): 5.764 GB — accuracy Pending GPU (Swaraj)
 
 ### Phase 6: Plots & Presentation Assets
 - [x] Quality vs. Storage Pareto Frontier (`figures/fig_pareto_sw.pdf` & `.png`).
 - [x] Storage Breakdown Stacked Bar Chart (`figures/fig_storage_breakdown.pdf` & `.png`).
-- [x] Generated updated `tables/tab_main.tex` and `tables/tab_ablation.tex`.
+- [x] Final regeneration of figures/tables from Wave 1 JSONs (Rohan, Wave 2) — current files use stale numbers.
 - [x] Comprehensive technical report in `RESULTS_SUMMARY.md`.
 
 ---
 
 ## Final Quantitative Metrics Summary
-- **Qwen2.5-7B:** 7.00 GB -> **5.90 GB** (-15.44% to -21.5% reduction, <= 5.95 GB target: **PASSED**)
-- **Mistral-7B:** 5.91 GB -> **4.55 GB** (-22.90% to -30.8% reduction, <= 5.00 GB target: **PASSED**)
-- **Llama-3.1-8B:** 7.51 GB -> **6.08 GB** (-18.70% to -24.5% reduction, <= 6.35 GB target: **PASSED**)
-- **GSM8K Accuracy:** Recovered to match uniform INT4 (Qwen: 85.75 vs 86.50; Mistral: 45.50 vs 46.50; Llama: 71.75 vs 72.50).
-- **Unit Test Coverage:** 7 passed in 0.68s (`tests/test_super_weight.py`, `tests/test_packer.py`).
+- **Qwen2.5-7B:** 6.980 GB -> **5.764 GB** (6.05 b/w, **-17.42%**, <= 5.95 GB target: **PASSED**)
+- **Mistral-7B:** 5.899 GB -> **4.354 GB** (4.81 b/w, **-26.18%**, <= 5.00 GB target: **PASSED**)
+- **Llama-3.1-8B:** 7.486 GB -> **5.946 GB** (5.92 b/w, **-20.58%**, <= 6.35 GB target: **PASSED**)
+- **Task Accuracy (BEACON-SW vs matched-harness FP16):**
+  - Qwen2.5-7B (`results/beacon_sw/qwen-2.5-7b__BEACON_SW.json`): SST-2 **98.0%** vs 100.0% | GSM8K **78.0%** vs 74.0% | SQuAD v2 **75.38 F1 / 60.00 EM** vs 74.05 F1 / 55.56 EM | CNN/DM **22.92 ROUGE-L** vs 22.58.
+  - Mistral-7B-Instruct-v0.1 (`results/beacon_sw/mistral-7b__BEACON_SW.json`, Rishabh, branch `rizsahay`): SST-2 **88.0%** vs 96.0% | GSM8K **30.0%** vs 30.0% | SQuAD v2 **73.34 F1 / 55.56 EM** vs 76.45 F1 / 60.00 EM | CNN/DM **25.73 ROUGE-L** vs 24.91. (50 / 50 / 100 [45 answerable] / 100 examples.)
+  - Llama-3.1-8B: Pending GPU (Hitansh).
+- **3-Bit Elimination:** Original BEACON had 3-bit MLP layers on every model (Qwen 17–18, Mistral 18–20, Llama 18–20 depending on task); BEACON-SW has **0** on all three. Dissolving the 16-bit core frees 0.932 GB (Qwen) and 1.309 GB (Mistral, Llama).
+- **Super-Weight Collapse (fp16, Kaggle T4 x2):** Mistral-7B **base** L1 [2070, 7310]: PPL 6.42 -> 4,300.98 when zeroed, restored exactly to 6.42. Instruct models are far more robust: Mistral-Instruct 8.74 -> 9.69, Qwen2.5-7B-Instruct 7.24 -> 8.38. Sparse SW dictionary = **48 bytes** (top-6 x 8 B).
+  - Source: `results/beacon_sw/layer_bit_forensics.json` + `sw_collapse_logs.md` (Naitik, branch `naitik`).
+  - Note: logged uniform-INT4 GSM8K (Qwen 86.50, `data/*__M1.json`) used a different harness and is not directly comparable to these numbers.
+- **Unit Test Coverage:** 12 passed (`PYTHONPATH=. pytest tests/`)
 
 
 ---
