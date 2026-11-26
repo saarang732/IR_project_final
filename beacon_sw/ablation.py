@@ -5,7 +5,7 @@ Row 1: Original BEACON (p=2, c=7, 16-bit core, block-128 FP32)
 Row 2: Dissolve 16-bit core without Super Weight preservation (verifying collapse)
 Row 3: Row 2 + Super Weight FP16 preservation
 Row 4: Row 3 + Outlier Clipping + Block-512 / FP16 metadata
-Row 5: Row 4 + Floor p=3, Ceiling c=5 (Final BEACON-SW)
+Row 5: Row 3 + Floor p=3, rho=0.45, FP16 meta, no clipping, GPTQ (Final BEACON-SW)
 """
 
 import json
@@ -105,7 +105,9 @@ ABLATION_DEFINITIONS = [
 def compute_ablation_storage(model_key: str = "qwen-2.5-7b") -> List[Dict[str, Any]]:
     """Calculates exact packed buffer bytes for all 5 ablation rows."""
     au = load(model_key, "BOSESIR", audit=True)
-    t = "gsm8k"
+    # Must match scripts/run_gpu_suite.py::solve_layer_bits, which allocates the bits that are
+    # actually quantized + evaluated in the GPU ablation from the SST-2 energies.
+    t = "sst2"
     pl = au["bosesir"][t]["per_layer"]
     L = len(pl)
     E_all = np.array([r["energy_E_l"] for r in pl], float)
@@ -129,6 +131,12 @@ def compute_ablation_storage(model_key: str = "qwen-2.5-7b") -> List[Dict[str, A
         q = np.clip(np.round(n), p_floor, c_cap).astype(int)
 
         assigned = {}
+        if item["row_id"] == 1:
+            # Row 1 is the logged Original BEACON run: use its exact logged per-projection bits.
+            for r in pl:
+                for full_name, bits in r["assigned_bits_per_proj"].items():
+                    assigned[(r["layer_idx"], full_name.split(".")[-1])] = int(bits)
+            q = []
         for l_idx, qi in enumerate(q):
             if l_idx < core_layers:
                 mlp_b = 16
@@ -147,7 +155,7 @@ def compute_ablation_storage(model_key: str = "qwen-2.5-7b") -> List[Dict[str, A
             block_size=b_size,
             meta_dtype=m_dtype,
             protected_core_layers=core_layers,
-            preserved_super_weights_count=2 if preserve_sw else 0
+            preserved_super_weights_count=6 if preserve_sw else 0  # top_k=6 -> 48 bytes
         )
 
         row_res = dict(item)
@@ -255,13 +263,42 @@ def generate_ablation_tables(ablation_data: List[Dict[str, Any]]) -> Tuple[str, 
     return "\n".join(md_lines), "\n".join(latex_lines)
 
 
+def generate_ablation_poster_table(md_table: str) -> str:
+    """Compact A0-poster variant of the ablation table (same values, fewer columns).
+    Built from the Markdown table so every value is identical to tab_ablation.tex."""
+    lines = [
+        r"\begin{tabular}{@{}c l c c c r r r r@{}}",
+        r"\toprule",
+        r"Row & Configuration & Core & SW & Block & GB & \%Red. & SST-2 & GSM8K \\",
+        r"\midrule",
+    ]
+    for ln in md_table.splitlines()[2:]:
+        c = [x.strip() for x in ln.strip().strip("|").split("|")]
+        rid, name, core, sw, blk, _pc, gb, pct, _bpw, sst, gsm = c[:11]
+        core = "16-bit" if core.startswith("16") else "0"
+        row = f"{rid} & {name} & {core} & {sw} & {blk} & {gb} & {pct.replace('%', chr(92) + '%')} & {sst} & {gsm} \\\\"
+        lines.append((r"\rowcolor{beaconbg}" if rid == "5" else "") + row)
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines)
+
+
 def export_ablation_results():
     rows = compute_ablation_storage("qwen-2.5-7b")
+    # Preserve real GPU-measured metrics from any existing checkpoint (never drop or invent them).
+    ckpt = "results/beacon_sw/ablation_qwen25_7b.json"
+    if os.path.exists(ckpt):
+        with open(ckpt) as f:
+            prev = {r["row_id"]: r for r in json.load(f)}
+        for r in rows:
+            if "measured_metrics" in prev.get(r["row_id"], {}):
+                r["measured_metrics"] = prev[r["row_id"]]["measured_metrics"]
     md_table, latex_table = generate_ablation_tables(rows)
 
     os.makedirs("tables", exist_ok=True)
     with open("tables/tab_ablation.tex", "w") as f:
         f.write(latex_table + "\n")
+    with open("tables/tab_ablation_poster.tex", "w") as f:
+        f.write(generate_ablation_poster_table(md_table) + "\n")
 
     os.makedirs("results/beacon_sw", exist_ok=True)
     with open("results/beacon_sw/ablation_qwen25_7b.json", "w") as f:
