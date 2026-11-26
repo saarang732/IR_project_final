@@ -70,11 +70,15 @@
 
 ## Final Quantitative Metrics Summary
 - **Qwen2.5-7B:** 6.980 GB -> **5.764 GB** (6.05 b/w, **-17.42%**, <= 5.95 GB target: **PASSED**)
-- **Mistral-7B:** 5.899 GB -> **4.375 GB** (4.83 b/w, **-25.84%**, <= 5.00 GB target: **PASSED**)
+- **Mistral-7B:** 5.899 GB -> **4.354 GB** (4.81 b/w, **-26.18%**, <= 5.00 GB target: **PASSED**)
 - **Llama-3.1-8B:** 7.486 GB -> **5.946 GB** (5.92 b/w, **-20.58%**, <= 6.35 GB target: **PASSED**)
 - **Task Accuracy (BEACON-SW vs matched-harness FP16):**
   - Qwen2.5-7B (`results/beacon_sw/qwen-2.5-7b__BEACON_SW.json`): SST-2 **98.0%** vs 100.0% | GSM8K **78.0%** vs 74.0% | SQuAD v2 **75.38 F1 / 60.00 EM** vs 74.05 F1 / 55.56 EM | CNN/DM **22.92 ROUGE-L** vs 22.58.
-  - Mistral-7B: Pending GPU (Rishabh). Llama-3.1-8B: Pending GPU (Hitansh).
+  - Mistral-7B-Instruct-v0.1 (`results/beacon_sw/mistral-7b__BEACON_SW.json`, Rishabh, branch `rizsahay`): SST-2 **88.0%** vs 96.0% | GSM8K **30.0%** vs 30.0% | SQuAD v2 **73.34 F1 / 55.56 EM** vs 76.45 F1 / 60.00 EM | CNN/DM **25.73 ROUGE-L** vs 24.91. (50 / 50 / 100 [45 answerable] / 100 examples.)
+  - Llama-3.1-8B: Pending GPU (Hitansh).
+- **3-Bit Elimination:** Original BEACON had 3-bit MLP layers on every model (Qwen 17–18, Mistral 18–20, Llama 18–20 depending on task); BEACON-SW has **0** on all three. Dissolving the 16-bit core frees 0.932 GB (Qwen) and 1.309 GB (Mistral, Llama).
+- **Super-Weight Collapse (fp16, Kaggle T4 x2):** Mistral-7B **base** L1 [2070, 7310]: PPL 6.42 -> 4,300.98 when zeroed, restored exactly to 6.42. Instruct models are far more robust: Mistral-Instruct 8.74 -> 9.69, Qwen2.5-7B-Instruct 7.24 -> 8.38. Sparse SW dictionary = **48 bytes** (top-6 x 8 B).
+  - Source: `results/beacon_sw/layer_bit_forensics.json` + `sw_collapse_logs.md` (Naitik, branch `naitik`).
   - Note: logged uniform-INT4 GSM8K (Qwen 86.50, `data/*__M1.json`) used a different harness and is not directly comparable to these numbers.
 - **Unit Test Coverage:** 12 passed (`PYTHONPATH=. pytest tests/`)
 
