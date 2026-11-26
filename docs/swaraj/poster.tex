@@ -147,6 +147,13 @@ Llama-3.1-8B & 7.486\,GB & \textbf{5.946\,GB} & \textbf{$-$20.58\%} \\
 Exact packed bytes from \texttt{audit\_packed\_storage()}. Original BEACON averaged over its four logged tasks.
 }
 
+% Block 8 sits in column 2 (not 3 as in POSTER_PLAN): column 3 overflows A0 with blocks 6+7+8.
+\block{\bt{8. Takeaways \& Future Work} \hfill {\fontsize{30}{36}\selectfont (Saarang)}}{
+\slot{Saarang (Day 1--2)}{Conclusions box.\\
+\textbf{Adaptive Weight Decay} (Apple ML Research) is a \emph{training-time} $\ell_2$ method:
+cite as related/future work only. BEACON-SW is 100\% PTQ.}
+}
+
 % =============================== COLUMN 3 ====================================
 \column{0.34}
 \block{\bt{6. Pareto Frontier \& Main Table} \hfill {\fontsize{30}{36}\selectfont (Saarang)}}{
@@ -161,17 +168,17 @@ Preview figure; Rohan regenerates the final version on Day 3.
 \begin{center}\resizebox{\linewidth}{!}{\input{../../tables/tab_ablation_poster.tex}}\end{center}
 \vspace{0.3em}
 
-Storage: exact packed bytes from \texttt{audit\_packed\_storage()}. Row 1: logged Original BEACON SST-2/GSM8K runs (6.995\,GB), so \%Red.\ here is vs.\ 6.995\,GB; block 5 uses the four-task average (6.980\,GB).
-Rows 2--5: SST-2 + GSM8K from the GPU ablation run (50 samples per task); ``--'' = not yet run.
-Rows 2--4 use plain round-to-nearest (RTN) to isolate one change at a time; Row 5 uses GPTQ.
+Exact packed bytes; \%Red.\ vs.\ Row 1's logged 6.995\,GB (block 5: four-task average 6.980\,GB). 50 samples/task, so 1 question = 2 points; Row 1 is from an earlier harness. Rows 2--4: RTN; Row 5: GPTQ.
 
-\slot{Swaraj (after GPU run)}{\textbf{Causal takeaway:} write strictly from the measured Rows 2--5
-(core collapse $\to$ SW rescue $\to$ clip pitfall $\to$ final).}
-}
-\block{\bt{8. Takeaways \& Future Work} \hfill {\fontsize{30}{36}\selectfont (Saarang)}}{
-\slot{Saarang (Day 1--2)}{Conclusions box.\\
-\textbf{Adaptive Weight Decay} (Apple ML Research) is a \emph{training-time} $\ell_2$ method:
-cite as related/future work only. BEACON-SW is 100\% PTQ.}
+% Takeaway written strictly from results/beacon_sw/ablation_qwen25_7b.json (measured_metrics).
+\begin{center}\fcolorbox{beaconteal}{beaconbg}{\parbox{0.93\linewidth}{
+\textbf{\color{beaconteal}What the ablation shows}
+\begin{itemize}
+  \item \textbf{No core needed:} dissolving it does not break the model (Row 2: 96 / 76).
+  \item \textbf{SW preservation: no measurable change} on this Instruct model (Row 3: 96 / 72, within noise); 48 bytes of cheap insurance.
+  \item \textbf{Block-512 + clipping collapses it} (Row 4: SST-2 58\%, GSM8K 0\%) for only 0.36\,GB more savings.
+  \item \textbf{Final BEACON-SW: best accuracy at the smallest size} (Row 5: 98 / 78 at 5.764\,GB); several settings change at once, so this is the combined system.
+\end{itemize}}}\end{center}
 }
 \end{columns}
 \end{document}

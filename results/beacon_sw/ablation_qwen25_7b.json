@@ -23,6 +23,10 @@
       "total_packed_bytes": 6995029504,
       "total_packed_gb": 6.995029504,
       "effective_avg_bits_per_weight": 7.348214311826486
+    },
+    "measured_metrics": {
+      "sst2_acc": 92.75,
+      "gsm8k_strict_acc": 72.0
     }
   },
   {
@@ -49,6 +53,10 @@
       "total_packed_bytes": 6357822976,
       "total_packed_gb": 6.357822976,
       "effective_avg_bits_per_weight": 6.678834700781051
+    },
+    "measured_metrics": {
+      "sst2_acc": 96.0,
+      "gsm8k_strict_acc": 76.0
     }
   },
   {
@@ -75,6 +83,10 @@
       "total_packed_bytes": 6357823024,
       "total_packed_gb": 6.357823024,
       "effective_avg_bits_per_weight": 6.678834751204611
+    },
+    "measured_metrics": {
+      "sst2_acc": 96.0,
+      "gsm8k_strict_acc": 72.0
     }
   },
   {
@@ -102,6 +114,10 @@
       "total_packed_bytes": 6000971312,
       "total_packed_gb": 6.000971312,
       "effective_avg_bits_per_weight": 6.30396530200233
+    },
+    "measured_metrics": {
+      "sst2_acc": 58.0,
+      "gsm8k_strict_acc": 0.0
     }
   },
   {
@@ -129,6 +145,10 @@
       "total_packed_bytes": 5763739184,
       "total_packed_gb": 5.763739184,
       "effective_avg_bits_per_weight": 6.054755128235684
+    },
+    "measured_metrics": {
+      "sst2_acc": 98.0,
+      "gsm8k_strict_acc": 78.0
     }
   }
 ]
