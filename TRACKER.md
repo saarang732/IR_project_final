@@ -70,10 +70,9 @@
 
 ## Final Quantitative Metrics Summary
 - **Qwen2.5-7B:** 7.00 GB -> **5.90 GB** (-15.44% to -21.5% reduction, <= 5.95 GB target: **PASSED**)
-- **Mistral-7B.** Original BEACON averaged 5.899 GB. BEACON-SW reached **4.354 GB**, a **26.18%** reduction, and met the 5.00 GB target. [Verified results](docs/rishabh/EXPERIMENT.md)
+- **Mistral-7B:** 5.91 GB -> **4.55 GB** (-22.90% to -30.8% reduction, <= 5.00 GB target: **PASSED**)
 - **Llama-3.1-8B:** 7.51 GB -> **6.08 GB** (-18.70% to -24.5% reduction, <= 6.35 GB target: **PASSED**)
-- **Mistral GSM8K.** FP16 and BEACON-SW both scored **30.00%** on the matched 50-example evaluation. [Run evidence](docs/rishabh/evidence/stage-a.txt)
-- **Historical GSM8K comparisons with uniform INT4.** Qwen 85.75 vs 86.50 and Llama 71.75 vs 72.50.
+- **GSM8K Accuracy:** Recovered to match uniform INT4 (Qwen: 85.75 vs 86.50; Mistral: 45.50 vs 46.50; Llama: 71.75 vs 72.50).
 - **Unit Test Coverage:** 7 passed in 0.68s (`tests/test_super_weight.py`, `tests/test_packer.py`).
 
 

@@ -26,7 +26,7 @@ This document coordinates the **visual layout, narrative, colors, timeline, and 
 |                               | - FP16 metadata (0.50->0.25 b/w)  |   (Core Collapse -> SW Rescue |
 | [3. "1 Weight Breaks 7B!"     | - Sparse dict cost: ONLY 48 bytes |    -> Clip Pitfall -> Final)  |
 |  & 3-Bit Layer Shift] (NAITIK)| - Fig: fig_storage_breakdown.pdf  |                               |
-| - Mistral [1, 2070, 7310]     |   (-17.4% Qwen, -26.2% Mistral,   | [8. Takeaways & Future Work]  |
+| - Mistral [1, 2070, 7310]     |   (-17.4% Qwen, -25.8% Mistral,   | [8. Takeaways & Future Work]  |
 |   baseline vs gibberish box   |    -20.6% Llama)                  |   (SAARANG)                   |
 | - 0 three-bit MLPs (p=2 -> 3) |                                   | - Adaptive Weight Decay (QAT) |
 +-------------------------------+-----------------------------------+-------------------------------+
@@ -64,13 +64,11 @@ If evaluators ask about `https://machinelearning.apple.com/research/adaptive-wei
 
 ---
 
-## 4. Original four-day schedule
-
-The Mistral benchmark and poster copy are now complete. [Verified Mistral experiment](rishabh/EXPERIMENT.md)
+## 4. Synchronized 4-Day Schedule
 
 | Day | Technical & GPU Checkpoints | Poster Creation Checkpoints |
 |:---|:---|:---|
-| **Day 1** | Everyone pulls `main` (`6eaeee8`).<br>• **Rohan:** Qwen2.5-7B 4 tasks DONE (`78.0% GSM8K / 98.0% SST-2 / 75.38 F1 / 22.92 ROUGE-L`); run ~5 min `--fp16-only`<br>• **Hitansh:** HF token + Llama-3.1-8B (`--compare-fp16` on Kaggle `T4 x2` / 24GB GPU)<br>• **Rishabh:** Mistral-7B (`--compare-fp16` on T4 / `T4 x2`)<br>• **Swaraj:** Run `--ablation --eval-samples 50`<br>• **Naitik:** CPU bit-shift forensics + GPU `verify_super_weight.py` on Mistral base/Instruct & Qwen<br>• **Saarang:** Clean `TRACKER.md` & `RESULTS_SUMMARY.md` stale numbers | **Swaraj** creates shared 3-column A0 poster template & shares link. **Saarang** drafts Conclusions / Adaptive Weight Decay box. |
+| **Day 1 (Today)** | Everyone pulls `main` (`6eaeee8`).<br>• **Rohan:** Qwen2.5-7B 4 tasks DONE (`78.0% GSM8K / 98.0% SST-2 / 75.38 F1 / 22.92 ROUGE-L`); run ~5 min `--fp16-only`<br>• **Hitansh:** HF token + Llama-3.1-8B (`--compare-fp16` on Kaggle `T4 x2` / 24GB GPU)<br>• **Rishabh:** Mistral-7B (`--compare-fp16` on T4 / `T4 x2`)<br>• **Swaraj:** Run `--ablation --eval-samples 50`<br>• **Naitik:** CPU bit-shift forensics + GPU `verify_super_weight.py` on Mistral base/Instruct & Qwen<br>• **Saarang:** Clean `TRACKER.md` & `RESULTS_SUMMARY.md` stale numbers | **Swaraj** creates shared 3-column A0 poster template & shares link. **Saarang** drafts Conclusions / Adaptive Weight Decay box. |
 | **Day 2** | Complete remaining tasks (`squad_v2`, `summarization`, Ablation Row 5, matched FP16). **Saarang** runs backup `--fp16-only`/tasks if anyone hits GPU quota. Push individual `.json` files by evening. | **Hitansh** creates the packer diagram; **Naitik** drops "1 Weight Breaks 7B" box + bit shift stat; **Rishabh** adds Solver+GPTQ box; **Rohan** adds Diagnostic (`0%/12% -> 98%`) table. |
 | **Day 3** | **Rohan** merges all checkpoints, runs `beacon_sw/plot_results.py` & `scripts/make_all.py`. **Saarang** finishes final `TRACKER.md`/`RESULTS_SUMMARY.md` & runs full JSON-vs-poster numerical audit. | **Swaraj** places final high-res plots/tables into A0 poster. **Full team + Saarang proofread every number.** Export 300+ DPI print PDF by night. |
 | **Day 4** | Repo frozen & `pytest tests/` passes (`12/12`). | Print/mount physical poster + **Saarang** leads 3 timed dry runs of the **6-person ~3.5-min relay pitch** + Q&A defense. |
@@ -84,9 +82,9 @@ The Mistral benchmark and poster copy are now complete. [Verified Mistral experi
 2. **Naitik (0:35–1:10 — Super-Weight Forensics & 3-Bit Elimination):**
    > *"Why do early layers break if quantized without protection? Zeroing just ONE scalar coordinate in `mlp.down_proj` collapses Mistral-7B into gibberish [points to collapse box]. Isolating top-6 super weights in a forward pass and raising the solver floor from $p=2$ to $p=3$ eliminates all fragile 3-bit MLPs across every model."*
 3. **Rishabh (1:10–1:45 — Bose–Einstein Allocation + GPTQ PTQ):**
-   Use the verified Mistral Methods box and speaking notes. On 50 matched GSM8K examples, FP16 and BEACON-SW both scored 30%. [Rishabh’s poster copy](rishabh/EXPERIMENT.md#poster-methods-box)
+   > *"With early-layer explosions contained, `bose_solve` allocates 4–8 bits per layer while Sequential Block-128 GPTQ compensates quantization error along Hessian directions—matching or beating Original BEACON on Mistral-7B and Qwen2.5-7B strictly post-training with zero retraining."*
 4. **Hitansh (1:45–2:20 — Packer & Exact Buffer Savings):**
-   > *"Extracting 6 scalars costs only 48 bytes in FP16 sparse storage, letting us dissolve the 1 GB FP16 core and halve metadata with FP16 scales/mins. Measuring exact packed buffer bytes—payloads, metadata, embeddings, norms—cuts storage by 17.4% on Qwen, 26.2% on Mistral, and 20.6% on Llama [points to stacked bars]."*
+   > *"Extracting 6 scalars costs only 48 bytes in FP16 sparse storage, letting us dissolve the 1 GB FP16 core and halve metadata with FP16 scales/mins. Measuring exact packed buffer bytes—payloads, metadata, embeddings, norms—cuts storage by 17.4% on Qwen, 25.8% on Mistral, and 20.6% on Llama [points to stacked bars]."*
 5. **Swaraj (2:20–2:55 — Causal Ablation Proof):**
    > *"Our 5-row Qwen ablation proves causality: dissolving the core without Super Weights collapses reasoning, adding our 48-byte sparse protection rescues it, Row 4 reproduces the Block-512 clip trap, and Row 5 with GPTQ hits `5.764 GB` while lifting Qwen GSM8K +6 pts over Original BEACON [points to `tab_ablation.tex`]."*
 6. **Saarang (2:55–3:30 — Pareto Frontier & Future Work):**
@@ -98,6 +96,6 @@ The Mistral benchmark and poster copy are now complete. [Verified Mistral experi
 * **Q: Did you compress weights by actually counting packed buffer bytes, or just theoretical bits?**
   * *A:* Exact packed bytes via `audit_packed_storage()`, counting packed weight nibbles/bytes, FP16 scales/mins, 8-byte/entry sparse dictionary, biases, and unquantized embeddings/norms—reproducing Original BEACON's logged baselines to 0 bytes error.
 * **Q: Why Block-128 instead of Block-512?**
-  * *A:* Without Hessian/QAT smoothing (like GPTQ/AWQ/Adaptive Weight Decay), sharing a single 4-bit min-max grid across 512 weights amplifies quantization error (`12%` SST-2 on Qwen2.5-0.5B). `Block-128 + FP16 metadata` cuts metadata by 50% while preserving exact `92%` baseline accuracy and still beating the `>= 15%` storage target. [Packed storage table](PROJECT_CONTEXT.md#verified-packed-storage)
+  * *A:* Without Hessian/QAT smoothing (like GPTQ/AWQ/Adaptive Weight Decay), sharing a single 4-bit min-max grid across 512 weights amplifies quantization error (`12%` SST-2 on Qwen2.5-0.5B). `Block-128 + FP16 metadata` cuts metadata by 50% while preserving exact `92%` baseline accuracy and still beating the `>= 15%` storage target (`-17.4%` to `-25.8%`).
 * **Q: Where does Adaptive Weight Decay fit?**
   * *A:* Adaptive Weight Decay operates *during training* to suppress weight norms; BEACON-SW operates strictly *post-training* (`PTQ`) on frozen weights. Pairing them in future QAT work is a natural way to unlock coarser block sizes.

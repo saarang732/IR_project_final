@@ -72,11 +72,11 @@ IR-_BoseMem-Memory-Condensation/
 * Note: `p_floor=3` maps to **4-bit minimum** (`QUANTA_TO_BITS[3] = 4`), eliminating 3-bit MLPs that ruined GSM8K in original BEACON.
 * `top_k=6` super weights preserved in FP16 (`6 * 8 = 48 bytes` sparse footprint).
 
-### Verified packed storage
+### Verified Packed Buffer Storage (`beacon_sw/counterfactuals.py` & `packer.py`)
 | Model Key (`HF Repo`) | Original BEACON | Target | BEACON-SW Measured | % Saved |
 |:---|:---:|:---:|:---:|:---:|
 | `qwen-2.5-7b` (`Qwen/Qwen2.5-7B-Instruct`) | 6.980 GB | $\le 5.95\text{ GB}$ | **5.764 GB** (`6.05 b/w`) | **-17.42%** |
-| [`mistral-7b`](rishabh/EXPERIMENT.md) (`mistralai/Mistral-7B-Instruct-v0.1`) | 5.899 GB | $\le 5.00\text{ GB}$ | **4.354 GB** (`4.81 b/w`) | **-26.18%** |
+| `mistral-7b` (`mistralai/Mistral-7B-Instruct-v0.1`) | 5.899 GB | $\le 5.00\text{ GB}$ | **4.375 GB** (`4.83 b/w`) | **-25.84%** |
 | `llama-3_1-8b` (`meta-llama/Meta-Llama-3.1-8B-Instruct`) | 7.486 GB | $\le 6.35\text{ GB}$ | **5.946 GB** (`5.92 b/w`) | **-20.58%** |
 
 ---
@@ -130,7 +130,7 @@ To prevent merge conflicts across 6 teammates running GPUs and editing docs simu
 2. **Each person edits/writes ONLY their own checkpoint & deliverable files:**
    * **Rohan:** `results/beacon_sw/qwen-2.5-7b__BEACON_SW.json` & `data/qwen-2.5-7b__BEACON_SW.json` + final merge `figures/*` & `tables/tab_main.tex`
    * **Hitansh:** `results/beacon_sw/llama-3_1-8b__BEACON_SW.json` & `data/llama-3_1-8b__BEACON_SW.json` (+ `llama-3_1-8b` entry in `super_weights.json`)
-   * **Rishabh:** `results/beacon_sw/mistral-7b__BEACON_SW.json`, `data/mistral-7b__BEACON_SW.json` and the [Instruct coordinate handoff](rishabh/NAITIK_HANDOFF.md).
+   * **Rishabh:** `results/beacon_sw/mistral-7b__BEACON_SW.json` & `data/mistral-7b__BEACON_SW.json` (+ `mistral-7b` Instruct note in `super_weights.json`)
    * **Swaraj:** `results/beacon_sw/ablation_qwen25_7b.json` & `tables/tab_ablation.tex` (+ A0 poster layout/print template)
    * **Naitik:** `results/beacon_sw/sw_collapse_logs.md`, `results/beacon_sw/layer_bit_forensics.json`, `configs/beacon_sw/super_weights.json` (`qwen-2.5-7b` verified top-6 coords)
    * **Saarang:** `TRACKER.md`, `RESULTS_SUMMARY.md`, `results/beacon_sw/preprint_audit.md` (and agrees before acting as GPU backup!)

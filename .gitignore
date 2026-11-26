@@ -77,7 +77,3 @@ Thumbs.db
 *.swp
 *~
 *.bak
-
-# Local experiment files
-/.env
-/rishabh_work/

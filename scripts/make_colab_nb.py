@@ -348,14 +348,14 @@ def build_all_notebooks() -> Dict[str, List[Dict[str, Any]]]:
         *_common_setup_cells(
             "Track 3 (Rishabh): Mistral-7B-Instruct Benchmark & Bose-Einstein Method",
             [
-                "**Start here.** The verified results, reproduction commands and team handoff are in `docs/rishabh/README.md`.",
+                "**Read First:** `docs/PROJECT_CONTEXT.md`, `docs/POSTER_PLAN.md`, `docs/RISHABH.md`.",
                 "**Scope Note:** Mistral single-weight zero-out collapse forensics moved to **Naitik** (`notebooks/naitik_sw_forensics.ipynb`), so you focus cleanly on the 4-task `Mistral-7B` benchmark + Poster Method box.",
-                "**AI Agent Prompt:** *\"Read `docs/rishabh/README.md` and `docs/PROJECT_CONTEXT.md`. Reproduce the four Mistral-7B-Instruct comparisons with `--compare-fp16` and report the matched GSM8K scores.\"*",
+                "**AI Agent Prompt:** *\"Read `docs/PROJECT_CONTEXT.md`, `docs/POSTER_PLAN.md`, and `docs/RISHABH.md`. Help me run Mistral-7B-Instruct across all 4 tasks with `--compare-fp16`, verify GSM8K recovery, and commit ONLY my Mistral JSONs.\"*",
                 "",
                 "### Checklist",
                 "- [ ] Run Step A Canary (`sst2` + `gsm8k`, 50 samples + `--compare-fp16`)",
                 "- [ ] Run Step B Remaining Tasks (`squad_v2` + `summarization`, 100 samples + `--compare-fp16`)",
-                "- [ ] Check GSM8K against matched FP16 and share detected coordinates with Naitik",
+                "- [ ] Check GSM8K recovery vs Original BEACON (`41.25%` -> target `~46.5%`) & share printed SW coords with Naitik",
                 "- [ ] Write Poster Col 2 Top (**Bose-Einstein Solver $p=3$ + Sequential GPTQ PTQ**)",
             ],
         ),
@@ -363,7 +363,7 @@ def build_all_notebooks() -> Dict[str, List[Dict[str, Any]]]:
             person="rishabh",
             model_key="mistral-7b",
             repo_id="mistralai/Mistral-7B-Instruct-v0.1",
-            hf_note="The storage target is at most **5.00 GB**. The verified run reached **4.354 GB** on Kaggle `T4 x2`. See `docs/rishabh/EXPERIMENT.md`.",
+            hf_note="Target storage: **4.375 GB** (`-25.84%` vs Original BEACON `5.899 GB`). Fits on 15 GB T4 or faster on Kaggle `T4 x2`.",
         ),
     ]
 
@@ -499,7 +499,7 @@ def build_all_notebooks() -> Dict[str, List[Dict[str, Any]]]:
         ),
         _md([
             "## Step A — Pre-Print Cross-Model Checkpoint & Figure Audit",
-            "Verify task coverage, `fp16_matched`, packed storage against each model's target, and ablation rows. See the storage table in `docs/PROJECT_CONTEXT.md`.",
+            "Verifies exact task completeness, `fp16_matched` presence, packed storage (`5.764 / 4.375 / 5.946 GB` targets), and ablation rows before exporting final print PDF.",
         ]),
         _code([
             "import json, os, numpy as np",

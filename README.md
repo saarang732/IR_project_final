@@ -2,8 +2,6 @@
 
 **BEACON: Bose–Einstein Allocation of Capacity Over Network Layers**
 
-[BEACON-SW team docs](docs/README.md) · [Mistral-7B experiment](docs/rishabh/README.md)
-
 Compiled paper: `BEACON_acl.pdf` (8 pages of main text plus Limitations and Ethics, then references and appendices A–F).
 
 ## Build

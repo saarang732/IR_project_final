@@ -49,7 +49,7 @@ PYTHONPATH=. pytest tests/
 ```
 Verify generated files:
 * `figures/fig_pareto_sw.pdf` & `.png` (all 3 model panels now show the **TEAL STAR**)
-* `figures/fig_storage_breakdown.pdf` & `.png`. Check the labels against the [packed storage table](PROJECT_CONTEXT.md#verified-packed-storage) and the [verified Mistral data](rishabh/evidence/summary.json).
+* `figures/fig_storage_breakdown.pdf` & `.png` (`5.76G (-17.4%)`, `4.38G (-25.8%)`, `5.95G (-20.6%)`)
 * `tables/tab_main.tex` & `tables/tab_ablation.tex`
 
 ---
