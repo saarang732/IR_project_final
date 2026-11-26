@@ -53,7 +53,7 @@
    via Super-Weight Isolation\par}\vspace{0.5em}
   {\fontsize{44}{54}\selectfont Rohan \quad Hitansh \quad Rishabh \quad Swaraj \quad Naitik \quad Saarang\par}\vspace{0.3em}
   {\fontsize{36}{44}\selectfont Key stat: \textbf{strictly post-training quantization (PTQ)} --- zero training, zero QAT, zero gradient updates\par}}}
-% TODO(Saarang audit): verify the title's ``17--26\%'' against final checkpoints before printing.
+% Title range verified by Saarang's audit (RESULTS_SUMMARY.md): -17.42% to -26.18%.
 \title{BEACON-SW}
 
 % Block headers >= 42pt
@@ -84,10 +84,38 @@
 \slot{Rohan (Day 2)}{Why Block-512 and 99.95-percentile clipping failed; the Block-128 / FP16-meta / no-clip fix.
 Drop in the diagnostic table (source: docs/PROJECT\_CONTEXT.md \S4.1).}
 }
-\block{\bt{3. ``1 Weight Breaks a 7B Model!'' \& 3-Bit Layer Shift} \hfill {\fontsize{30}{36}\selectfont (Naitik)}}{
-\slot{Naitik (Day 2)}{Side-by-side box: baseline output vs.\ gibberish after zeroing one \texttt{mlp.down\_proj}
-scalar (from \texttt{results/beacon\_sw/sw\_collapse\_logs.md}).
-3-bit MLP count eliminated by raising $p{=}2\to3$ (from \texttt{layer\_bit\_forensics.json}).}
+\block{\bt{3. One Scalar vs.\ a 7B Model \& No More 3-Bit Layers} \hfill {\fontsize{30}{36}\selectfont (Naitik)}}{
+% Source: docs/naitik/POSTER_BOX.md (branch naitik); every number traced there.
+\textbf{In base Mistral-7B, zeroing one of its 7 billion weights multiplies perplexity by 670$\times$.}
+\vspace{0.4em}
+
+\begin{center}
+\begin{tabular}{@{}p{0.46\linewidth}|p{0.46\linewidth}@{}}
+\textbf{Weight} \texttt{L1 [2070, 7310]} \textbf{intact} & \textbf{Same weight set to 0} \\
+\emph{``\ldots the self-attention mechanism can be used to model the relationships between different parts of a sequence.''} &
+\emph{``\ldots not. answ. . . . . . . . . . .''} \\
+Perplexity \textbf{6.42} & Perplexity \textbf{4,300.98} \\
+\end{tabular}
+\end{center}
+Restoring the single value returns perplexity to exactly 6.42.
+In the \textbf{Instruct} models we benchmark, the effect is mild: Mistral-7B-Instruct 8.74$\to$9.69, Qwen2.5-7B-Instruct 7.24$\to$8.38.
+Keeping the top 6 super weights in FP16 costs \textbf{48 bytes}, cheap insurance either way.
+
+\begin{center}\includegraphics[width=0.9\linewidth]{../naitik/fig_sw_collapse.pdf}\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Qwen2.5-7B & Mistral-7B & Llama-3.1-8B \\
+\midrule
+3-bit MLP layers (BEACON $\to$ SW) & \textbf{18 $\to$ 0} & \textbf{19 $\to$ 0} & \textbf{20 $\to$ 0} \\
+16-bit core removed & 0.93\,GB & 1.31\,GB & 1.31\,GB \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\normalsize Raising the floor from $p{=}2$ to $p{=}3$ makes 4 bits the minimum for every MLP (GSM8K allocation; 17--20 across all logged tasks).}
+
+% fig_bit_shift.pdf (docs/naitik/) omitted: column 1 overflows A0 and the 3-bit table above carries the same result.
 }
 
 % =============================== COLUMN 2 ====================================
@@ -104,11 +132,19 @@ super-weight dictionary (8\,B/entry) + biases + native embeddings/norms.}
 \includegraphics[width=0.95\linewidth]{fig_storage_breakdown.pdf}\\
 Preview figure; Rohan regenerates the final version on Day 3.
 \end{center}
-% TODO(Hitansh + Saarang audit): the % saved per model is NOT typed here until reconciled.
-% Docs say -17.4/-25.8/-20.6%, the figure shows -17.6/-25.9/-20.8%, and data/*__BEACON_SW.json
-% weights_gb (5.791 / 4.545 / 6.082 GB) differ from the docs' 5.764 / 4.375 / 5.946 GB.
-\slot{Hitansh + Saarang (audit)}{Per-model \% saved vs.\ Original BEACON goes here once reconciled with the
-final checkpoints and the regenerated figure.}
+% Source: RESULTS_SUMMARY.md (main, Saarang's audit against raw JSONs).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Original BEACON & BEACON-SW & Saved \\
+\midrule
+Qwen2.5-7B & 6.980\,GB & \textbf{5.764\,GB} & \textbf{$-$17.42\%} \\
+Mistral-7B & 5.899\,GB & \textbf{4.354\,GB} & \textbf{$-$26.18\%} \\
+Llama-3.1-8B & 7.486\,GB & \textbf{5.946\,GB} & \textbf{$-$20.58\%} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact packed bytes from \texttt{audit\_packed\_storage()}. Original BEACON averaged over its four logged tasks.
 }
 
 % =============================== COLUMN 3 ====================================
@@ -125,7 +161,7 @@ Preview figure; Rohan regenerates the final version on Day 3.
 \begin{center}\resizebox{\linewidth}{!}{\input{../../tables/tab_ablation_poster.tex}}\end{center}
 \vspace{0.3em}
 
-Storage: exact packed bytes from \texttt{audit\_packed\_storage()}. Row 1: logged Original BEACON run.
+Storage: exact packed bytes from \texttt{audit\_packed\_storage()}. Row 1: logged Original BEACON SST-2/GSM8K runs (6.995\,GB), so \%Red.\ here is vs.\ 6.995\,GB; block 5 uses the four-task average (6.980\,GB).
 Rows 2--5: SST-2 + GSM8K from the GPU ablation run (50 samples per task); ``--'' = not yet run.
 Rows 2--4 use plain round-to-nearest (RTN) to isolate one change at a time; Row 5 uses GPTQ.
 
