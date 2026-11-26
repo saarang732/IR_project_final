@@ -1,0 +1,141 @@
+% =============================================================================
+% BEACON-SW -- shared 6-person A0 poster (landscape, 3 columns)
+% Layout follows docs/POSTER_PLAN.md Section 1 exactly. Master assembler: Swaraj.
+%
+% Build (from repo root):   cd poster && tectonic poster.tex
+%   or Overleaf (pdfLaTeX): upload the repo, set poster/poster.tex as main file.
+%
+% ZERO-FABRICATION RULE: every number here is either \input from tables/ (generated
+% from GPU checkpoints) or copied from a verified repo source cited in a comment.
+% Unmeasured values stay "--" / Pending. Each owner edits ONLY their own \block
+% and replaces their \slot{...}{...} placeholder with real content.
+% Readability (POSTER_PLAN): body >= 24pt, headers >= 42pt, title >= 72pt.
+% =============================================================================
+\documentclass[25pt, a0paper, landscape, margin=0mm, innermargin=18mm,
+               blockverticalspace=14mm, colspace=14mm]{tikzposter}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,booktabs,graphicx,colortbl,array}
+\graphicspath{{../figures/}{figures/}}
+
+% ---- Team palette (matches beacon_sw/plot_results.py) -----------------------
+\definecolor{beaconteal}{HTML}{0d9488}    % BEACON-SW highlight
+\definecolor{beaconbg}{HTML}{f0fdfa}      % light callout background
+\definecolor{beaconcrimson}{HTML}{a3195b} % Original BEACON
+\definecolor{corered}{HTML}{d0453a}       % protected-core overhead
+\definecolor{metaorange}{HTML}{e07b39}    % metadata / Fermi-Dirac
+\definecolor{payloadnavy}{HTML}{3f6fa6}   % quantized payload / INT4
+
+\definecolorstyle{BeaconSW}{}{
+  \colorlet{backgroundcolor}{white}
+  \colorlet{framecolor}{beaconteal}
+  \colorlet{titlefgcolor}{white}
+  \colorlet{titlebgcolor}{beaconteal}
+  \colorlet{blocktitlebgcolor}{white}
+  \colorlet{blocktitlefgcolor}{beaconteal}
+  \colorlet{blockbodybgcolor}{white}
+  \colorlet{blockbodyfgcolor}{black}
+  \colorlet{innerblocktitlebgcolor}{beaconcrimson}
+  \colorlet{innerblocktitlefgcolor}{white}
+  \colorlet{innerblockbodybgcolor}{beaconbg}
+  \colorlet{innerblockbodyfgcolor}{black}
+  \colorlet{notefgcolor}{black}
+  \colorlet{notebgcolor}{beaconbg}
+  \colorlet{notefrcolor}{beaconteal}
+}
+\usetheme{Simple}
+\usecolorstyle{BeaconSW}
+
+% Title >= 72pt, authors, key stat
+\settitle{\centering\color{titlefgcolor}
+  \parbox{0.92\paperwidth}{\centering
+  {\fontsize{80}{100}\selectfont\bfseries BEACON-SW --- Pushing LLM Compression 17--26\% Beyond BEACON\par
+   via Super-Weight Isolation\par}\vspace{0.5em}
+  {\fontsize{44}{54}\selectfont Rohan \quad Hitansh \quad Rishabh \quad Swaraj \quad Naitik \quad Saarang\par}\vspace{0.3em}
+  {\fontsize{36}{44}\selectfont Key stat: \textbf{strictly post-training quantization (PTQ)} --- zero training, zero QAT, zero gradient updates\par}}}
+% TODO(Saarang audit): verify the title's ``17--26\%'' against final checkpoints before printing.
+\title{BEACON-SW}
+
+% Block headers >= 42pt
+\newcommand{\bt}[1]{{\fontsize{46}{56}\selectfont\bfseries #1}}
+
+% tables/*.tex are written as table* floats; render them inline on the poster.
+\renewenvironment{table*}[1][]{\def\caption##1{}\def\label##1{}}{}
+
+% Placeholder for teammate slots (delete once real content is dropped in).
+\newcommand{\slot}[2]{%
+  \begin{center}\fcolorbox{beaconteal}{beaconbg}{\parbox{0.93\linewidth}{\centering
+  \textbf{\color{beaconteal}Slot owner: #1}\\[0.3em]\raggedright #2}}\end{center}}
+
+\begin{document}
+\maketitle[width=0.98\paperwidth]
+
+\begin{columns}
+% =============================== COLUMN 1 ====================================
+\column{0.33}
+\block{\bt{1. Motivation \& Bottlenecks} \hfill {\fontsize{30}{36}\selectfont (Rohan)}}{
+\slot{Rohan (Day 2)}{
+\begin{itemize}
+  \item Original BEACON locks $\sim$1\,GB in a 16-bit protected core.
+  \item 3-bit MLPs from floor $p{=}2$ hurt GSM8K reasoning.
+\end{itemize}}
+}
+\block{\bt{2. Engineering Diagnostic} \hfill {\fontsize{30}{36}\selectfont (Rohan)}}{
+\slot{Rohan (Day 2)}{Why Block-512 and 99.95-percentile clipping failed; the Block-128 / FP16-meta / no-clip fix.
+Drop in the diagnostic table (source: docs/PROJECT\_CONTEXT.md \S4.1).}
+}
+\block{\bt{3. ``1 Weight Breaks a 7B Model!'' \& 3-Bit Layer Shift} \hfill {\fontsize{30}{36}\selectfont (Naitik)}}{
+\slot{Naitik (Day 2)}{Side-by-side box: baseline output vs.\ gibberish after zeroing one \texttt{mlp.down\_proj}
+scalar (from \texttt{results/beacon\_sw/sw\_collapse\_logs.md}).
+3-bit MLP count eliminated by raising $p{=}2\to3$ (from \texttt{layer\_bit\_forensics.json}).}
+}
+
+% =============================== COLUMN 2 ====================================
+\column{0.33}
+\block{\bt{4. Method: Bose--Einstein Solver + GPTQ PTQ} \hfill {\fontsize{30}{36}\selectfont (Rishabh)}}{
+\slot{Rishabh (Day 2)}{Shared-$\mu$ \texttt{bose\_solve} allocating 4--8 bits per layer under budget
+$N_F=\rho\sum_l c_l$; sequential Block-128 GPTQ with inverse-Hessian error compensation
+(closed form, no gradients).}
+}
+\block{\bt{5. Packer \& Exact Buffer Savings} \hfill {\fontsize{30}{36}\selectfont (Hitansh)}}{
+\slot{Hitansh (Day 2)}{Packer diagram: quantized payload + FP16 scales/mins + sparse FP16
+super-weight dictionary (8\,B/entry) + biases + native embeddings/norms.}
+\begin{center}
+\includegraphics[width=0.95\linewidth]{fig_storage_breakdown.pdf}\\
+Preview figure; Rohan regenerates the final version on Day 3.
+\end{center}
+% TODO(Hitansh + Saarang audit): the % saved per model is NOT typed here until reconciled.
+% Docs say -17.4/-25.8/-20.6%, the figure shows -17.6/-25.9/-20.8%, and data/*__BEACON_SW.json
+% weights_gb (5.791 / 4.545 / 6.082 GB) differ from the docs' 5.764 / 4.375 / 5.946 GB.
+\slot{Hitansh + Saarang (audit)}{Per-model \% saved vs.\ Original BEACON goes here once reconciled with the
+final checkpoints and the regenerated figure.}
+}
+
+% =============================== COLUMN 3 ====================================
+\column{0.34}
+\block{\bt{6. Pareto Frontier \& Main Table} \hfill {\fontsize{30}{36}\selectfont (Saarang)}}{
+\begin{center}
+\includegraphics[width=0.92\linewidth]{fig_pareto_sw.pdf}\\
+Preview figure; Rohan regenerates the final version on Day 3.
+\end{center}
+\slot{Saarang (Day 2--3)}{Matched-harness FP16 check + condensed \texttt{tab\_main.tex}.}
+}
+\block{\bt{7. Five-Row Component Ablation (Qwen2.5-7B-Instruct)} \hfill {\fontsize{30}{36}\selectfont (Swaraj)}}{
+% Compact poster variant of tables/tab_ablation.tex (identical values; generated by beacon_sw/ablation.py)
+\begin{center}\resizebox{\linewidth}{!}{\input{../tables/tab_ablation_poster.tex}}\end{center}
+\vspace{0.3em}
+
+Storage: exact packed bytes from \texttt{audit\_packed\_storage()}. Row 1: logged Original BEACON run.
+Rows 2--5: SST-2 + GSM8K from the GPU ablation run (50 samples per task); ``--'' = not yet run.
+Rows 2--4 use plain round-to-nearest (RTN) to isolate one change at a time; Row 5 uses GPTQ.
+
+\slot{Swaraj (after GPU run)}{\textbf{Causal takeaway:} write strictly from the measured Rows 2--5
+(core collapse $\to$ SW rescue $\to$ clip pitfall $\to$ final).}
+}
+\block{\bt{8. Takeaways \& Future Work} \hfill {\fontsize{30}{36}\selectfont (Saarang)}}{
+\slot{Saarang (Day 1--2)}{Conclusions box.\\
+\textbf{Adaptive Weight Decay} (Apple ML Research) is a \emph{training-time} $\ell_2$ method:
+cite as related/future work only. BEACON-SW is 100\% PTQ.}
+}
+\end{columns}
+\end{document}

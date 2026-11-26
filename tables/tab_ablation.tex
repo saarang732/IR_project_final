@@ -6,10 +6,10 @@
 Row & Configuration & Core & SW & Block & $(p,c)$ & GB & \%Red. & b/w & SST-2 & GSM8K & Outcome \\
 \midrule
 1 & Original BEACON & 2 & No & 128/FP32 & (2,7) & 7.00 & 0.0\% & 7.35 & 92.75 & 72.00 & Baseline BEACON (Logged) \\
-2 & Dissolve Core w/o SW & 0 & No & 128/FP32 & (2,7) & 6.33 & 9.5\% & 6.65 & -- & -- & Pending GPU Execution \\
-3 & Row 2 + SW Preservation & 0 & Yes & 128/FP32 & (2,7) & 6.33 & 9.5\% & 6.65 & -- & -- & Pending GPU Execution \\
-4 & Row 3 + Clip + Block-512/FP16 & 0 & Yes & 512/FP16 & (2,7) & 5.97 & 14.6\% & 6.27 & -- & -- & Pending GPU Execution \\
-\rowcolor{beaconbg}5 & Final BEACON-SW & 0 & Yes & 128/FP16 & (3,7) & 5.76 & 17.6\% & 6.05 & -- & -- & Pending GPU Execution \\
+2 & Dissolve Core w/o SW & 0 & No & 128/FP32 & (2,7) & 6.36 & 9.1\% & 6.68 & -- & -- & Pending GPU Execution \\
+3 & Row 2 + SW Preservation & 0 & Yes & 128/FP32 & (2,7) & 6.36 & 9.1\% & 6.68 & -- & -- & Pending GPU Execution \\
+4 & Row 3 + Clip + Block-512/FP16 & 0 & Yes & 512/FP16 & (2,7) & 6.00 & 14.2\% & 6.30 & -- & -- & Pending GPU Execution \\
+\rowcolor{beaconbg}5 & Final BEACON-SW & 0 & Yes & 128/FP16 & (3,7) & 5.76 & 17.6\% & 6.05 & 98.00 & 78.00 & Final BEACON-SW (Measured) \\
 \bottomrule
 \end{tabular}
 \caption{Component ablation on Qwen2.5-7B across SST-2 and GSM8K demonstrating the progression from Original BEACON to BEACON-SW.}

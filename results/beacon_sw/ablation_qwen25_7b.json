@@ -40,15 +40,15 @@
       "meta_dtype": "fp32"
     },
     "storage": {
-      "weight_payload_bytes": 3740205056,
+      "weight_payload_bytes": 3769335808,
       "metadata_bytes": 407830528,
       "core_fp16_bytes": 0,
       "super_weight_dict_bytes": 0,
       "bias_bytes": 258048,
       "embeddings_and_norms_bytes": 2180398592,
-      "total_packed_bytes": 6328692224,
-      "total_packed_gb": 6.328692224,
-      "effective_avg_bits_per_weight": 6.648233113091068
+      "total_packed_bytes": 6357822976,
+      "total_packed_gb": 6.357822976,
+      "effective_avg_bits_per_weight": 6.678834700781051
     }
   },
   {
@@ -66,15 +66,15 @@
       "meta_dtype": "fp32"
     },
     "storage": {
-      "weight_payload_bytes": 3740205056,
+      "weight_payload_bytes": 3769335808,
       "metadata_bytes": 407830528,
       "core_fp16_bytes": 0,
-      "super_weight_dict_bytes": 16,
+      "super_weight_dict_bytes": 48,
       "bias_bytes": 258048,
       "embeddings_and_norms_bytes": 2180398592,
-      "total_packed_bytes": 6328692240,
-      "total_packed_gb": 6.32869224,
-      "effective_avg_bits_per_weight": 6.648233129898922
+      "total_packed_bytes": 6357823024,
+      "total_packed_gb": 6.357823024,
+      "effective_avg_bits_per_weight": 6.678834751204611
     }
   },
   {
@@ -93,15 +93,15 @@
       "meta_dtype": "fp16"
     },
     "storage": {
-      "weight_payload_bytes": 3740205056,
+      "weight_payload_bytes": 3769335808,
       "metadata_bytes": 50978816,
       "core_fp16_bytes": 0,
-      "super_weight_dict_bytes": 16,
+      "super_weight_dict_bytes": 48,
       "bias_bytes": 258048,
       "embeddings_and_norms_bytes": 2180398592,
-      "total_packed_bytes": 5971840528,
-      "total_packed_gb": 5.971840528,
-      "effective_avg_bits_per_weight": 6.273363680696641
+      "total_packed_bytes": 6000971312,
+      "total_packed_gb": 6.000971312,
+      "effective_avg_bits_per_weight": 6.30396530200233
     }
   },
   {
@@ -123,12 +123,12 @@
       "weight_payload_bytes": 3379167232,
       "metadata_bytes": 203915264,
       "core_fp16_bytes": 0,
-      "super_weight_dict_bytes": 16,
+      "super_weight_dict_bytes": 48,
       "bias_bytes": 258048,
       "embeddings_and_norms_bytes": 2180398592,
-      "total_packed_bytes": 5763739152,
-      "total_packed_gb": 5.763739152,
-      "effective_avg_bits_per_weight": 6.054755094619978
+      "total_packed_bytes": 5763739184,
+      "total_packed_gb": 5.763739184,
+      "effective_avg_bits_per_weight": 6.054755128235684
     }
   }
 ]

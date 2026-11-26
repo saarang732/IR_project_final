@@ -822,7 +822,7 @@ def run_ablation_gpu(args):
         if rid == 1:
             row["measured_metrics"] = {"sst2_acc": 92.75, "gsm8k_strict_acc": 72.00}
             continue
-        if not args.overwrite and "measured_metrics" in row and row["measured_metrics"].get("sst2_acc", 0.0) > 0:
+        if not args.overwrite and "measured_metrics" in row and row["measured_metrics"].get("sst2_acc") is not None:
             print(f"Skipping Ablation Row {rid} (already evaluated: {row['measured_metrics']})")
             continue
 
