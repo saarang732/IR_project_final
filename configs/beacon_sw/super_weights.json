@@ -10,18 +10,76 @@
   ],
   "llama-3_1-8b": [
     {
-      "layer": 2,
-      "row": 3968,
-      "col": 7003,
-      "module": "model.layers.2.mlp.down_proj",
-      "description": "Llama-3.1-8B primary super weight"
+      "layer": 1,
+      "row": 788,
+      "col": 2427,
+      "module": "model.layers.1.mlp.down_proj",
+      "weight_value": -0.60546875,
+      "input_spike": 475.75,
+      "output_spike": 321.5,
+      "input_ratio_over_median": 43698.28,
+      "output_ratio_over_median": 3120.53,
+      "description": "Llama-3.1-8B-Instruct primary super weight (measured live; ~600x the next candidate's spike score)"
     },
     {
-      "layer": 1,
-      "row": 2048,
-      "col": 5120,
-      "module": "model.layers.1.mlp.down_proj",
-      "description": "Llama-3.1-8B secondary super weight"
+      "layer": 0,
+      "row": 805,
+      "col": 491,
+      "module": "model.layers.0.mlp.down_proj",
+      "weight_value": -0.26171875,
+      "input_spike": 9.203125,
+      "output_spike": 3.03515625,
+      "input_ratio_over_median": 1384.13,
+      "output_ratio_over_median": 157.87,
+      "description": "Llama-3.1-8B-Instruct measured candidate #2"
+    },
+    {
+      "layer": 31,
+      "row": 788,
+      "col": 12111,
+      "module": "model.layers.31.mlp.down_proj",
+      "weight_value": -0.50390625,
+      "input_spike": 140.5,
+      "output_spike": 318.25,
+      "input_ratio_over_median": 902.02,
+      "output_ratio_over_median": 225.68,
+      "description": "Llama-3.1-8B-Instruct measured candidate #3"
+    },
+    {
+      "layer": 10,
+      "row": 788,
+      "col": 14295,
+      "module": "model.layers.10.mlp.down_proj",
+      "weight_value": -0.21875,
+      "input_spike": 7.3359375,
+      "output_spike": 1.6376953125,
+      "input_ratio_over_median": 163.97,
+      "output_ratio_over_median": 20.42,
+      "description": "Llama-3.1-8B-Instruct measured candidate #4"
+    },
+    {
+      "layer": 7,
+      "row": 4055,
+      "col": 1460,
+      "module": "model.layers.7.mlp.down_proj",
+      "weight_value": 0.013916015625,
+      "input_spike": 5.70703125,
+      "output_spike": 1.9501953125,
+      "input_ratio_over_median": 133.67,
+      "output_ratio_over_median": 22.45,
+      "description": "Llama-3.1-8B-Instruct measured candidate #5"
+    },
+    {
+      "layer": 30,
+      "row": 2352,
+      "col": 7305,
+      "module": "model.layers.30.mlp.down_proj",
+      "weight_value": -0.00118255615234375,
+      "input_spike": 11.78125,
+      "output_spike": 8.7109375,
+      "input_ratio_over_median": 92.89,
+      "output_ratio_over_median": 18.88,
+      "description": "Llama-3.1-8B-Instruct measured candidate #6"
     }
   ],
   "qwen-2.5-7b": [
