@@ -5,7 +5,9 @@
       "row": 2070,
       "col": 7310,
       "module": "model.layers.1.mlp.down_proj",
-      "description": "Mistral-7B reference super weight from Yu et al. (ICML 2024)"
+      "description": "Mistral-7B reference super weight from Yu et al. (ICML 2024)",
+      "verified_live": true,
+      "verification_note": "Rank-1 in live detection on Mistral-7B-v0.1 (spike 387996370.72); zeroing it alone: PPL 6.422 -> 4300.984. Also rank-1 on Mistral-7B-Instruct-v0.1 (see mistral-7b-instruct)."
     }
   ],
   "llama-3_1-8b": [
@@ -84,18 +86,143 @@
   ],
   "qwen-2.5-7b": [
     {
-      "layer": 1,
-      "row": 1536,
-      "col": 4864,
-      "module": "model.layers.1.mlp.down_proj",
-      "description": "Qwen2.5-7B primary super weight"
+      "layer": 26,
+      "row": 458,
+      "col": 5891,
+      "module": "model.layers.26.mlp.down_proj",
+      "rank": 1,
+      "weight_value_fp16": 0.796875,
+      "spike_score": 6629498.882337696,
+      "ppl_when_zeroed_alone": 8.383882089827592,
+      "description": "Qwen2.5-7B-Instruct measured super weight rank 1"
     },
     {
-      "layer": 2,
-      "row": 2048,
-      "col": 6144,
-      "module": "model.layers.2.mlp.down_proj",
-      "description": "Qwen2.5-7B secondary super weight"
+      "layer": 3,
+      "row": 458,
+      "col": 16645,
+      "module": "model.layers.3.mlp.down_proj",
+      "rank": 2,
+      "weight_value_fp16": -0.60546875,
+      "spike_score": 5091511.782302476,
+      "ppl_when_zeroed_alone": 7.2444675428731795,
+      "description": "Qwen2.5-7B-Instruct measured super weight rank 2"
+    },
+    {
+      "layer": 4,
+      "row": 458,
+      "col": 13448,
+      "module": "model.layers.4.mlp.down_proj",
+      "rank": 3,
+      "weight_value_fp16": -0.6640625,
+      "spike_score": 1796992.5735246208,
+      "ppl_when_zeroed_alone": 7.247406132539549,
+      "description": "Qwen2.5-7B-Instruct measured super weight rank 3"
+    },
+    {
+      "layer": 11,
+      "row": 2570,
+      "col": 3676,
+      "module": "model.layers.11.mlp.down_proj",
+      "rank": 4,
+      "weight_value_fp16": 0.6328125,
+      "spike_score": 301935.08018115006,
+      "ppl_when_zeroed_alone": 7.245885725722531,
+      "description": "Qwen2.5-7B-Instruct measured super weight rank 4"
+    },
+    {
+      "layer": 27,
+      "row": 46,
+      "col": 16992,
+      "module": "model.layers.27.mlp.down_proj",
+      "rank": 5,
+      "weight_value_fp16": 0.095703125,
+      "spike_score": 181953.36151981048,
+      "ppl_when_zeroed_alone": 7.146548444790063,
+      "description": "Qwen2.5-7B-Instruct measured super weight rank 5"
+    },
+    {
+      "layer": 1,
+      "row": 2570,
+      "col": 4614,
+      "module": "model.layers.1.mlp.down_proj",
+      "rank": 6,
+      "weight_value_fp16": 0.00970458984375,
+      "spike_score": 162876.22221018118,
+      "ppl_when_zeroed_alone": 7.2439407612509115,
+      "description": "Qwen2.5-7B-Instruct measured super weight rank 6"
     }
-  ]
+  ],
+  "mistral-7b-instruct": [
+    {
+      "layer": 1,
+      "row": 2070,
+      "col": 7310,
+      "module": "model.layers.1.mlp.down_proj",
+      "rank": 1,
+      "weight_value_fp16": -0.29296875,
+      "spike_score": 480119240.20809394,
+      "ppl_when_zeroed_alone": 9.691117233166967,
+      "description": "Mistral-7B-Instruct-v0.1 measured super weight rank 1"
+    },
+    {
+      "layer": 31,
+      "row": 53,
+      "col": 2187,
+      "module": "model.layers.31.mlp.down_proj",
+      "rank": 2,
+      "weight_value_fp16": 0.08837890625,
+      "spike_score": 60440.360177895105,
+      "ppl_when_zeroed_alone": 8.817095309679148,
+      "description": "Mistral-7B-Instruct-v0.1 measured super weight rank 2"
+    },
+    {
+      "layer": 19,
+      "row": 2070,
+      "col": 5496,
+      "module": "model.layers.19.mlp.down_proj",
+      "rank": 3,
+      "weight_value_fp16": -0.2138671875,
+      "spike_score": 17832.91395044786,
+      "ppl_when_zeroed_alone": 8.723180566903755,
+      "description": "Mistral-7B-Instruct-v0.1 measured super weight rank 3"
+    },
+    {
+      "layer": 0,
+      "row": 3878,
+      "col": 2354,
+      "module": "model.layers.0.mlp.down_proj",
+      "rank": 4,
+      "weight_value_fp16": -0.04150390625,
+      "spike_score": 13910.310539957469,
+      "ppl_when_zeroed_alone": 8.719032415715347,
+      "description": "Mistral-7B-Instruct-v0.1 measured super weight rank 4"
+    },
+    {
+      "layer": 30,
+      "row": 2070,
+      "col": 630,
+      "module": "model.layers.30.mlp.down_proj",
+      "rank": 5,
+      "weight_value_fp16": 0.00494384765625,
+      "spike_score": 10460.121620489712,
+      "ppl_when_zeroed_alone": 8.737882345578795,
+      "description": "Mistral-7B-Instruct-v0.1 measured super weight rank 5"
+    },
+    {
+      "layer": 8,
+      "row": 2070,
+      "col": 10855,
+      "module": "model.layers.8.mlp.down_proj",
+      "rank": 6,
+      "weight_value_fp16": 0.1923828125,
+      "spike_score": 6554.693960139945,
+      "ppl_when_zeroed_alone": 8.723644367567639,
+      "description": "Mistral-7B-Instruct-v0.1 measured super weight rank 6"
+    }
+  ],
+  "_provenance": {
+    "qwen-2.5-7b": "Live hook detection on Kaggle Tesla T4 x2, fp16, prompt 'The key insight behind transformer architectures is', top_k=6, 2026-11-26 08:08:42 (results/beacon_sw/sw_top6_detection.json)",
+    "mistral-7b-instruct": "Live hook detection on Kaggle Tesla T4 x2, fp16, prompt 'The key insight behind transformer architectures is', top_k=6, 2026-11-26 08:08:42 (results/beacon_sw/sw_top6_detection.json)",
+    "mistral-7b": "Yu et al. reference; verified live, Live hook detection on Kaggle Tesla T4 x2, fp16, prompt 'The key insight behind transformer architectures is', top_k=6, 2026-11-26 08:08:42 (results/beacon_sw/sw_top6_detection.json)"
+  }
 }
