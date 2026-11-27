@@ -68,7 +68,7 @@ Original findings:
 
 ## 3. SHOULD FIX
 
-Re-audit: **4 RESOLVED** (Llama L1 [788, 2427] in `super_weight.py`, tests and `docs/HITANSH.md`; tests 12/12). **7 RESOLVED** (`dry_pack_audit.py` uses the frozen config with 6 SWs). **5 OPEN** (Swaraj JSON descriptions / `quant_method`). **6 OPEN** (poster block 7 bullet still says "No core needed"; block 5 slot not yet pasted).
+Re-audit: **4 RESOLVED** (Llama L1 [788, 2427] in `super_weight.py`, tests and `docs/HITANSH.md`; tests 12/12). **7 RESOLVED** (`dry_pack_audit.py` uses the frozen config with 6 SWs). **5 RESOLVED** in `8b7fa29` (every ablation row has `quant_method` logged/rtn/gptq; Row 2 and Row 5 descriptions corrected; metrics and storage unchanged). **6 RESOLVED** in `8b7fa29` (block 7 bullet is Qwen-only; Hitansh's block 5 pasted).
 
 Original findings:
 
@@ -80,6 +80,25 @@ Original findings:
 | 7 | `scripts/dry_pack_audit.py` still uses Block-512 + 2 SW; its "Qwen FAILED 14.71%" output must not be quoted. | Rohan |
 
 ---
+
+## 3b. Poster PDF check (`docs/swaraj/poster.pdf`, branch `swaraj`, `8b7fa29`)
+
+Every number printed on the poster was checked against this file and the raw JSONs.
+
+**PASS:** title (17-26%), block 3 (6.42 -> 4,300.98, 670x; Instruct 8.74 -> 9.69 and 7.24 -> 8.38; 3-bit tiles 18/19/20 -> 0; core 0.93/1.31/1.31 GB), block 5 (packer figure, byte breakdown 0.175/0.177/0.177 and 0.109/0.059/0.055 GB, storage chart 6.98 -> 5.76 / 5.90 -> 4.35 / 7.49 -> 5.95 GB), block 6 matched table (all 24 cells), block 7 ablation table and takeaways, block 8. No "SW rescue", "+6 pts", or unqualified "Mistral collapses" wording anywhere.
+
+**NEW MUST FIX**
+
+| # | Issue | Owner | Fix |
+|:---:|:---|:---:|:---|
+| 8 | **BEACON-SW stars are missing from the Pareto plot** (`figures/fig_pareto_sw.pdf` and the poster). The headline result is not on the headline figure. | Rohan | `scripts/common.py::gb_mean` averages `weights_gb` over all 5 `TASKS` including `icd10`. After the `icd10` cleanup, BEACON-SW has no `icd10` entry, so the mean is NaN, `storage_pct` is NaN and matplotlib silently drops the point. Change `np.mean` to `np.nanmean` in `gb_mean` (M0-M3/BEACON unaffected, they all have `icd10`), regenerate the figure, and check the stars land at about (37.8%, 101.7%) Qwen, (30.0%, 97.7%) Mistral, (37.0%, 95.3%) Llama. |
+
+**SHOULD FIX**
+
+| # | Issue | Owner |
+|:---:|:---|:---:|
+| 9 | Storage chart legend covers the Llama "7.49G" label. | Rohan |
+| 10 | Blocks 1, 2 (Rohan) and 4 (Rishabh) are still placeholders. Re-check their numbers once filled. | Rohan, Rishabh |
 
 ## 4. Known limitations to state on the poster / in Q&A
 - Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. One question = 2 points on 50-sample tasks, so gaps of 2-4 points are within noise.
@@ -94,6 +113,8 @@ Original findings:
 ## 5. Sign-off
 - [x] Must-fix 1-3 resolved and re-audited (`05c51eb`, 2026-11-27)
 - [x] Raw JSONs, `figures/`, `tables/tab_main.tex`, `tables/tab_ablation*.tex`, `TRACKER.md`, `RESULTS_SUMMARY.md` signed off
-- [ ] Should-fix 5-6 (Swaraj)
-- [ ] Final assembled poster PDF numbers re-checked against this file
+- [x] Should-fix 5-6 (Swaraj) resolved in `8b7fa29`
+- [x] Poster PDF (`8b7fa29`) numbers checked: all printed numbers pass
+- [ ] Must-fix 8 (Pareto stars) resolved and re-checked
+- [ ] Blocks 1, 2, 4 filled and re-checked
 - [ ] Final sign-off by Saarang
