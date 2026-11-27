@@ -88,6 +88,11 @@ insurance (removing one collapses base Mistral-7B, block 3).
   task). The final Mistral and Llama runs have no core and stay within 8 points of matched FP16 on
   every task (largest gap: Mistral SST-2 88 vs 96; Llama's largest is GSM8K 70 vs 74), but that is
   the combined system, not an isolated test of the core.
-- **Known chart issue:** `fig_storage_breakdown` re-solves the allocation instead of reading each
-  run's actual allocation. That reproduces Qwen and Llama exactly, but shows Mistral at about
-  4.38 GB rather than the measured 4.354 GB. The table in block 5 has the correct value.
+- **Known chart issue (until Rohan's fix lands):** `fig_storage_breakdown` has two problems.
+  - The Original bar uses only the GSM8K allocation (Qwen 6.995, Mistral 5.912, Llama 7.509 GB)
+    instead of the 4-task average (6.980 / 5.899 / 7.486 GB).
+  - The BEACON-SW bar re-solves the allocation instead of reading each run's actual allocation. That
+    reproduces Qwen and Llama exactly, but shows Mistral at about 4.38 GB rather than the measured
+    4.354 GB.
+  - So the chart implies about −25.9% for Mistral and −20.8% for Llama. The table in block 5 has the
+    correct values (−26.18%, −20.58%).
