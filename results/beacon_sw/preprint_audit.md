@@ -5,7 +5,7 @@
 **Tests:** `PYTHONPATH=. pytest tests/` -> 12 passed
 **Rule applied:** every number on the poster must trace to a committed JSON in `results/beacon_sw/` or `data/`.
 
-**Status: NOT YET SIGNED OFF.** 3 must-fix items and 4 should-fix items below. Re-audit after they are fixed.
+**Status (re-audit at `05c51eb` + `df670c7`, 2026-11-27): DATA, FIGURES AND TABLES SIGNED OFF.** All 3 must-fix items resolved. 2 should-fix items remain open (Swaraj, items 5-6). Final poster PDF still to be checked once assembled.
 
 ---
 
@@ -49,7 +49,14 @@ Block 3 (collapse box, 3-bit tiles), block 5 storage table, block 7 ablation tab
 
 ---
 
-## 2. MUST FIX before print
+## 2. MUST FIX before print (all RESOLVED in `05c51eb`)
+
+Re-audit results:
+1. **RESOLVED.** Storage chart now reads from `layer_bit_forensics.json`: 6.98 -> 5.76 GB (-17.4%), 5.90 -> 4.35 GB (-26.2%), 7.49 -> 5.95 GB (-20.6%). Matches the audited table.
+2. **RESOLVED.** Stale `icd10` entry removed from both Qwen JSONs; top-level `weights_gb` = 5.764; `tab_main.tex` Qwen b/w = 6.05.
+3. **RESOLVED.** `tab_main.tex` now has an *FP16 (matched)* row above each BEACON-SW row (values match `fp16_matched` for all 3 models) and a footnote that the FP16-BEACON rows use the earlier harness.
+
+Original findings:
 
 | # | Issue | Evidence | Owner | Fix |
 |:---:|:---|:---|:---:|:---|
@@ -60,6 +67,10 @@ Block 3 (collapse box, 3-bit tiles), block 5 storage table, block 7 ablation tab
 ---
 
 ## 3. SHOULD FIX
+
+Re-audit: **4 RESOLVED** (Llama L1 [788, 2427] in `super_weight.py`, tests and `docs/HITANSH.md`; tests 12/12). **7 RESOLVED** (`dry_pack_audit.py` uses the frozen config with 6 SWs). **5 OPEN** (Swaraj JSON descriptions / `quant_method`). **6 OPEN** (poster block 7 bullet still says "No core needed"; block 5 slot not yet pasted).
+
+Original findings:
 
 | # | Issue | Owner |
 |:---:|:---|:---:|
@@ -81,6 +92,8 @@ Block 3 (collapse box, 3-bit tiles), block 5 storage table, block 7 ablation tab
 ---
 
 ## 5. Sign-off
-- [ ] Must-fix 1-3 resolved and re-audited
-- [ ] Final poster PDF numbers re-checked against this file
-- [ ] Signed off by Saarang
+- [x] Must-fix 1-3 resolved and re-audited (`05c51eb`, 2026-11-27)
+- [x] Raw JSONs, `figures/`, `tables/tab_main.tex`, `tables/tab_ablation*.tex`, `TRACKER.md`, `RESULTS_SUMMARY.md` signed off
+- [ ] Should-fix 5-6 (Swaraj)
+- [ ] Final assembled poster PDF numbers re-checked against this file
+- [ ] Final sign-off by Saarang

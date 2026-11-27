@@ -66,7 +66,7 @@
 - [x] Quality vs. Storage Pareto Frontier (`figures/fig_pareto_sw.pdf` & `.png`).
 - [x] Storage Breakdown Stacked Bar Chart (`figures/fig_storage_breakdown.pdf` & `.png`).
 - [x] Figures/tables regenerated after merging all 6 tracks (Rohan, `9db8bb3`).
-- [ ] Pre-print audit fixes outstanding: storage chart and Qwen b/w in `tab_main.tex` (see `results/beacon_sw/preprint_audit.md`).
+- [x] Pre-print audit must-fix items resolved (`05c51eb`): storage chart from forensics JSON, Qwen icd10 cleanup (6.05 b/w), matched FP16 rows in `tab_main.tex`. See `results/beacon_sw/preprint_audit.md`.
 - [x] Comprehensive technical report in `RESULTS_SUMMARY.md`.
 
 ---
