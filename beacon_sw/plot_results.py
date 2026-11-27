@@ -191,7 +191,7 @@ def plot_storage_breakdown():
     ax.set_xticks(x_indices)
     ax.set_xticklabels(labels, fontsize=8.2, fontweight="bold")
     ax.set_ylabel("Packed Storage Buffer (GB)", fontsize=8)
-    ax.set_ylim(0, 9.2)
+    ax.set_ylim(0, 8.8)
 
     legend_patches = [
         Patch(facecolor=cat_colors["core"], label="Protected Core (16-bit)"),
@@ -199,9 +199,10 @@ def plot_storage_breakdown():
         Patch(facecolor=cat_colors["payload"], label="Quantized Weight Payload"),
         Patch(facecolor=cat_colors["embed"], label="Native Embeddings / Norms")
     ]
-    ax.legend(handles=legend_patches, loc="upper right", frameon=False, fontsize=7.0, ncol=2)
+    fig.legend(handles=legend_patches, loc="upper center", bbox_to_anchor=(0.5, 0.97),
+               frameon=False, fontsize=6.6, ncol=4, handletextpad=0.3, columnspacing=0.9)
     ax.set_title("Storage Buffer Breakdown: Original BEACON (Left) vs. BEACON-SW (Right)",
-                 fontsize=8.5, pad=6, loc="left", fontweight="bold")
+                 fontsize=8.5, pad=26, loc="left", fontweight="bold")
 
     fig.savefig("figures/fig_storage_breakdown.pdf", bbox_inches="tight")
     fig.savefig("figures/fig_storage_breakdown.png", dpi=300, bbox_inches="tight")
