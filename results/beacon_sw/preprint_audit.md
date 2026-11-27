@@ -113,6 +113,8 @@ Every number printed on the poster was checked against this file and the raw JSO
 | 12 | Block 2's Qwen2.5-0.5B table (PPL 48.40 / 53.30 / 72.74 / 54.28; SST-2 90 / 92 / 0 / 12 / 92) has no committed log or JSON; its only source is `docs/PROJECT_CONTEXT.md` §4.1. | Commit the original run log/JSON if available. Otherwise add a caption line: "Earlier local runs on Qwen2.5-0.5B (50 SST-2 samples); reported in PROJECT\_CONTEXT.md, raw log not committed." |
 | 13 | Block 2's last sentence says the fix "recovers full accuracy on 7B--8B". Measured retention is 95.3-101.7% of matched FP16. | "keeps 95--102\% of matched-FP16 quality on 7B--8B". |
 
+**Re-check at `fa8e7c3`: 11, 12, 13 RESOLVED.** Block 1 now says 3--8 bits (plus a 16-bit core); block 2 table carries the caption "Earlier local runs; raw log not committed"; block 2 last line says 95--102\% of matched-FP16 quality. PR #2 merged (`1c973dd`).
+
 ## 4. Known limitations to state on the poster / in Q&A
 - Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. One question = 2 points on 50-sample tasks, so gaps of 2-4 points are within noise.
 - Mistral-Instruct-v0.1 GSM8K is 30% for both FP16 and BEACON-SW: a property of the model on this harness, not a quantization loss.
@@ -130,6 +132,6 @@ Every number printed on the poster was checked against this file and the raw JSO
 - [x] Poster PDF (`8b7fa29`) numbers checked: all printed numbers pass
 - [x] Must-fix 8 (Pareto stars) and 9 (legend) resolved and re-checked (`b8d59fb`)
 - [x] Block 4 text checked (PR #2)
-- [ ] Blocks 1-2 corrections 11-13 (Rohan)
+- [x] Blocks 1-2 corrections 11-13 resolved (`fa8e7c3`)
 - [ ] Swaraj recompiles with blocks 1, 2, 4 and the regenerated figures; final PDF re-checked
 - [ ] Final sign-off by Saarang
