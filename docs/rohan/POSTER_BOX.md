@@ -7,7 +7,7 @@ Drop-in content for `docs/swaraj/poster.tex` Blocks 1 and 2 (each sized to fit c
 ## Block 1: Motivation & Bottlenecks (LaTeX)
 
 ```latex
-\textbf{Original BEACON} allocates 2--8 bits per layer via a shared-$\mu$ Bose--Einstein solver, but leaves two costly bottlenecks:
+\textbf{Original BEACON} allocates 3--8 bits per layer (plus a 16-bit core) via a shared-$\mu$ Bose--Einstein solver, but leaves two costly bottlenecks:
 \begin{itemize}
   \item \textbf{Expensive 16-bit protected core:} Locking the first $\lceil 0.1L \rceil$ layers in FP16 consumes \textbf{0.93\,GB} on Qwen2.5-7B (2 layers) and \textbf{1.31\,GB} on Mistral-7B / Llama-3.1-8B (3 layers).
   \item \textbf{Fragile 3-bit MLPs:} Allowing floor $p{=}2$ leaves 18--20 MLP layers at 3 bits (GSM8K allocation), hurting multi-step reasoning.
@@ -34,7 +34,8 @@ Block-512 (no clip) & 72.74 & \textbf{12.0} \\
 \bottomrule
 \end{tabular}
 \end{center}
-Tensor-wide percentile clipping clips structured weight channels; Block-512 stretches min/max grids too far. Keeping \textbf{Block-128 + FP16 metadata + no clipping + GPTQ} recovers full accuracy on 7B--8B.
+{\footnotesize \textit{Earlier local runs; raw log not committed (documented in \texttt{docs/PROJECT\_CONTEXT.md} \S4.1).}}\\[0.3em]
+Tensor-wide percentile clipping clips structured weight channels; Block-512 stretches min/max grids too far. Keeping \textbf{Block-128 + FP16 metadata + no clipping + GPTQ} keeps 95--102\% of matched-FP16 quality on 7B--8B.
 ```
 
 ---
