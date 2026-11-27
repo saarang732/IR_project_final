@@ -100,6 +100,19 @@ Every number printed on the poster was checked against this file and the raw JSO
 | 9 | Storage chart legend covers the Llama "7.49G" label. | Rohan |
 | 10 | Blocks 1, 2 (Rohan) and 4 (Rishabh) are still placeholders. Re-check their numbers once filled. | Rohan, Rishabh |
 
+## 3c. Re-check at `b8d59fb` (main) + PR #2 (`5486248`), 2026-11-27
+
+- **8 RESOLVED.** `gb_mean` now skips missing tasks. Regenerated `fig_pareto_sw.pdf` shows the BEACON-SW stars at about (37.8%, 101.7%) Qwen, (30.0%, 97.7%) Mistral, (37.0%, 95.3%) Llama.
+- **9 RESOLVED.** Storage chart legend moved above the plot; "7.49G" is readable. Bar values unchanged.
+- **Block 4 (Rishabh, PR #2): PASS.** 4-6 bits per Mistral layer (`proj_bit_histogram` 4:210, 6:14), Block-128 GPTQ, six FP16 super weights, 4.354 GB, -26.18%, GSM8K 30% = FP16 on 50 examples. PR touches only `docs/rishabh/`; safe to merge.
+- **Blocks 1-2 (Rohan, `docs/rohan/POSTER_BOX.md`): 3 corrections needed before pasting.**
+
+| # | Issue | Fix |
+|:---:|:---|:---|
+| 11 | Block 1 says Original BEACON allocates "2--8 bits per layer". With floor p=2, `QUANTA_TO_BITS[2] = 3`, so the minimum is 3 bits (plus the 16-bit core). | "3--8 bits per layer (plus a 16-bit core)". |
+| 12 | Block 2's Qwen2.5-0.5B table (PPL 48.40 / 53.30 / 72.74 / 54.28; SST-2 90 / 92 / 0 / 12 / 92) has no committed log or JSON; its only source is `docs/PROJECT_CONTEXT.md` §4.1. | Commit the original run log/JSON if available. Otherwise add a caption line: "Earlier local runs on Qwen2.5-0.5B (50 SST-2 samples); reported in PROJECT\_CONTEXT.md, raw log not committed." |
+| 13 | Block 2's last sentence says the fix "recovers full accuracy on 7B--8B". Measured retention is 95.3-101.7% of matched FP16. | "keeps 95--102\% of matched-FP16 quality on 7B--8B". |
+
 ## 4. Known limitations to state on the poster / in Q&A
 - Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. One question = 2 points on 50-sample tasks, so gaps of 2-4 points are within noise.
 - Mistral-Instruct-v0.1 GSM8K is 30% for both FP16 and BEACON-SW: a property of the model on this harness, not a quantization loss.
@@ -115,6 +128,8 @@ Every number printed on the poster was checked against this file and the raw JSO
 - [x] Raw JSONs, `figures/`, `tables/tab_main.tex`, `tables/tab_ablation*.tex`, `TRACKER.md`, `RESULTS_SUMMARY.md` signed off
 - [x] Should-fix 5-6 (Swaraj) resolved in `8b7fa29`
 - [x] Poster PDF (`8b7fa29`) numbers checked: all printed numbers pass
-- [ ] Must-fix 8 (Pareto stars) resolved and re-checked
-- [ ] Blocks 1, 2, 4 filled and re-checked
+- [x] Must-fix 8 (Pareto stars) and 9 (legend) resolved and re-checked (`b8d59fb`)
+- [x] Block 4 text checked (PR #2)
+- [ ] Blocks 1-2 corrections 11-13 (Rohan)
+- [ ] Swaraj recompiles with blocks 1, 2, 4 and the regenerated figures; final PDF re-checked
 - [ ] Final sign-off by Saarang
