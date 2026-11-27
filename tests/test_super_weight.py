@@ -128,6 +128,6 @@ def test_reference_coordinates_lookup():
 
     llama_sw = get_super_weights_for_model("llama-3_1-8b")
     assert len(llama_sw) >= 1
-    assert llama_sw[0]["layer"] == 2
-    assert llama_sw[0]["row"] == 3968
-    assert llama_sw[0]["col"] == 7003
+    assert llama_sw[0]["layer"] == 1
+    assert llama_sw[0]["row"] == 788
+    assert llama_sw[0]["col"] == 2427

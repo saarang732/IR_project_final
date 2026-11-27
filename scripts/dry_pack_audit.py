@@ -19,11 +19,15 @@ import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from beacon_sw.packer import audit_packed_storage
+from scripts.run_gpu_suite import solve_layer_bits
 
 
 def run_dry_pack_audit():
     models = ["qwen-2.5-7b", "mistral-7b", "llama-3_1-8b"]
     tasks = ["sst2", "squad_v2", "gsm8k", "summarization"]
+
+    with open("configs/beacon_sw/final.json") as f:
+        final_cfg = json.load(f)
 
     print("=" * 85)
     print("                 PHASE 3: DRY-PACK STORAGE AUDIT CHECKPOINT")
@@ -34,34 +38,27 @@ def run_dry_pack_audit():
     for model in models:
         with open(f"data/{model}__BOSESIR__audit.json") as f:
             bose_audit = json.load(f)
-        with open(f"data/{model}__BOSESIR.json") as f:
-            bose = json.load(f)
+
+        sw_assigned, _ = solve_layer_bits(model, final_cfg)
+        sw_audit = audit_packed_storage(
+            model_key=model,
+            assigned_bits=sw_assigned,
+            block_size=final_cfg["block_size"],
+            meta_dtype=final_cfg["meta_dtype"],
+            protected_core_layers=final_cfg.get("protected_core_layers", 0),
+            preserved_super_weights_count=6,
+        )
+        sw_gb = sw_audit["total_packed_gb"]
 
         orig_gb_list = []
-        sw_gb_list = []
 
         print(f"\n--- MODEL: {model.upper()} ---")
 
-        # Evaluate across tasks
         for task in tasks:
             tdata = bose_audit["bosesir"][task]
             per_layer = tdata["per_layer"]
             n_core = len(tdata["core_layers"])
 
-            assigned_bits = {}
-            for l in per_layer:
-                l_idx = l["layer_idx"]
-                for p_name, b in l["assigned_bits_per_proj"].items():
-                    ptype = p_name.split(".")[-1]
-                    # If it was in the core, the original logged bits were 16.
-                    # For BEACON-SW with core dissolved, we allocate based on n_l quanta (or 4 bits)
-                    if l["is_core_layer"]:
-                        # Quantized level: default to 4 bits or layer quanta
-                        assigned_bits[(l_idx, ptype)] = 4
-                    else:
-                        assigned_bits[(l_idx, ptype)] = b
-
-            # 1. Original BEACON accounting
             orig_audit = audit_packed_storage(
                 model_key=model,
                 assigned_bits={
@@ -73,25 +70,11 @@ def run_dry_pack_audit():
                 protected_core_layers=n_core,
                 preserved_super_weights_count=0
             )
-
-            # 2. BEACON-SW accounting (dissolved core = 0, block 512, fp16 meta, 2 super weights)
-            sw_audit = audit_packed_storage(
-                model_key=model,
-                assigned_bits=assigned_bits,
-                block_size=512,
-                meta_dtype="fp16",
-                protected_core_layers=0,
-                preserved_super_weights_count=2
-            )
-
             orig_gb = orig_audit["total_packed_gb"]
-            sw_gb = sw_audit["total_packed_gb"]
-            pct_saved = 100.0 * (orig_gb - sw_gb) / orig_gb
-
             orig_gb_list.append(orig_gb)
-            sw_gb_list.append(sw_gb)
 
             if task == "gsm8k":
+                pct_saved = 100.0 * (orig_gb - sw_gb) / orig_gb
                 print(f"Task: {task:12s} | Original: {orig_gb:.4f} GB | BEACON-SW: {sw_gb:.4f} GB | Saved: {pct_saved:.2f}%")
                 print("  Byte Breakdown (BEACON-SW vs Original):")
                 print(f"    Weight payload:       {sw_audit['weight_payload_bytes'] / 1e9:.4f} GB  (orig: {orig_audit['weight_payload_bytes'] / 1e9:.4f} GB)")
@@ -102,14 +85,13 @@ def run_dry_pack_audit():
                 print(f"    Embeddings & Norms:   {sw_audit['embeddings_and_norms_bytes'] / 1e9:.4f} GB")
 
         mean_orig = float(np.mean(orig_gb_list))
-        mean_sw = float(np.mean(sw_gb_list))
-        mean_pct = 100.0 * (mean_orig - mean_sw) / mean_orig
+        mean_pct = 100.0 * (mean_orig - sw_gb) / mean_orig
         results[model] = {
             "orig_mean_gb": mean_orig,
-            "sw_mean_gb": mean_sw,
+            "sw_mean_gb": sw_gb,
             "mean_pct_saved": mean_pct
         }
-        print(f"\n=> {model} Summary: Mean Original = {mean_orig:.3f} GB -> Mean BEACON-SW = {mean_sw:.3f} GB | Reduction = {mean_pct:.2f}%")
+        print(f"\n=> {model} Summary: Mean Original = {mean_orig:.3f} GB -> BEACON-SW = {sw_gb:.3f} GB | Reduction = {mean_pct:.2f}%")
 
     print("\n" + "=" * 85)
     print("                      CHECKPOINT VERIFICATION SUMMARY")
