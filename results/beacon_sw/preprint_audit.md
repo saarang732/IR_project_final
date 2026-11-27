@@ -1,0 +1,86 @@
+# BEACON-SW Pre-Print Audit (Saarang, Track 6)
+
+**Audited commit:** `404f8e5` (main, after merging saarang, hitansh, naitik, rizsahay, swaraj)
+**Date:** 2026-11-27
+**Tests:** `PYTHONPATH=. pytest tests/` -> 12 passed
+**Rule applied:** every number on the poster must trace to a committed JSON in `results/beacon_sw/` or `data/`.
+
+**Status: NOT YET SIGNED OFF.** 3 must-fix items and 4 should-fix items below. Re-audit after they are fixed.
+
+---
+
+## 1. Checks that PASS
+
+### Raw JSON checkpoints
+| Check | Qwen2.5-7B | Mistral-7B | Llama-3.1-8B |
+|:---|:---:|:---:|:---:|
+| All 4 tasks measured (sst2, gsm8k, squad_v2, summarization) | PASS | PASS | PASS |
+| `fp16_matched` present for all 4 tasks | PASS | PASS | PASS |
+| Per-task `weights_gb` = audited packed size | 5.764 PASS | 4.354 PASS | 5.946 PASS |
+| `results/` and `data/` copies identical | PASS | PASS | PASS |
+| Frozen config (p=3, c=7, rho=0.45, Block-128, FP16 meta, no clip) | PASS | PASS | PASS (N_F 100.8) |
+| SW dictionary = 48 B (top-6) | PASS | PASS | PASS |
+
+### Storage (vs Original BEACON four-task average, `layer_bit_forensics.json`)
+| Model | Original | BEACON-SW | Saved | b/w |
+|:---|:---:|:---:|:---:|:---:|
+| Qwen2.5-7B | 6.980 GB | 5.764 GB | -17.42% | 6.05 |
+| Mistral-7B | 5.899 GB | 4.354 GB | -26.18% | 4.81 |
+| Llama-3.1-8B | 7.486 GB | 5.946 GB | -20.58% | 5.92 |
+
+Byte breakdown (core / metadata / payload saved): Qwen 0.932 / 0.175 / 0.109 GB, Mistral 1.309 / 0.177 / 0.059 GB, Llama 1.309 / 0.177 / 0.055 GB. Sums match the totals.
+
+### Accuracy retention vs matched FP16 (mean of 4 tasks)
+Qwen **101.7%**, Mistral **97.7%**, Llama **95.3%**. Matches `tables/tab_main.tex` "retained" column and the Pareto plot logic (`get_sw_retention` uses `fp16_matched`).
+
+### Ablation (`ablation_qwen25_7b.json`, `tab_ablation.tex`, `tab_ablation_poster.tex`)
+All 5 rows match the JSON: 6.995 / 6.358 / 6.358 / 6.001 / 5.764 GB; SST-2 92.75 / 96 / 96 / 58 / 98; GSM8K 72 / 76 / 72 / 0 / 78. Row 5 equals the main Qwen run (98 / 78).
+
+### Super-weight forensics (`layer_bit_forensics.json`, `sw_collapse_logs.md`)
+- 3-bit MLP layers on GSM8K allocation: Qwen 18 -> 0, Mistral 19 -> 0, Llama 20 -> 0 (17-20 across all tasks). PASS
+- Core removed: 0.93 / 1.31 / 1.31 GB. PASS
+- Mistral-7B base L1 [2070, 7310]: PPL 6.42 -> 4,300.98 (670x), restored 6.42. Instruct: Mistral 8.74 -> 9.69, Qwen 7.24 -> 8.38. PASS
+
+### Poster (`docs/swaraj/poster.tex`) numbers checked
+Block 3 (collapse box, 3-bit tiles), block 5 storage table, block 7 ablation table + takeaways, and `docs/hitansh/POSTER_BOX.md` byte breakdown: all PASS.
+
+### Docs
+`TRACKER.md` and `RESULTS_SUMMARY.md` contain no unbacked metrics (old "85.75 vs 86.50" GSM8K, 5.90 GB, Block-512 numbers all removed).
+
+---
+
+## 2. MUST FIX before print
+
+| # | Issue | Evidence | Owner | Fix |
+|:---:|:---|:---|:---:|:---|
+| 1 | **Storage chart shows wrong numbers.** Qwen 6.99 -> 5.76 (-17.6%), Mistral 5.91 -> **4.38 (-25.9%)**, Llama 7.51 -> 5.95 (-20.8%). Audited: -17.42% / **4.354 (-26.18%)** / -20.58%. | `plot_results.py` builds the Original bar from the GSM8K task only (not the 4-task average) and recomputes the BEACON-SW allocation with a simplified rule (`attn = max(4, mlp)`) instead of reading the measured storage. | Rohan | Read both bars from `results/beacon_sw/layer_bit_forensics.json` (`original_beacon_by_task` mean and `beacon_sw.storage`), regenerate `fig_storage_breakdown`. |
+| 2 | **Qwen b/w in `tab_main.tex` is 6.08, should be 6.05.** | Table averages per-task `weights_gb` including a stale `icd10` entry (5.902 GB), giving 5.791 GB. Same cause as the top-level `weights_gb = 5.791` in the Qwen JSON. | Rohan | Remove the empty `icd10` entry from `results/` and `data/qwen-2.5-7b__BEACON_SW.json` and set top-level `weights_gb` to 5.764 (same fix Hitansh applied to Llama), then regenerate `tab_main.tex` and the Pareto plot. |
+| 3 | **`tab_main.tex` mixes harnesses in the same column.** BEACON-SW rows use the new harness (2-shot answerable SQuAD, 4-shot GSM8K), the FP16/INT8/INT4/BEACON rows use the old logged harness. Example: Qwen SQuAD BEACON-SW 75.4 vs FP16 36.7. | This is the 205% artifact the matched FP16 runs were added to avoid. The "retained" column is correct; the raw score columns invite a wrong comparison. | Rohan / Swaraj | Either add the matched FP16 row per model (from `fp16_matched`) directly under BEACON-SW and footnote that rows above it use the earlier harness, or show only the "retained" column for BEACON-SW on the poster. |
+
+---
+
+## 3. SHOULD FIX
+
+| # | Issue | Owner |
+|:---:|:---|:---:|
+| 4 | Old Llama coordinates still hard-coded: `beacon_sw/super_weight.py` lines 28-33 (L2 [3968, 7003], L1 [2048, 5120]), `tests/test_super_weight.py` line 132, `docs/HITANSH.md` line 14. Measured: L1 [788, 2427]. Tests still pass because they assert the old value. | Rohan (code/tests), Hitansh (doc) |
+| 5 | Ablation JSON descriptions stale: Row 2 says "(expected collapse)", Row 5 does not mention GPTQ; no `quant_method` field (RTN vs GPTQ only stated in `ablation.py` comments). | Swaraj |
+| 6 | Poster block 7, "No core needed" bullet: soften to "Removing the core did not break Qwen2.5-7B" (ablation is Qwen only). Block 5 slot still a placeholder; paste from `docs/hitansh/POSTER_BOX.md`. | Swaraj |
+| 7 | `scripts/dry_pack_audit.py` still uses Block-512 + 2 SW; its "Qwen FAILED 14.71%" output must not be quoted. | Rohan |
+
+---
+
+## 4. Known limitations to state on the poster / in Q&A
+- Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. One question = 2 points on 50-sample tasks, so gaps of 2-4 points are within noise.
+- Mistral-Instruct-v0.1 GSM8K is 30% for both FP16 and BEACON-SW: a property of the model on this harness, not a quantization loss.
+- Ablation Row 1 is the logged baseline from an earlier harness; Rows 2-5 are matched with each other, not with Row 1.
+- Row 5 changes several settings at once (p=3, rho=0.45, FP16 meta, GPTQ): it shows the combined system, not one isolated cause.
+- SW preservation made no measurable accuracy difference on the Instruct models; single-weight collapse is shown only on base Mistral-7B.
+- Adaptive Weight Decay is cited as related/future work only. BEACON-SW is 100% PTQ.
+
+---
+
+## 5. Sign-off
+- [ ] Must-fix 1-3 resolved and re-audited
+- [ ] Final poster PDF numbers re-checked against this file
+- [ ] Signed off by Saarang

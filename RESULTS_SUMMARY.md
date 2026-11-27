@@ -41,19 +41,19 @@ BEACON-SW and FP16 are scored with the same prompts and samples (`fp16_matched`)
 | | SQuAD v2 (F1 / EM) | **84.59 / 71.11** | 87.67 / 73.33 | 96.5% (F1) |
 | | CNN/DM (ROUGE-L) | **22.41** | 24.31 | 92.2% |
 
-Sources: `results/beacon_sw/qwen-2.5-7b__BEACON_SW.json` (commit `07a1a48`; all four Qwen tasks record `weights_gb = 5.764`) and `results/beacon_sw/mistral-7b__BEACON_SW.json` (Rishabh, branch `rizsahay`; all four tasks record `weights_gb = 4.354`) and `results/beacon_sw/llama-3_1-8b__BEACON_SW.json` (Hitansh, branch `hitansh`; all four tasks record `weights_gb = 5.946`). Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. Mistral-Instruct-v0.1's low absolute GSM8K (30%) is the model's own FP16 level on this harness, not a quantization loss. With 50-example tasks one question equals 2 points, so gaps of 2–4 points are within sampling noise.
+Sources: `results/beacon_sw/qwen-2.5-7b__BEACON_SW.json` (commit `07a1a48`; all four Qwen tasks record `weights_gb = 5.764`) and `results/beacon_sw/mistral-7b__BEACON_SW.json` (Rishabh; all four tasks record `weights_gb = 4.354`) and `results/beacon_sw/llama-3_1-8b__BEACON_SW.json` (Hitansh; all four tasks record `weights_gb = 5.946`). Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. Mistral-Instruct-v0.1's low absolute GSM8K (30%) is the model's own FP16 level on this harness, not a quantization loss. With 50-example tasks one question equals 2 points, so gaps of 2–4 points are within sampling noise.
 
 ---
 
 ## 3. Storage Breakdown: Where Did the Bytes Go?
 
-Comparing **Original BEACON** vs. **BEACON-SW** on Qwen2.5-7B:
+Comparing **Original BEACON** (four-task average, `results/beacon_sw/layer_bit_forensics.json`) vs. **BEACON-SW** on Qwen2.5-7B:
 - **16-bit Protected Core:** Saved **0.932 GB** by dissolving layers 0–1 into quantized layers, protected by the sparse super-weight dictionary.
 - **Blockwise Metadata:** **0.379 GB -> 0.204 GB** (-0.175 GB) by keeping Block-128 but storing scales/mins in FP16 instead of FP32 (0.50 -> 0.25 b/w overhead).
 - **Sparse Super-Weight Footprint:** **48 bytes** (top-6 super weights x 8 B), recorded in both the main runs and the ablation JSON.
-- **Quantized Weight Payload:** **3.503 GB -> 3.379 GB** (-0.124 GB): p=3 floor (no 3-bit MLPs) with rho=0.45 budget.
+- **Quantized Weight Payload:** **3.488 GB -> 3.379 GB** (-0.109 GB): p=3 floor (no 3-bit MLPs) with rho=0.45 budget, now also covering the former core layers.
 - **3-Bit Elimination:** Original BEACON assigned 3 bits to 17–18 Qwen MLP layers (18–20 on Mistral and Llama); BEACON-SW's p=3 floor leaves **0** sub-4-bit layers on all three models.
-- **Net Storage Impact:** 6.995 GB (Row 1 recomputed) -> **5.764 GB** (-1.231 GB); **-17.42%** vs logged Original BEACON 6.980 GB.
+- **Net Storage Impact:** 6.980 GB -> **5.764 GB** (-1.216 GB = 0.932 core + 0.175 metadata + 0.109 payload), **-17.42%**. Mistral and Llama: 1.309 GB core + 0.177 GB metadata + 0.059 / 0.055 GB payload.
 
 ---
 
@@ -67,13 +67,13 @@ Comparing **Original BEACON** vs. **BEACON-SW** on Qwen2.5-7B:
 
 Zeroing one scalar collapses the **base** Mistral model (Yu et al.'s coordinate, reproduced). The Instruct models we benchmark are far more robust, so we do not claim single-weight collapse for them.
 
-Source: `results/beacon_sw/layer_bit_forensics.json` + `sw_collapse_logs.md` (Naitik, branch `naitik`).
+Source: `results/beacon_sw/layer_bit_forensics.json` + `sw_collapse_logs.md` (Naitik).
 
 ---
 
 ## 4. Component Ablation on Qwen2.5-7B (5 Rows)
 
-Measured on Kaggle T4 x2, 50 samples/task, top-6 super weights (48 B). Source: `results/beacon_sw/ablation_qwen25_7b.json` (Swaraj, branch `swaraj`). "% Saved" is relative to Row 1 (6.995 GB).
+Measured on Kaggle T4 x2, 50 samples/task, top-6 super weights (48 B). Source: `results/beacon_sw/ablation_qwen25_7b.json` (Swaraj). "% Saved" is relative to Row 1 (6.995 GB).
 
 | Row | Configuration | Quantizer | Core (16b) | SW Preserved | Block / Meta | $(p,c)$ | Packed GB | % Saved | b/w | SST-2 | GSM8K |
 |:---:|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
