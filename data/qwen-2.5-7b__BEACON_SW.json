@@ -3,7 +3,7 @@
   "repo_id": "Qwen/Qwen2.5-7B-Instruct",
   "condition": "BEACON_SW",
   "timestamp": 1795285672.3179245,
-  "weights_gb": 5.791413392000001,
+  "weights_gb": 5.763739184,
   "weights_fp16_equivalent_gb": 15.23123328,
   "beacon_sw": {
     "sst2": {
@@ -97,27 +97,6 @@
         "max_thermal_bits": 8,
         "mu": -3.7220106401528947,
         "N_F": 88.2
-      }
-    },
-    "icd10": {
-      "task_metrics": {},
-      "weights_gb": 5.902110224,
-      "weights_fp16_equivalent_gb": 15.23123328,
-      "compression": {
-        "actual_stored_weights_gb": 5.902110224,
-        "fp16_equivalent_weights_gb": 15.23123328,
-        "compression_ratio_vs_fp16_equivalent": 0.3875004811166546,
-        "space_saved_pct_vs_fp16_equivalent": 61.24995188833454,
-        "effective_avg_bits_per_weight": 6.200112636147392
-      },
-      "bit_assignment_summary": {
-        "n_core_16bit_layers": 0,
-        "n_thermal_layers": 28,
-        "mean_thermal_bits": 4.5,
-        "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.928818317774262,
-        "N_F": 98.0
       }
     }
   },
@@ -213,27 +192,6 @@
         "max_thermal_bits": 8,
         "mu": -3.7220106401528947,
         "N_F": 88.2
-      }
-    },
-    "icd10": {
-      "task_metrics": {},
-      "weights_gb": 5.902110224,
-      "weights_fp16_equivalent_gb": 15.23123328,
-      "compression": {
-        "actual_stored_weights_gb": 5.902110224,
-        "fp16_equivalent_weights_gb": 15.23123328,
-        "compression_ratio_vs_fp16_equivalent": 0.3875004811166546,
-        "space_saved_pct_vs_fp16_equivalent": 61.24995188833454,
-        "effective_avg_bits_per_weight": 6.200112636147392
-      },
-      "bit_assignment_summary": {
-        "n_core_16bit_layers": 0,
-        "n_thermal_layers": 28,
-        "mean_thermal_bits": 4.5,
-        "min_thermal_bits": 4,
-        "max_thermal_bits": 8,
-        "mu": -2.928818317774262,
-        "N_F": 98.0
       }
     }
   },
