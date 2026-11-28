@@ -1,123 +1,222 @@
 % =============================================================================
-% BEACON-SW -- shared 6-person A0 poster (landscape, 3 columns)
-% Layout follows docs/POSTER_PLAN.md Section 1 exactly. Master assembler: Swaraj.
+% BEACON-SW -- shared 6-person A0 poster (landscape)
+% Layout: column 1 = blocks 1-3 | column 2 = blocks 4-5 beside 6-7 | block 8 = bottom strip.
+% Master assembler: Swaraj.
 %
+% Pareto + storage charts: poster copies in figures/*_poster.pdf, made by make_poster_figs.py
+% (same data and plotting code as figures/, set in the poster font).
 % Build (from repo root):   cd docs/swaraj && tectonic poster.tex
-%   or Overleaf (pdfLaTeX): upload the repo, set docs/swaraj/poster.tex as main file.
+%   or Overleaf (pdfLaTeX or XeLaTeX): set docs/swaraj/poster.tex as main file.
 %
 % ZERO-FABRICATION RULE: every number here is either \input from tables/ (generated
-% from GPU checkpoints) or copied from a verified repo source cited in a comment.
-% Unmeasured values stay "--" / Pending. Each owner edits ONLY their own \block
-% and replaces their \slot{...}{...} placeholder with real content.
+% from GPU checkpoints) or copied verbatim from the owner's audited POSTER_BOX.md
+% (docs/<name>/POSTER_BOX.md). Only layout/typography is done here.
 % Readability (POSTER_PLAN): body >= 24pt, headers >= 42pt, title >= 72pt.
 % =============================================================================
-\documentclass[25pt, a0paper, landscape, margin=0mm, innermargin=18mm,
-               blockverticalspace=6mm, colspace=12mm]{tikzposter}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,booktabs,graphicx,colortbl,array,multirow}
+\documentclass[25pt, a0paper, landscape, margin=0mm, innermargin=14mm,
+               blockverticalspace=4mm, colspace=9mm, subcolspace=0mm]{tikzposter}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage[default,semibold]{sourcesanspro}
+\usepackage[italic]{mathastext}
+\usepackage{amsmath,amssymb,booktabs,graphicx,colortbl,array,multirow,ragged2e,enumitem}
+\usepackage[most]{tcolorbox}
 \graphicspath{{../../figures/}{figures/}}
+\tikzposterlatexaffectionproofoff
 
 % ---- Team palette (matches beacon_sw/plot_results.py) -----------------------
 \definecolor{beaconteal}{HTML}{0d9488}    % BEACON-SW highlight
+\definecolor{beacondeep}{HTML}{0b5f58}    % darker teal for banner gradient
 \definecolor{beaconbg}{HTML}{f0fdfa}      % light callout background
 \definecolor{beaconcrimson}{HTML}{a3195b} % Original BEACON
 \definecolor{corered}{HTML}{d0453a}       % protected-core overhead
 \definecolor{metaorange}{HTML}{e07b39}    % metadata / Fermi-Dirac
 \definecolor{payloadnavy}{HTML}{3f6fa6}   % quantized payload / INT4
+\definecolor{pagebg}{HTML}{e9f1f0}        % poster background
+\definecolor{ink}{HTML}{1f2a30}           % body text
+\definecolor{muted}{HTML}{5b6b70}         % captions / notes
+\definecolor{cardline}{HTML}{c9dcd9}      % card border
 
 \definecolorstyle{BeaconSW}{}{
-  \colorlet{backgroundcolor}{white}
+  \colorlet{backgroundcolor}{pagebg}
   \colorlet{framecolor}{beaconteal}
   \colorlet{titlefgcolor}{white}
   \colorlet{titlebgcolor}{beaconteal}
-  \colorlet{blocktitlebgcolor}{white}
-  \colorlet{blocktitlefgcolor}{beaconteal}
+  \colorlet{blocktitlebgcolor}{beaconteal}
+  \colorlet{blocktitlefgcolor}{white}
   \colorlet{blockbodybgcolor}{white}
-  \colorlet{blockbodyfgcolor}{black}
+  \colorlet{blockbodyfgcolor}{ink}
   \colorlet{innerblocktitlebgcolor}{beaconcrimson}
   \colorlet{innerblocktitlefgcolor}{white}
   \colorlet{innerblockbodybgcolor}{beaconbg}
-  \colorlet{innerblockbodyfgcolor}{black}
-  \colorlet{notefgcolor}{black}
+  \colorlet{innerblockbodyfgcolor}{ink}
+  \colorlet{notefgcolor}{ink}
   \colorlet{notebgcolor}{beaconbg}
   \colorlet{notefrcolor}{beaconteal}
 }
 \usetheme{Simple}
 \usecolorstyle{BeaconSW}
-% Same as tikzposter's Minimal block style, with tighter inner padding so all blocks fit on A0.
-\defineblockstyle{CompactMinimal}{
+
+% ---- Full-bleed banner --------------------------------------------------------
+\definetitlestyle{Banner}{
+  width=\paperwidth, roundedcorners=0, linewidth=0pt, innersep=6mm,
+  titletotopverticalspace=0mm, titletoblockverticalspace=7mm,
+  titlegraphictotitledistance=0mm, titletextscale=1
+}{
+  \shade[left color=beacondeep, right color=beaconteal]
+    (\titleposleft,\titleposbottom) rectangle (\titleposright,\titlepostop);
+  \fill[metaorange] (\titleposleft,\titleposbottom) rectangle (\titleposright,\titleposbottom+5mm);
+}
+\usetitlestyle{Banner}
+
+% ---- Card blocks: teal header bar, white body, thin border -----------------
+\defineblockstyle{Card}{
     titlewidthscale=1, bodywidthscale=1, titleleft,
     titleoffsetx=0pt, titleoffsety=0pt, bodyoffsetx=0pt, bodyoffsety=0pt,
-    bodyverticalshift=0pt, roundedcorners=0, linewidth=0.2cm,
-    titleinnersep=5mm, bodyinnersep=6mm
+    bodyverticalshift=0pt, roundedcorners=16, linewidth=0pt,
+    titleinnersep=2.5mm, bodyinnersep=5mm
 }{
-    \begin{scope}[line width=\blocklinewidth, rounded corners=\blockroundedcorners]
-       \ifBlockHasTitle
-           \draw[draw=none] (blockbody.south west) rectangle (blocktitle.north east);
-           \draw[color=blocktitlebgcolor, loosely dashed] (blocktitle.south west) -- (blocktitle.south east);
-       \else
-           \draw[draw=none] (blockbody.south west) rectangle (blockbody.north east);
-       \fi
-    \end{scope}
+  \ifBlockHasTitle
+    \fill[white, rounded corners=\blockroundedcorners]
+      (blockbody.south west) rectangle (blocktitle.north east);
+    \fill[blocktitlebgcolor, rounded corners=\blockroundedcorners]
+      (blocktitle.south west) rectangle (blocktitle.north east);
+    \fill[blocktitlebgcolor] (blocktitle.south west) rectangle (blocktitle.east);
+    \draw[cardline, line width=1.6pt, rounded corners=\blockroundedcorners]
+      (blockbody.south west) rectangle (blocktitle.north east);
+  \else
+    \fill[white, rounded corners=\blockroundedcorners]
+      (blockbody.south west) rectangle (blockbody.north east);
+    \draw[cardline, line width=1.6pt, rounded corners=\blockroundedcorners]
+      (blockbody.south west) rectangle (blockbody.north east);
+  \fi
 }
-\useblockstyle{CompactMinimal}
+\useblockstyle{Card}
 
-% Title >= 72pt, authors, key stat
-\settitle{\centering\color{titlefgcolor}
-  \parbox{0.99\paperwidth}{\centering
-  {\fontsize{72}{86}\fontseries{b}\selectfont BEACON-SW: Pushing LLM Compression 17--26\% Beyond BEACON via Super-Weight Isolation\par}\vspace{0.3em}
-  {\fontsize{40}{50}\selectfont Rohan \quad Hitansh \quad Rishabh \quad Swaraj \quad Naitik \quad Saarang
-   \qquad\textbar\qquad \textbf{Strictly post-training quantization (PTQ)}: zero training, zero QAT, zero gradient updates\par}}}
-% Title range verified by Saarang's audit (RESULTS_SUMMARY.md): -17.42% to -26.18%.
-\title{BEACON-SW}
+% Block header: number badge, title (>= 42pt), presenter tag.
+\newcommand{\badge}[1]{\tikz[baseline=(b.base)]\node[anchor=base, minimum width=0pt, circle, fill=white, inner sep=0pt,
+  minimum size=1.25em, text=beaconteal, font=\bfseries](b){#1};}
+\newcommand{\bt}[2]{{\fontsize{42}{50}\selectfont\bfseries\badge{#1}\hspace{0.45em}#2}}
 
-% Block headers >= 42pt
-\newcommand{\bt}[1]{{\fontsize{42}{50}\selectfont\bfseries #1}}
+% No word breaks: ragged-right poster text
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+% Body typography: 24pt body (>= 24pt rule) on slightly tighter poster leading
+\renewcommand{\normalsize}{\fontsize{24}{26.5}\selectfont}
+\renewcommand{\small}{\fontsize{20}{23}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{18}{21}\selectfont}
+\setlength{\parskip}{0.3em}
+\setlist[itemize]{leftmargin=1.05em, itemsep=0.2em, topsep=0.2em, parsep=0pt,
+  label={\color{beaconteal}\textbullet}}
+\newcommand{\fnote}[1]{{\small\color{muted}#1\par}}
+\newcommand{\figcap}[1]{{\small\color{muted}\centering #1\par}}
+\newcommand{\subhead}[1]{{\color{beaconteal}\bfseries #1}\par}
+% Side-by-side comparison panel
+\newtcolorbox{panel}[1]{enhanced, colback=#1!6!white, colframe=#1, boxrule=1.2pt, arc=2mm,
+  left=4mm, right=4mm, top=2mm, bottom=2mm, fontupper=\RaggedRight, equal height group=cmp,
+  segmentation hidden, space to upper, middle=1mm}
+\newcommand{\hl}[1]{\textbf{\color{beaconteal}#1}}
+\setlength{\aboverulesep}{0.25ex}\setlength{\belowrulesep}{0.4ex}
+\renewcommand{\arraystretch}{1.0}
+
+% Callout box (light teal, left accent rule)
+\newtcolorbox{callout}[1][]{enhanced, breakable=false, colback=beaconbg, colframe=beaconteal,
+  boxrule=0pt, leftrule=3.5mm, arc=2mm, outer arc=2mm, left=6mm, right=6mm, top=2mm, bottom=2mm,
+  before skip=0.4em, after skip=0.25em, fontupper=\RaggedRight, #1}
+
+\newcommand{\asep}{\enspace{\color{white!65!beaconteal}\textbullet}\enspace}
+% Headline stat chip for the banner
+\newcommand{\chip}[2]{\tikz[baseline=(c.base)]\node[anchor=base, minimum width=0pt, minimum height=0pt, line width=0pt, fill=white, rounded corners=10pt,
+  inner xsep=0.7em, inner ysep=0.35em, text=ink](c){{\fontsize{40}{44}\selectfont\bfseries\color{beaconteal}#1}%
+  \hspace{0.3em}{\fontsize{25}{28}\selectfont #2}};}
 
 % tables/*.tex are written as table* floats; render them inline on the poster.
 \renewenvironment{table*}[1][]{\def\caption##1{}\def\label##1{}}{}
 
-% Placeholder for teammate slots (delete once real content is dropped in).
-\newcommand{\slot}[2]{%
-  \begin{center}\fcolorbox{beaconteal}{beaconbg}{\parbox{0.93\linewidth}{\centering
-  \textbf{\color{beaconteal}Slot owner: #1}\\[0.3em]\raggedright #2}}\end{center}}
+% Title >= 72pt, authors, key stats. Title range verified by Saarang's audit
+% (RESULTS_SUMMARY.md): -17.42% to -26.18%. Chips are block 8's audited numbers.
+\settitle{\centering\color{white}
+  {\fontsize{74}{84}\fontseries{b}\selectfont BEACON-SW: Pushing LLM Compression 17--26\% Beyond BEACON via Super-Weight Isolation\par}
+  \vspace{0.45em}
+  {\fontsize{36}{42}\selectfont Rohan\asep Hitansh\asep Rishabh\asep Swaraj\asep Naitik\asep Saarang}\hspace{1.6em}%
+  \chip{17--26\%}{smaller than Original BEACON}\hspace{0.8em}%
+  \chip{30--38\%}{of FP16 storage}\hspace{0.8em}%
+  \chip{95--102\%}{of matched-FP16 quality}\hspace{0.8em}%
+  \chip{100\%}{post-training (PTQ)}\par\vspace{0.2em}}
+\title{BEACON-SW}
 
 \begin{document}
-\maketitle[width=0.98\paperwidth]
+\maketitle[width=\paperwidth]
 
 \begin{columns}
 % =============================== COLUMN 1 ====================================
-\column{0.32}
-\block{\bt{1. Motivation \& Bottlenecks} \hfill {\fontsize{30}{36}\selectfont (Rohan)}}{
-\slot{Rohan (Day 2)}{
+\column{0.335}
+\block{\bt{1}{Motivation \& Bottlenecks}}{\RaggedRight
+% Block 1: verbatim from docs/rohan/POSTER_BOX.md
+\textbf{Original BEACON} allocates 3--8 bits per layer (plus a 16-bit core) via a shared-$\mu$ Bose--Einstein solver, but leaves two costly bottlenecks:
 \begin{itemize}
-  \item Original BEACON locks $\sim$1\,GB in a 16-bit protected core.
-  \item 3-bit MLPs from floor $p{=}2$ hurt GSM8K reasoning.
-\end{itemize}}
+  \item \textbf{Expensive 16-bit protected core:} Locking the first $\lceil 0.1L \rceil$ layers in FP16 consumes \textbf{0.93\,GB} on Qwen2.5-7B (2 layers) and \textbf{1.31\,GB} on Mistral-7B / Llama-3.1-8B (3 layers).
+  \item \textbf{Fragile 3-bit MLPs:} Allowing floor $p{=}2$ leaves 18--20 MLP layers at 3 bits (GSM8K allocation), hurting multi-step reasoning.
+\end{itemize}
+\begin{callout}
+\textbf{Goal:} Cut packed buffer storage $\ge$15\% below Original BEACON strictly post-training (\textbf{100\% PTQ}, zero retraining) while retaining FP16 accuracy.
+\end{callout}
 }
-\block{\bt{2. Engineering Diagnostic} \hfill {\fontsize{30}{36}\selectfont (Rohan)}}{
-\slot{Rohan (Day 2)}{Why Block-512 and 99.95-percentile clipping failed; the Block-128 / FP16-meta / no-clip fix.
-Drop in the diagnostic table (source: docs/PROJECT\_CONTEXT.md \S4.1).}
-}
-\block{\bt{3. 1 Weight vs.\ 7B \& 3-Bit Shift} \hfill {\fontsize{30}{36}\selectfont (Naitik)}}{
-% Source: docs/naitik/POSTER_BOX.md (branch naitik); every number traced there.
-\textbf{In base Mistral-7B, zeroing one of its 7 billion weights multiplies perplexity by 670$\times$.}
-\vspace{0.4em}
 
+\block{\bt{2}{Engineering Diagnostic}}{\RaggedRight
+% Block 2: verbatim from docs/rohan/POSTER_BOX.md
+Before scaling to 7B--8B, controlled ablations on \textbf{Qwen2.5-0.5B-Instruct} (50 SST-2 samples; 512-tok PPL) exposed why naive extra compression fails:
 \begin{center}
-\begin{tabular}{@{}p{0.46\linewidth}|p{0.46\linewidth}@{}}
-\textbf{Weight} \texttt{L1 [2070, 7310]} \textbf{intact} & \textbf{Same weight set to 0} \\
-\emph{``\ldots the self-attention mechanism can be used to model the relationships between different parts of a sequence.''} &
-\emph{``\ldots not. answ. . . . . . . . . . .''} \\
-Perplexity \textbf{6.42} & Perplexity \textbf{4,300.98} \\
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Configuration (Qwen2.5-0.5B) & PPL $\downarrow$ & SST-2 (\%) \\
+\midrule
+FP16 Baseline & 48.40 & 90.0 \\
+Orig.\ BEACON (128 / FP32 / core=2 / no clip) & 53.30 & 92.0 \\
+Percentile clip 99.95\% & --- & \textbf{\color{corered}0.0} \\
+Block-512 (no clip) & 72.74 & \textbf{\color{corered}12.0} \\
+\rowcolor{beaconbg}\textbf{BEACON-SW} (128 / FP16 / core=0 / SW6) & \textbf{54.28} & \textbf{92.0} \\
+\bottomrule
 \end{tabular}
 \end{center}
+% Provenance: earlier local runs, raw log not committed (docs/PROJECT_CONTEXT.md \S4.1).
+\figcap{Earlier local runs on Qwen2.5-0.5B (raw log not committed).}
+\begin{itemize}
+  \item \textbf{Tensor-wide percentile clipping} clips structured weight channels.
+  \item \textbf{Block-512} stretches min/max grids too far.
+\end{itemize}
+\begin{callout}
+\textbf{Fix:} Block-128 + FP16 metadata + no clipping + GPTQ keeps \textbf{95--102\%} of matched-FP16 quality on 7B--8B.
+\end{callout}
+}
+
+\block{\bt{3}{1 Weight vs.\ 7B \& 3-Bit Shift}}{\RaggedRight
+% Source: docs/naitik/POSTER_BOX.md (branch naitik); every number traced there.
+\begin{callout}
+\textbf{In base Mistral-7B, zeroing one of its 7 billion weights multiplies perplexity by 670\texttimes.}
+\end{callout}
+\begin{minipage}[t]{0.485\linewidth}
+\begin{panel}{beaconteal}
+{\color{beaconteal}\bfseries Weight L1 [2070,\,7310] intact}\par\smallskip
+\emph{``\ldots the self-attention mechanism can be used to model the relationships between different parts of a sequence.''}
+\tcblower
+Perplexity \textbf{6.42}
+\end{panel}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{panel}{corered}
+{\color{corered}\bfseries Same weight set to 0}\par\smallskip
+\emph{``\ldots not. answ. . . . . . . . . . .''}
+\tcblower
+Perplexity \textbf{\color{corered}4,300.98}
+\end{panel}
+\end{minipage}
+\smallskip
 Restoring the single value returns perplexity to exactly 6.42.
 In the \textbf{Instruct} models we benchmark, the effect is mild: Mistral-7B-Instruct 8.74$\to$9.69, Qwen2.5-7B-Instruct 7.24$\to$8.38.
 Keeping the top 6 super weights in FP16 costs \textbf{48 bytes}, cheap insurance either way.
 
-\begin{center}\includegraphics[width=0.9\linewidth]{../naitik/fig_sw_collapse.pdf}\end{center}
+% Source footnote inside the figure (Kaggle T4 x2; results/beacon_sw/sw_top6_detection.json) cropped for print.
+\begin{center}\includegraphics[width=0.8\linewidth, trim=0 22bp 0 0, clip]{../naitik/fig_sw_collapse.pdf}\end{center}
 
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
@@ -129,72 +228,64 @@ Keeping the top 6 super weights in FP16 costs \textbf{48 bytes}, cheap insurance
 \bottomrule
 \end{tabular}
 \end{center}
-{\normalsize Raising the floor from $p{=}2$ to $p{=}3$ makes 4 bits the minimum for every MLP (GSM8K allocation; 17--20 across all logged tasks).}
-
-% fig_bit_shift.pdf (docs/naitik/) omitted: column 1 overflows A0 and the 3-bit table above carries the same result.
-}
-
-\block{\bt{4. Method: Solver + GPTQ} \hfill {\fontsize{30}{36}\selectfont (Rishabh)}}{
-\slot{Rishabh (Day 2)}{Shared-$\mu$ \texttt{bose\_solve} allocating 4--8 bits per layer under budget
-$N_F=\rho\sum_l c_l$; sequential Block-128 GPTQ with inverse-Hessian error compensation
-(closed form, no gradients).}
+\figcap{Raising the floor from $p{=}2$ to $p{=}3$ makes 4 bits the minimum for every MLP (GSM8K allocation; 17--20 across all logged tasks).}
 }
 
 % =============================== COLUMN 2 ====================================
-\column{0.36}
-\block{\bt{5. Packer \& Exact Buffer Savings} \hfill {\fontsize{30}{36}\selectfont (Hitansh)}}{
-% Block 5 text: verbatim from docs/hitansh/POSTER_BOX.md
-\begin{center}\includegraphics[width=0.80\linewidth]{../hitansh/fig_packer.pdf}\\
-Shown for Llama-3.1-8B (5.946\,GB total; embeddings \& norms, 2.10\,GB, stored unchanged).
-\end{center}
-\textbf{Where the bytes go} (Qwen / Mistral / Llama, GB saved vs.\ original BEACON).
-FP16 core: 0.93 / 1.31 / 1.31, as those layers are now quantised in the payload.
-Metadata: 0.175 / 0.177 / 0.177 net, as scale + min take 4\,B per block instead of 8\,B.
-Payload: 0.109 / 0.059 / 0.055 under the new allocation ($p{=}3$, $\rho{=}0.45$).
-Super weights cost 48\,B: each slot gets the row mean before GPTQ, and the exact value is
-written back on load. In the Qwen-only RTN ablation (block 7), dissolving the core did not
-break the model and keeping super weights changed nothing measurable, so they are 48-byte
-insurance (removing one collapses base Mistral-7B, block 3).
-\begin{center}
-\includegraphics[width=0.84\linewidth]{fig_storage_breakdown.pdf}
-\end{center}
-% Saved-% line removed for space: same audited values appear in the chart labels and block 8.
+\column{0.665}
+\begin{subcolumns}
+\subcolumn{0.5}
+\block{\bt{4}{Method: Solver + GPTQ}}{\RaggedRight
+% Block 4: verbatim from docs/rishabh/POSTER_BOX.md
+\begin{itemize}
+  \item \textbf{Solver.} Bose--Einstein allocation sets 4--6 bits per Mistral layer.
+  \item \textbf{Quantize after training.} Sequential GPTQ uses calibration data to correct
+        rounding error in 128-weight blocks. Six super weights stay in FP16.
+\end{itemize}
+
+\begin{callout}
+\textbf{Mistral-7B.} \textbf{4.354\,GB} packed, \textbf{26.18\% less} than
+Original BEACON. \textbf{30\% GSM8K}, matching FP16 on 50 examples.
+\end{callout}
 }
 
-% Block 8 sits in column 2 (not 3 as in POSTER_PLAN): column 3 overflows A0 with blocks 6+7+8.
-\block{\bt{8. Takeaways \& Future Work} \hfill {\fontsize{30}{36}\selectfont (Saarang)}}{
-% Block 8: verbatim from docs/saarang/POSTER_BOX.md
+\block{\bt{5}{Packer \& Exact Buffer Savings}}{\RaggedRight
+% Block 5: docs/hitansh/POSTER_BOX.md. "Where the bytes go" numbers set as a table
+% (identical values, same order Qwen / Mistral / Llama) for A0 readability.
+\begin{center}\includegraphics[width=0.88\linewidth]{../hitansh/fig_packer.pdf}\end{center}
+\figcap{Shown for Llama-3.1-8B (5.946\,GB total; embeddings \& norms, 2.10\,GB, stored unchanged).}
+\subhead{Where the bytes go: GB saved vs.\ original BEACON}
+\begin{center}
+\begin{tabular}{@{}l ccc l@{}}
+\toprule
+ & Qwen & Mistral & Llama & Why \\
+\midrule
+FP16 core & 0.93 & 1.31 & 1.31 & layers now quantised in the payload \\
+Metadata (net) & 0.175 & 0.177 & 0.177 & scale + min: 4\,B per block, not 8\,B \\
+Payload & 0.109 & 0.059 & 0.055 & new allocation ($p{=}3$, $\rho{=}0.45$) \\
+\bottomrule
+\end{tabular}
+\end{center}
 \begin{itemize}
-  \item \textbf{17--26\% smaller than BEACON} on all three models (5.764 / 4.354 / 5.946\,GB),
-        i.e.\ \textbf{30--38\% of FP16}, with \textbf{95--102\%} of matched-FP16 quality.
-  \item \textbf{No 16-bit core and no 3-bit MLPs}: the $p{=}3$ floor gives every layer at least 4 bits.
-  \item \textbf{Block size matters most}: Block-128 is safe; Block-512 + clipping drops GSM8K to 0\%.
+  \item \textbf{Super weights cost 48\,B:} each slot gets the row mean before GPTQ, and the exact value is
+        written back on load.
+  \item In the Qwen-only RTN ablation (block 7), dissolving the core did not
+        break the model and keeping super weights changed nothing measurable, so they are 48-byte
+        insurance (removing one collapses base Mistral-7B, block 3).
 \end{itemize}
-\textbf{\color{beaconteal}Limitations}
-\begin{itemize}
-  \item Small samples (50--100 per task): gaps of 2--4 points are within noise.
-  \item Super-weight protection gave no measurable gain on the Instruct models; single-weight collapse
-        is shown only on base Mistral-7B. We keep it as 48-byte insurance.
-  \item The final config changes several settings at once (Row 5), so it shows the combined system.
-\end{itemize}
-\textbf{\color{beaconteal}Future work: Adaptive Weight Decay}
-\begin{itemize}
-  \item Apple's \emph{Adaptive Weight Decay} tunes $\ell_2$ decay \textbf{during training} to keep weight norms small.
-        BEACON-SW is \textbf{100\% post-training}: we did not train or fine-tune any model.
-  \item Next step: quantize a model pre-conditioned with Adaptive Weight Decay. Smaller weight tails could make
-        coarser blocks (Block-512, 4$\times$ less metadata) safe without the collapse we measured.
-\end{itemize}
+\begin{center}
+\includegraphics[width=0.8\linewidth]{figures/fig_storage_breakdown_poster.pdf}
+\end{center}
 }
 
-% =============================== COLUMN 3 ====================================
-\column{0.32}
-\block{\bt{6. Pareto Frontier \& Main Table} \hfill {\fontsize{30}{36}\selectfont (Saarang)}}{
+\subcolumn{0.5}
+\block{\bt{6}{Pareto Frontier \& Main Table}}{\RaggedRight
 \begin{center}
-\includegraphics[width=0.97\linewidth]{fig_pareto_sw.pdf}
+\includegraphics[width=0.74\linewidth]{figures/fig_pareto_sw_poster.pdf}
 \end{center}
 % Block 6 table: verbatim from docs/saarang/POSTER_BOX.md
-{\normalsize Each BEACON-SW score is compared with FP16 run on the \textbf{same prompts and samples}
-(matched harness), so ``quality retained'' is apples-to-apples.}
+Each BEACON-SW score is compared with FP16 run on the \textbf{same prompts and samples}
+(matched harness), so ``quality retained'' is apples-to-apples.
 \begin{center}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}l l c c c c c c c@{}}
@@ -202,36 +293,69 @@ insurance (removing one collapses base Mistral-7B, block 3).
 Model & & GB & \%FP16 & SST-2 & GSM8K & SQuAD F1 & ROUGE-L & Retained \\
 \midrule
 \multirow{2}{*}{Qwen2.5-7B}   & FP16      & 15.23 & 100 & 100.0 & 74.0 & 74.05 & 22.58 & 100\% \\
-                               & \cellcolor{beaconbg}\textbf{BEACON-SW} & \cellcolor{beaconbg}\textbf{5.764} & \cellcolor{beaconbg}\textbf{37.8} & \cellcolor{beaconbg}98.0 & \cellcolor{beaconbg}78.0 & \cellcolor{beaconbg}75.38 & \cellcolor{beaconbg}22.92 & \cellcolor{beaconbg}\textbf{101.7\%} \\
+                               & \cellcolor{beaconbg}\textbf{\color{beaconteal}BEACON-SW} & \cellcolor{beaconbg}\textbf{5.764} & \cellcolor{beaconbg}\textbf{37.8} & \cellcolor{beaconbg}98.0 & \cellcolor{beaconbg}78.0 & \cellcolor{beaconbg}75.38 & \cellcolor{beaconbg}22.92 & \cellcolor{beaconbg}\textbf{101.7\%} \\
 \midrule
 \multirow{2}{*}{Mistral-7B}   & FP16      & 14.50 & 100 & 96.0  & 30.0 & 76.45 & 24.91 & 100\% \\
-                               & \cellcolor{beaconbg}\textbf{BEACON-SW} & \cellcolor{beaconbg}\textbf{4.354} & \cellcolor{beaconbg}\textbf{30.0} & \cellcolor{beaconbg}88.0 & \cellcolor{beaconbg}30.0 & \cellcolor{beaconbg}73.34 & \cellcolor{beaconbg}25.73 & \cellcolor{beaconbg}\textbf{97.7\%} \\
+                               & \cellcolor{beaconbg}\textbf{\color{beaconteal}BEACON-SW} & \cellcolor{beaconbg}\textbf{4.354} & \cellcolor{beaconbg}\textbf{30.0} & \cellcolor{beaconbg}88.0 & \cellcolor{beaconbg}30.0 & \cellcolor{beaconbg}73.34 & \cellcolor{beaconbg}25.73 & \cellcolor{beaconbg}\textbf{97.7\%} \\
 \midrule
 \multirow{2}{*}{Llama-3.1-8B} & FP16      & 16.06 & 100 & 98.0  & 74.0 & 87.67 & 24.31 & 100\% \\
-                               & \cellcolor{beaconbg}\textbf{BEACON-SW} & \cellcolor{beaconbg}\textbf{5.946} & \cellcolor{beaconbg}\textbf{37.0} & \cellcolor{beaconbg}96.0 & \cellcolor{beaconbg}70.0 & \cellcolor{beaconbg}84.59 & \cellcolor{beaconbg}22.41 & \cellcolor{beaconbg}\textbf{95.3\%} \\
+                               & \cellcolor{beaconbg}\textbf{\color{beaconteal}BEACON-SW} & \cellcolor{beaconbg}\textbf{5.946} & \cellcolor{beaconbg}\textbf{37.0} & \cellcolor{beaconbg}96.0 & \cellcolor{beaconbg}70.0 & \cellcolor{beaconbg}84.59 & \cellcolor{beaconbg}22.41 & \cellcolor{beaconbg}\textbf{95.3\%} \\
 \bottomrule
 \end{tabular}}
 \end{center}
-{\normalsize Retained = mean of the four task ratios (BEACON-SW / matched FP16). Samples: SST-2 50, GSM8K 50,
+\fnote{Retained = mean of the four task ratios (BEACON-SW / matched FP16). Samples: SST-2 50, GSM8K 50,
 SQuAD v2 100 (45 answerable), CNN/DM 100; on 50-sample tasks 1 question = 2 points.
 Mistral-7B-Instruct scores 30\% on GSM8K in FP16 too: a model limit, not a quantization loss.}
 }
-\block{\bt{7. Five-Row Ablation (Qwen2.5-7B)} \hfill {\fontsize{30}{36}\selectfont (Swaraj)}}{
+
+\block{\bt{7}{Five-Row Ablation (Qwen2.5-7B)}}{\RaggedRight
 % Compact poster variant of tables/tab_ablation.tex (identical values; generated by beacon_sw/ablation.py)
 \begin{center}\resizebox{\linewidth}{!}{\input{../../tables/tab_ablation_poster.tex}}\end{center}
-\vspace{0.3em}
-
-\%Red.\ vs.\ Row 1's logged 6.995\,GB (earlier harness). Rows 2--4 RTN, Row 5 GPTQ; 50 samples/task.
-
+\figcap{\%Red.\ vs.\ Row 1's logged 6.995\,GB (earlier harness). Rows 2--4 RTN, Row 5 GPTQ; 50 samples/task.}
 % Takeaway written strictly from results/beacon_sw/ablation_qwen25_7b.json (measured_metrics).
-\begin{center}\fcolorbox{beaconteal}{beaconbg}{\parbox{0.93\linewidth}{
-\textbf{\color{beaconteal}What the ablation shows}
+\begin{callout}
+\textbf{\color{beaconteal}What the ablation shows}\vspace{-0.15em}
 \begin{itemize}
   \item \textbf{Core removal is safe on Qwen} (Row 2: 96 / 76; not ablated on Mistral or Llama).
   \item \textbf{SW preservation: no measurable change} (Row 3: 96 / 72, within noise); 48-byte insurance.
   \item \textbf{Block-512 + clipping collapses the model} (Row 4: 58 / 0) for only 0.36\,GB more savings.
   \item \textbf{Final BEACON-SW: best accuracy, smallest size} (Row 5: 98 / 78, 5.764\,GB); several settings change at once.
-\end{itemize}}}\end{center}
+\end{itemize}
+\end{callout}
+}
+\end{subcolumns}
+
+% Block 8 spans the bottom of columns 2-3 (three sub-panels). Verbatim from docs/saarang/POSTER_BOX.md.
+\block{\bt{8}{Takeaways \& Future Work}}{\RaggedRight
+\begin{minipage}[t]{0.322\linewidth}\RaggedRight
+\hl{Key results}
+\begin{itemize}
+  \item \textbf{17--26\% smaller than BEACON} on all three models (5.764 / 4.354 / 5.946\,GB),
+        i.e.\ \textbf{30--38\% of FP16}, with \textbf{95--102\%} of matched-FP16 quality.
+  \item \textbf{No 16-bit core and no 3-bit MLPs}: the $p{=}3$ floor gives every layer at least 4 bits.
+  \item \textbf{Block size matters most}: Block-128 is safe; Block-512 + clipping drops GSM8K to 0\%.
+\end{itemize}
+\end{minipage}\hfill
+{\color{cardline}\vrule width 1.5pt}\hfill
+\begin{minipage}[t]{0.322\linewidth}\RaggedRight
+\hl{Limitations}
+\begin{itemize}
+  \item Small samples (50--100 per task): gaps of 2--4 points are within noise.
+  \item Super-weight protection gave no measurable gain on the Instruct models; single-weight collapse
+        is shown only on base Mistral-7B. We keep it as 48-byte insurance.
+  \item The final config changes several settings at once (Row 5), so it shows the combined system.
+\end{itemize}
+\end{minipage}\hfill
+{\color{cardline}\vrule width 1.5pt}\hfill
+\begin{minipage}[t]{0.322\linewidth}\RaggedRight
+\hl{Future work: Adaptive Weight Decay}
+\begin{itemize}
+  \item Apple's \emph{Adaptive Weight Decay} tunes $\ell_2$ decay \textbf{during training} to keep weight norms small.
+        BEACON-SW is \textbf{100\% post-training}: we did not train or fine-tune any model.
+  \item Next step: quantize a model pre-conditioned with Adaptive Weight Decay. Smaller weight tails could make
+        coarser blocks (Block-512, 4$\times$ less metadata) safe without the collapse we measured.
+\end{itemize}
+\end{minipage}
 }
 \end{columns}
 \end{document}
