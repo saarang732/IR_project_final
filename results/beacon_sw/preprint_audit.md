@@ -147,7 +147,10 @@ Note: the source line under Naitik's collapse chart was cropped for space; the s
 - **Not directly comparable:** Mistral BEACON-SW (v0.1) against the FP16 / INT8 / INT4 / Fermi-Dirac / Original BEACON rows (v0.3) in `tab_main.tex` and the Pareto plot. Each retention is relative to its own version's FP16, but the methods were run on different checkpoints.
 - **Action:** state this in Q&A (see `docs/saarang/POSTER_BOX.md`). Optional poster footnote under block 6, team decision since the poster is already signed off.
 
-## 3f. Sample sizes (open question)
+## 3f. Sample sizes (RESOLVED 2026-11-28)
+Rohan confirmed: the 50 / 50 / 100 / 100 sample counts were chosen because compute was limited (Kaggle T4 x2 quota). Safe to state to judges.
+
+Original note:
 The 50 / 50 / 100 / 100 sample counts are prescribed in the track docs (`docs/SAARANG.md`, notebooks), but no committed doc states *why*. "To fit the Kaggle GPU budget" is an inference from the quota warnings and per-model run times, not a recorded decision. Confirm with Rohan before saying it to judges.
 
 ## 4. Known limitations to state on the poster / in Q&A

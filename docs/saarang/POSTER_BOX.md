@@ -103,7 +103,7 @@ A: Real. `audit_packed_storage()` counts every byte: packed weights, FP16 scales
 A: Good catch, and we flag it. The two versions have identical transformer layers; only the vocabulary differs (32,000 vs 32,768 tokens, about 0.3% of the size). Our storage numbers are computed on the same tensor shapes for both sides, so the 26% saving is like for like. Our quality number compares v0.1 BEACON-SW against v0.1 FP16 on the same questions, so that is like for like too. What is not like for like is putting our Mistral row next to the other methods' v0.3 rows, and the bit allocation was taken from v0.3's logged layer energies rather than re-derived for v0.1.
 
 **Q: Why only 50-100 samples per task?**
-A: [Confirm the reason with Rohan before using this.] We had limited Kaggle GPU time for three 7-8B models, each with a matched FP16 run. We report sample counts on the poster and treat 2-4 point gaps as noise.
+A: We were limited on GPU resources (Kaggle T4 x2 quota) for three 7-8B models, each also needing a matched FP16 run. We report sample counts on the poster and treat 2-4 point gaps as noise.
 
 **Q: Which change actually helped most?**
 A: The ablation shows block size is the critical one: Block-512 plus clipping collapses the model. The final row changes several settings together, so we present it as the combined system, not one cause.
