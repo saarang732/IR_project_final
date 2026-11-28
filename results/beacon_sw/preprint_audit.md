@@ -136,6 +136,8 @@ Swaraj's A0 redesign (formatting only) re-checked block by block against the raw
 
 Note: the source line under Naitik's collapse chart was cropped for space; the source remains `results/beacon_sw/sw_top6_detection.json` and `sw_collapse_logs.md`.
 
+**Re-check of `9864dde` (A0 portrait, 2026-11-28):** layout-only diff against `9631bd6` (page orientation, column widths, figure widths, chip font sizes; block 8 sub-panels stacked). No number or wording changed; one A0 page, all fonts embedded. Sign-off stands.
+
 ## 3e. Mistral version mismatch (raised 2026-11-28, verified)
 
 - **Fact:** every logged Mistral baseline (`data/mistral-7b__M0..M3.json`, `__BOSESIR.json`) records `repo_id = mistralai/Mistral-7B-Instruct-v0.3`. The BEACON-SW Mistral run (`results/` and `data/mistral-7b__BEACON_SW.json`) records `mistralai/Mistral-7B-Instruct-v0.1`. Qwen and Llama use the same model on both sides (Llama's `Meta-Llama-3.1-8B-Instruct` vs `Llama-3.1-8B-Instruct` is the same Hugging Face repo under its old and new name).
