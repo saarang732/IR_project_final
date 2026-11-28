@@ -4,17 +4,22 @@
 Reads only measured outputs:
   results/beacon_sw/layer_bit_forensics.json  (scripts/export_sw_forensics.py)
   results/beacon_sw/sw_top6_detection.json    (live Kaggle T4 x2 run)
-Writes only docs/naitik/fig_bit_shift.{png,pdf} and docs/naitik/fig_sw_collapse.{png,pdf}.
+Writes only docs/naitik/fig_bit_shift.{png,pdf} and docs/naitik/fig_sw_collapse.{png,pdf};
+with --poster --font-dir DIR, writes only docs/naitik/fig_sw_collapse_poster.{png,pdf}.
 """
 
+import argparse
 import collections
+import glob
 import json
 import os
+import sys
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "docs", "naitik")
@@ -67,22 +72,37 @@ def fig_bit_shift(forensics):
     return fig
 
 
-def fig_sw_collapse(det):
+def fig_sw_collapse(det, poster=False):
+    """poster=True: A0 copy (larger type, value labels on two lines, no title or source line,
+    since the poster card carries the headline and the provenance lives in POSTER_BOX.md)."""
     rows = [("mistral-7b-base", "Mistral-7B (base)"), ("mistral-7b-instruct", "Mistral-7B-Instruct"),
             ("qwen-2.5-7b", "Qwen2.5-7B-Instruct")]
-    fig, ax = plt.subplots(figsize=(8, 3.0))
+    fs = 15 if poster else 10.5
+    fig, ax = plt.subplots(figsize=(7.2, 3.3) if poster else (8, 3.0))
     ys = list(range(len(rows)))[::-1]
     for y, (key, label) in zip(ys, rows):
         r = det[key]
         top = r["top6"][0]
         ratio = top["ppl_zeroed_alone"] / r["ppl_baseline"]
         ax.barh(y, ratio, height=0.5, color=INK2, left=0)
-        ax.text(ratio * 1.08, y, f"{ratio:,.2f}×   (PPL {r['ppl_baseline']:.2f} → {top['ppl_zeroed_alone']:,.2f})",
-                va="center", fontsize=10.5, color=INK)
+        sep = "\n" if poster else "   "
+        lsp = {"linespacing": 1.1} if poster else {}
+        ax.text(ratio * (1.12 if poster else 1.08), y, f"{ratio:,.2f}×{sep}(PPL {r['ppl_baseline']:.2f} → {top['ppl_zeroed_alone']:,.2f})",
+                va="center", fontsize=fs, color=INK, **lsp)
         ax.text(-0.02, y, f"{label}\nL{top['layer']} [{top['row']}, {top['col']}]", transform=ax.get_yaxis_transform(),
-                ha="right", va="center", fontsize=10, color=INK)
+                ha="right", va="center", fontsize=fs - 0.5, color=INK, **lsp)
     ax.set_xscale("log")
     ax.set_xlim(1, 20000)
+    if poster:
+        ax.tick_params(axis="x", labelsize=fs)
+        ax.set_xlabel("Perplexity multiplier, rank-1 super weight zeroed (log scale)", fontsize=fs)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.axvline(1, color=MUTED, linewidth=1.0)
+        ax.xaxis.grid(True, color=GRID, linewidth=1.0, which="major")
+        ax.set_axisbelow(True)
+        fig.tight_layout()
+        return fig
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.axvline(1, color=MUTED, linewidth=0.8)
@@ -98,11 +118,33 @@ def fig_sw_collapse(det):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--poster", action="store_true",
+                    help="write only docs/naitik/fig_sw_collapse_poster.{pdf,png} in the poster font")
+    ap.add_argument("--font-dir", help="folder with SourceSansPro-*.otf (font used by docs/swaraj/poster.tex)")
+    args = ap.parse_args()
+
     with open(os.path.join(ROOT, "results", "beacon_sw", "layer_bit_forensics.json")) as f:
         forensics = json.load(f)
     with open(os.path.join(ROOT, "results", "beacon_sw", "sw_top6_detection.json")) as f:
         det = json.load(f)
     os.makedirs(OUT, exist_ok=True)
+
+    if args.poster:
+        fonts = glob.glob(os.path.join(args.font_dir or "", "SourceSansPro-*.otf"))
+        if not fonts:
+            sys.exit("--poster needs --font-dir with SourceSansPro-*.otf")
+        for fp in fonts:
+            font_manager.fontManager.addfont(fp)
+        plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Source Sans Pro"], "pdf.fonttype": 42,
+                             "mathtext.fontset": "custom", "mathtext.rm": "Source Sans Pro"})
+        fig = fig_sw_collapse(det, poster=True)
+        for ext in ("png", "pdf"):
+            fig.savefig(os.path.join(OUT, f"fig_sw_collapse_poster.{ext}"), dpi=300, bbox_inches="tight")
+        plt.close(fig)
+        print("Saved docs/naitik/fig_sw_collapse_poster.png/.pdf")
+        return
+
     for name, fig in (("fig_bit_shift", fig_bit_shift(forensics)), ("fig_sw_collapse", fig_sw_collapse(det))):
         for ext in ("png", "pdf"):
             fig.savefig(os.path.join(OUT, f"{name}.{ext}"), dpi=300, bbox_inches="tight")
