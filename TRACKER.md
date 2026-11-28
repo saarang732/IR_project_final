@@ -68,6 +68,7 @@
 - [x] Figures/tables regenerated after merging all 6 tracks (Rohan, `9db8bb3`).
 - [x] Pre-print audit must-fix items resolved (`05c51eb`): storage chart from forensics JSON, Qwen icd10 cleanup (6.05 b/w), matched FP16 rows in `tab_main.tex`. See `results/beacon_sw/preprint_audit.md`.
 - [x] Comprehensive technical report in `RESULTS_SUMMARY.md`.
+- [x] Final A0 poster (`docs/swaraj/poster.pdf`, `9631bd6`) audited number-by-number and signed off for print (`results/beacon_sw/preprint_audit.md`).
 
 ---
 

@@ -5,7 +5,9 @@
 **Tests:** `PYTHONPATH=. pytest tests/` -> 12 passed
 **Rule applied:** every number on the poster must trace to a committed JSON in `results/beacon_sw/` or `data/`.
 
-**Status (re-audit at `05c51eb` + `df670c7`, 2026-11-27): DATA, FIGURES AND TABLES SIGNED OFF.** All 3 must-fix items resolved. 2 should-fix items remain open (Swaraj, items 5-6). Final poster PDF still to be checked once assembled.
+**FINAL STATUS (2026-11-28): SIGNED OFF FOR PRINT.** Final poster `docs/swaraj/poster.pdf` at `9631bd6` checked; every printed number matches this file and the raw JSONs.
+
+Earlier status (re-audit at `05c51eb` + `df670c7`, 2026-11-27): DATA, FIGURES AND TABLES SIGNED OFF. All 3 must-fix items resolved. 2 should-fix items remain open (Swaraj, items 5-6). Final poster PDF still to be checked once assembled.
 
 ---
 
@@ -115,6 +117,25 @@ Every number printed on the poster was checked against this file and the raw JSO
 
 **Re-check at `fa8e7c3`: 11, 12, 13 RESOLVED.** Block 1 now says 3--8 bits (plus a 16-bit core); block 2 table carries the caption "Earlier local runs; raw log not committed"; block 2 last line says 95--102\% of matched-FP16 quality. PR #2 merged (`1c973dd`).
 
+## 3d. Final poster check (`docs/swaraj/poster.pdf`, `9631bd6`, A0 landscape, 1 page, all fonts embedded)
+
+Swaraj's A0 redesign (formatting only) re-checked block by block against the raw JSONs:
+
+| Block | Checked | Result |
+|:---|:---|:---:|
+| Banner | 17-26% smaller, 30-38% of FP16, 95-102% matched-FP16 quality, 100% PTQ | PASS |
+| 1 Motivation (Rohan) | 3-8 bits + 16-bit core; 0.93 / 1.31 / 1.31 GB; 18-20 three-bit MLPs (GSM8K) | PASS |
+| 2 Diagnostic (Rohan) | Qwen2.5-0.5B table matches PROJECT_CONTEXT 4.1, "raw log not committed" caption present; Fix box says 95-102% | PASS |
+| 3 Forensics (Naitik) | 6.42 -> 4,300.98 (670x / 669.69x); Instruct 8.74 -> 9.69, 7.24 -> 8.38; 18/19/20 -> 0; two-panel layout | PASS |
+| 4 Method (Rishabh) | 4-6 bits per Mistral layer; Block-128 GPTQ; 6 FP16 SWs; 4.354 GB, -26.18%; GSM8K 30% = FP16 | PASS |
+| 5 Packer (Hitansh) | "Where the bytes go" table 0.93/1.31/1.31, 0.175/0.177/0.177, 0.109/0.059/0.055; 48 B; poster chart 6.98->5.76 (-17.4%), 5.90->4.35 (-26.2%), 7.49->5.95 (-20.6%), legend clear | PASS |
+| 6 Pareto + table (Saarang) | Poster re-render shows BEACON-SW stars at ~(37.8, 101.7), (30.0, 97.7), (37.0, 95.3); all 24 table cells | PASS |
+| 7 Ablation (Swaraj) | 5 rows GB / %Red / SST-2 / GSM8K; Row 1 earlier-harness note; takeaways Qwen-only | PASS |
+| 8 Takeaways (Saarang) | Full-width strip, text unchanged | PASS |
+| Wording | No "SW rescue", "+6 pts", "full accuracy", or unqualified Mistral collapse | PASS |
+
+Note: the source line under Naitik's collapse chart was cropped for space; the source remains `results/beacon_sw/sw_top6_detection.json` and `sw_collapse_logs.md`.
+
 ## 4. Known limitations to state on the poster / in Q&A
 - Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. One question = 2 points on 50-sample tasks, so gaps of 2-4 points are within noise.
 - Mistral-Instruct-v0.1 GSM8K is 30% for both FP16 and BEACON-SW: a property of the model on this harness, not a quantization loss.
@@ -133,5 +154,5 @@ Every number printed on the poster was checked against this file and the raw JSO
 - [x] Must-fix 8 (Pareto stars) and 9 (legend) resolved and re-checked (`b8d59fb`)
 - [x] Block 4 text checked (PR #2)
 - [x] Blocks 1-2 corrections 11-13 resolved (`fa8e7c3`)
-- [ ] Swaraj recompiles with blocks 1, 2, 4 and the regenerated figures; final PDF re-checked
-- [ ] Final sign-off by Saarang
+- [x] Swaraj recompiled with blocks 1, 2, 4 and the regenerated figures (`9631bd6`); final PDF re-checked
+- [x] **Final sign-off by Saarang (2026-11-28): cleared for print.**
