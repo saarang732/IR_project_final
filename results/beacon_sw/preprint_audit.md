@@ -136,9 +136,22 @@ Swaraj's A0 redesign (formatting only) re-checked block by block against the raw
 
 Note: the source line under Naitik's collapse chart was cropped for space; the source remains `results/beacon_sw/sw_top6_detection.json` and `sw_collapse_logs.md`.
 
+## 3e. Mistral version mismatch (raised 2026-11-28, verified)
+
+- **Fact:** every logged Mistral baseline (`data/mistral-7b__M0..M3.json`, `__BOSESIR.json`) records `repo_id = mistralai/Mistral-7B-Instruct-v0.3`. The BEACON-SW Mistral run (`results/` and `data/mistral-7b__BEACON_SW.json`) records `mistralai/Mistral-7B-Instruct-v0.1`. Qwen and Llama use the same model on both sides (Llama's `Meta-Llama-3.1-8B-Instruct` vs `Llama-3.1-8B-Instruct` is the same Hugging Face repo under its old and new name).
+- **Storage (4.354 GB, -26.18%) is a same-shape comparison.** `audit_packed_storage()` derives tensor shapes and embedding bytes from the logged v0.3 audit (`data/mistral-7b__M2__audit.json`), not from the loaded model. Both sides of -26.18% are therefore counted on v0.3 shapes (embeddings + norms = 537,403,904 B, i.e. the 32,768-token v0.3 vocabulary). The transformer layers are identical in v0.1 and v0.3; only the vocabulary differs (32,000 vs 32,768 tokens), about 12.6 MB or 0.3% of the total.
+- **Bit allocation came from v0.3.** `run_gpu_suite.py::solve_layer_bits` uses the logged v0.3 BEACON layer energies, so the v0.1 run was quantized with an allocation computed on v0.3. It still ran because the layer shapes match, but the allocation was not re-derived for v0.1.
+- **Accuracy retention (97.7%) is valid.** BEACON-SW and its matched FP16 baseline are both v0.1, same prompts and samples.
+- **Not directly comparable:** Mistral BEACON-SW (v0.1) against the FP16 / INT8 / INT4 / Fermi-Dirac / Original BEACON rows (v0.3) in `tab_main.tex` and the Pareto plot. Each retention is relative to its own version's FP16, but the methods were run on different checkpoints.
+- **Action:** state this in Q&A (see `docs/saarang/POSTER_BOX.md`). Optional poster footnote under block 6, team decision since the poster is already signed off.
+
+## 3f. Sample sizes (open question)
+The 50 / 50 / 100 / 100 sample counts are prescribed in the track docs (`docs/SAARANG.md`, notebooks), but no committed doc states *why*. "To fit the Kaggle GPU budget" is an inference from the quota warnings and per-model run times, not a recorded decision. Confirm with Rohan before saying it to judges.
+
 ## 4. Known limitations to state on the poster / in Q&A
 - Sample sizes: SST-2 50, GSM8K 50, SQuAD v2 100 (45 answerable), CNN/DM 100. One question = 2 points on 50-sample tasks, so gaps of 2-4 points are within noise.
 - Mistral-Instruct-v0.1 GSM8K is 30% for both FP16 and BEACON-SW: a property of the model on this harness, not a quantization loss.
+- Mistral: BEACON-SW was run on Instruct-v0.1, the logged baselines on Instruct-v0.3 (same layers, different vocabulary). Storage is a same-shape comparison; retention is v0.1 vs v0.1; cross-method rows are not same-checkpoint (section 3e).
 - Ablation Row 1 is the logged baseline from an earlier harness; Rows 2-5 are matched with each other, not with Row 1.
 - Row 5 changes several settings at once (p=3, rho=0.45, FP16 meta, GPTQ): it shows the combined system, not one isolated cause.
 - SW preservation made no measurable accuracy difference on the Instruct models; single-weight collapse is shown only on base Mistral-7B.
