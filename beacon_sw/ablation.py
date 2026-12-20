@@ -25,7 +25,8 @@ ABLATION_DEFINITIONS = [
     {
         "row_id": 1,
         "name": "Original BEACON",
-        "description": "p=2, c=7, 16-bit core (ceil(0.1*L)), block-128, FP32 metadata",
+        "description": "Logged Original BEACON run: p=2, c=7, 16-bit core (ceil(0.1*L)), block-128, FP32 metadata",
+        "quant_method": "logged",
         "config": {
             "p_floor": 2,
             "c_ceiling": 7,
@@ -40,7 +41,8 @@ ABLATION_DEFINITIONS = [
     {
         "row_id": 2,
         "name": "Dissolve Core w/o SW",
-        "description": "Protected core dissolved (0), without SW preservation (expected collapse)",
+        "description": "Protected core dissolved (0), no SW preservation, RTN",
+        "quant_method": "rtn",
         "config": {
             "p_floor": 2,
             "c_ceiling": 7,
@@ -55,7 +57,8 @@ ABLATION_DEFINITIONS = [
     {
         "row_id": 3,
         "name": "Row 2 + SW Preservation",
-        "description": "Protected core dissolved (0), sparse FP16 Super Weight preservation active",
+        "description": "Protected core dissolved (0), sparse FP16 super-weight preservation (top-6, 48 B), RTN",
+        "quant_method": "rtn",
         "config": {
             "p_floor": 2,
             "c_ceiling": 7,
@@ -70,7 +73,8 @@ ABLATION_DEFINITIONS = [
     {
         "row_id": 4,
         "name": "Row 3 + Clip + Block-512/FP16",
-        "description": "SW preservation + percentile outlier clip + Block-512 + FP16 metadata",
+        "description": "Row 3 + percentile 99.95 outlier clip + Block-512 + FP16 metadata, RTN",
+        "quant_method": "rtn",
         "config": {
             "p_floor": 2,
             "c_ceiling": 7,
@@ -86,7 +90,8 @@ ABLATION_DEFINITIONS = [
     {
         "row_id": 5,
         "name": "Final BEACON-SW",
-        "description": "Row 3 + Floor p=3 (4-bit MLP floor), FP16 meta, rho=0.45 (No clipping)",
+        "description": "Final BEACON-SW: Row 3 + floor p=3 (4-bit MLP floor), rho=0.45, FP16 metadata, no clipping, sequential GPTQ",
+        "quant_method": "gptq",
         "config": {
             "p_floor": 3,
             "c_ceiling": 7,

@@ -25,20 +25,20 @@ REFERENCE_SUPER_WEIGHTS = {
         {"layer": 1, "row": 2070, "col": 7310, "module": "model.layers.1.mlp.down_proj"}
     ],
     "meta-llama/Meta-Llama-3.1-8B-Instruct": [
-        {"layer": 2, "row": 3968, "col": 7003, "module": "model.layers.2.mlp.down_proj"},
-        {"layer": 1, "row": 2048, "col": 5120, "module": "model.layers.1.mlp.down_proj"}
+        {"layer": 1, "row": 788, "col": 2427, "module": "model.layers.1.mlp.down_proj"},
+        {"layer": 0, "row": 805, "col": 491, "module": "model.layers.0.mlp.down_proj"},
     ],
     "llama-3_1-8b": [
-        {"layer": 2, "row": 3968, "col": 7003, "module": "model.layers.2.mlp.down_proj"},
-        {"layer": 1, "row": 2048, "col": 5120, "module": "model.layers.1.mlp.down_proj"}
+        {"layer": 1, "row": 788, "col": 2427, "module": "model.layers.1.mlp.down_proj"},
+        {"layer": 0, "row": 805, "col": 491, "module": "model.layers.0.mlp.down_proj"},
     ],
     "Qwen/Qwen2.5-7B-Instruct": [
-        {"layer": 1, "row": 1536, "col": 4864, "module": "model.layers.1.mlp.down_proj"},
-        {"layer": 2, "row": 2048, "col": 6144, "module": "model.layers.2.mlp.down_proj"}
+        {"layer": 26, "row": 458, "col": 5891, "module": "model.layers.26.mlp.down_proj"},
+        {"layer": 3, "row": 458, "col": 16645, "module": "model.layers.3.mlp.down_proj"},
     ],
     "qwen-2.5-7b": [
-        {"layer": 1, "row": 1536, "col": 4864, "module": "model.layers.1.mlp.down_proj"},
-        {"layer": 2, "row": 2048, "col": 6144, "module": "model.layers.2.mlp.down_proj"}
+        {"layer": 26, "row": 458, "col": 5891, "module": "model.layers.26.mlp.down_proj"},
+        {"layer": 3, "row": 458, "col": 16645, "module": "model.layers.3.mlp.down_proj"},
     ]
 }
 

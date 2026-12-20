@@ -121,7 +121,7 @@ def plot_pareto_frontier():
 
 
 def plot_storage_breakdown():
-    """Generates the stacked bar chart comparing Original BEACON vs BEACON-SW."""
+    """Generates the stacked bar chart comparing Original BEACON vs BEACON-SW from audited forensics."""
     models = ["qwen-2.5-7b", "mistral-7b", "llama-3_1-8b"]
     labels = ["Qwen2.5-7B", "Mistral-7B", "Llama-3.1-8B"]
 
@@ -129,59 +129,30 @@ def plot_storage_breakdown():
     x_indices = np.arange(len(models))
     width = 0.32
 
-    # Category colors
     cat_colors = {
         "core": "#d0453a",      # Protected 16-bit core (red)
         "meta": "#e07b39",      # Metadata scales/zero-points (orange)
         "payload": "#3f6fa6",   # Quantized weight bits (blue)
         "embed": "#6b3fa0",     # Native embeddings & norms (purple)
-        "sw": "#0d9488"         # Sparse super weights (teal)
     }
 
-    with open("configs/beacon_sw/final.json") as f:
-        final_cfg = json.load(f)
+    with open("results/beacon_sw/layer_bit_forensics.json") as f:
+        forensics = json.load(f)
 
     for idx, m in enumerate(models):
-        # 1. Original BEACON breakdown
-        with open(f"data/{m}__BOSESIR__audit.json") as f:
-            orig_au = json.load(f)
-        pl = orig_au["bosesir"]["gsm8k"]["per_layer"]
-        n_core = len(orig_au["bosesir"]["gsm8k"]["core_layers"])
-        orig_assigned = {
-            (l["layer_idx"], p.split(".")[-1]): b
-            for l in pl for p, b in l["assigned_bits_per_proj"].items()
+        m_data = forensics[m]
+        orig_tasks = list(m_data["original_beacon_by_task"].values())
+        orig_st = {
+            k: float(np.mean([t["storage"][k] for t in orig_tasks]))
+            for k in ("embeddings_and_norms_bytes", "weight_payload_bytes", "metadata_bytes", "core_fp16_bytes", "bias_bytes", "total_packed_gb")
         }
-        orig_st = audit_packed_storage(
-            m, orig_assigned, block_size=128, meta_dtype="fp32",
-            protected_core_layers=n_core, preserved_super_weights_count=0
-        )
+        sw_st = m_data["beacon_sw"]["storage"]
 
-        # 2. BEACON-SW breakdown (solve exact allocation from final_cfg)
-        L_layers = len(pl)
-        E_all = np.array([r["energy_E_l"] for r in pl], float)
-        c_vec = np.full(L_layers, final_cfg["c_ceiling"], float)
-        p_vec = np.full(L_layers, final_cfg["p_floor"], float)
-        NF = final_cfg["rho"] * c_vec.sum()
-        n_sol, _ = bose_solve(E_all, c_vec, p_vec, NF, TB=1.0)
-        q_sol = np.clip(np.round(n_sol), final_cfg["p_floor"], final_cfg["c_ceiling"]).astype(int)
-        sw_assigned = {}
-        for l_idx, qi in enumerate(q_sol):
-            mlp_b = QUANTA_TO_BITS[int(qi)]
-            attn_b = max(4, mlp_b)
-            for pr in ["q_proj", "k_proj", "v_proj", "o_proj"]:
-                sw_assigned[(l_idx, pr)] = attn_b
-            for pr in ["gate_proj", "up_proj", "down_proj"]:
-                sw_assigned[(l_idx, pr)] = mlp_b
-        sw_st = audit_packed_storage(
-            m, sw_assigned, block_size=final_cfg["block_size"], meta_dtype=final_cfg["meta_dtype"],
-            protected_core_layers=final_cfg.get("protected_core_layers", 0), preserved_super_weights_count=6
-        )
-
-        # Plot Original Bar
+        # Plot Original Bar (4-task average from layer_bit_forensics.json)
         x_orig = x_indices[idx] - width / 2 - 0.02
-        b0 = 0
+        b0 = 0.0
         p_embed = orig_st["embeddings_and_norms_bytes"] / 1e9
-        p_pay = orig_st["weight_payload_bytes"] / 1e9
+        p_pay = (orig_st["weight_payload_bytes"] + orig_st["bias_bytes"]) / 1e9
         p_meta = orig_st["metadata_bytes"] / 1e9
         p_core = orig_st["core_fp16_bytes"] / 1e9
 
@@ -192,15 +163,15 @@ def plot_storage_breakdown():
         ax.bar(x_orig, p_meta, width, bottom=b0, color=cat_colors["meta"], edgecolor="white", lw=0.4)
         b0 += p_meta
         ax.bar(x_orig, p_core, width, bottom=b0, color=cat_colors["core"], edgecolor="white", lw=0.4)
-        b0 += p_core
+        orig_gb = orig_st["total_packed_gb"]
 
-        ax.text(x_orig, b0 + 0.12, f"{b0:.2f}G", ha="center", va="bottom", fontsize=6.8, fontweight="bold")
+        ax.text(x_orig, orig_gb + 0.12, f"{orig_gb:.2f}G", ha="center", va="bottom", fontsize=6.8, fontweight="bold")
 
-        # Plot BEACON-SW Bar
+        # Plot BEACON-SW Bar (audited storage from layer_bit_forensics.json)
         x_sw = x_indices[idx] + width / 2 + 0.02
-        b1 = 0
+        b1 = 0.0
         sw_embed = sw_st["embeddings_and_norms_bytes"] / 1e9
-        sw_pay = sw_st["weight_payload_bytes"] / 1e9
+        sw_pay = (sw_st["weight_payload_bytes"] + sw_st["bias_bytes"]) / 1e9
         sw_meta = sw_st["metadata_bytes"] / 1e9
         sw_core = sw_st["core_fp16_bytes"] / 1e9
 
@@ -211,16 +182,16 @@ def plot_storage_breakdown():
         ax.bar(x_sw, sw_meta, width, bottom=b1, color=cat_colors["meta"], edgecolor="white", lw=0.4)
         b1 += sw_meta
         ax.bar(x_sw, sw_core, width, bottom=b1, color=cat_colors["core"], edgecolor="white", lw=0.4)
-        b1 += sw_core
+        sw_gb = sw_st["total_packed_gb"]
 
-        pct_reduction = 100.0 * (b0 - b1) / b0
-        ax.text(x_sw, b1 + 0.12, f"{b1:.2f}G\n(-{pct_reduction:.1f}%)", ha="center", va="bottom",
+        pct_reduction = 100.0 * (orig_gb - sw_gb) / orig_gb
+        ax.text(x_sw, sw_gb + 0.12, f"{sw_gb:.2f}G\n(-{pct_reduction:.1f}%)", ha="center", va="bottom",
                 fontsize=6.8, fontweight="bold", color="#0d9488")
 
     ax.set_xticks(x_indices)
     ax.set_xticklabels(labels, fontsize=8.2, fontweight="bold")
     ax.set_ylabel("Packed Storage Buffer (GB)", fontsize=8)
-    ax.set_ylim(0, 9.2)
+    ax.set_ylim(0, 8.8)
 
     legend_patches = [
         Patch(facecolor=cat_colors["core"], label="Protected Core (16-bit)"),
@@ -228,9 +199,10 @@ def plot_storage_breakdown():
         Patch(facecolor=cat_colors["payload"], label="Quantized Weight Payload"),
         Patch(facecolor=cat_colors["embed"], label="Native Embeddings / Norms")
     ]
-    ax.legend(handles=legend_patches, loc="upper right", frameon=False, fontsize=7.0, ncol=2)
+    fig.legend(handles=legend_patches, loc="upper center", bbox_to_anchor=(0.5, 0.97),
+               frameon=False, fontsize=6.6, ncol=4, handletextpad=0.3, columnspacing=0.9)
     ax.set_title("Storage Buffer Breakdown: Original BEACON (Left) vs. BEACON-SW (Right)",
-                 fontsize=8.5, pad=6, loc="left", fontweight="bold")
+                 fontsize=8.5, pad=26, loc="left", fontweight="bold")
 
     fig.savefig("figures/fig_storage_breakdown.pdf", bbox_inches="tight")
     fig.savefig("figures/fig_storage_breakdown.png", dpi=300, bbox_inches="tight")
@@ -276,6 +248,15 @@ def update_main_table():
             bpw = float(np.mean(bpw_vals)) if bpw_vals else float("nan")
             cells = " & ".join(fmt(v, 1 if (np.isfinite(v) and v >= 10) else 2) for v in vals)
             if cond == "BEACON_SW":
+                ckpt = load(m, "BEACON_SW")
+                fp_m = ckpt.get("fp16_matched", {}) if ckpt else {}
+                if fp_m:
+                    fp_gb = TAB[m][("M0", "sst2")][3]
+                    fp_vals = [fp_m.get(t, float("nan")) for t in TASKS]
+                    fp_cells = " & ".join(fmt(v, 1 if (np.isfinite(v) and v >= 10) else 2) for v in fp_vals)
+                    L.append(
+                        f"\\textit{{FP16 (matched)}} & {fmt(fp_gb)} & 100 & 16.00 & {fp_cells} & 100.0 & 100.0 \\\\"
+                    )
                 r_all = [get_sw_retention(m, t) for t in TASKS]
                 r_4 = [get_sw_retention(m, t) for t in TASKS4]
                 ret_all = float(np.nanmean(r_all)) if any(np.isfinite(x) for x in r_all) else float("nan")
@@ -289,7 +270,11 @@ def update_main_table():
                 row = r"\rowcolor{beaconbg}" + row
             L.append(row)
 
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [
+        r"\bottomrule",
+        r"\multicolumn{11}{@{}l}{\footnotesize \textit{Note:} FP16--BEACON rows use the earlier logged harness; FP16 (matched) and BEACON-SW use identical 4-shot/2-shot prompts.} \\",
+        r"\end{tabular}",
+    ]
     with open(os.path.join(TABS, "tab_main.tex"), "w") as fh:
         fh.write("\n".join(L) + "\n")
     print("Updated tables/tab_main.tex")

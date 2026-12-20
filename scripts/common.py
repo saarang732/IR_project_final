@@ -144,7 +144,8 @@ TASKS4 = [t for t in TASKS if t != "icd10"]
 
 
 def gb_mean(model, cond):
-    return float(np.mean([TAB[model][(cond, t)][1] for t in TASKS]))
+    vals = [TAB[model][(cond, t)][1] for t in TASKS if np.isfinite(TAB[model][(cond, t)][1])]
+    return float(np.mean(vals)) if vals else float("nan")
 
 
 def storage_pct(model, cond):
