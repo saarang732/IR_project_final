@@ -6,7 +6,8 @@ The benchmark and handoff are complete. The live run used two Tesla T4s. BEACON-
 
 | What you need | Where to find it |
 |---|---|
-| Results, poster Methods box and speaking notes | [Experiment summary](EXPERIMENT.md) |
+| Results and speaking notes | [Experiment summary](EXPERIMENT.md) |
+| Paste-ready text for poster Block 4 | [Solver + GPTQ](POSTER_BOX.md) |
 | Six super-weight coordinates for Naitik | [Coordinate handoff](NAITIK_HANDOFF.md) |
 | Exact metrics, storage and run environment | [Machine-readable result summary](evidence/summary.json) |
 | GPU evidence | [Stage A](evidence/stage-a.txt) · [Stage B](evidence/stage-b.txt) · [GPU host tests](evidence/gpu-host-tests.txt) |
